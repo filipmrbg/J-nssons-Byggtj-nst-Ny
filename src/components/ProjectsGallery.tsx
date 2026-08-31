@@ -389,6 +389,44 @@ export default function ProjectsGallery() {
           margin: 0;
         }
 
+        @media (max-width: 768px) {
+          .marquee-content {
+            animation: marqueeScrollMobile 24s linear infinite;
+            gap: 16px;
+          }
+          .marquee-card {
+            width: clamp(260px, 72vw, 320px);
+          }
+        }
+
+        @media (max-width: 480px) {
+          .marquee-content {
+            animation: marqueeScrollSmall 20s linear infinite;
+            gap: 14px;
+          }
+          .marquee-card {
+            width: 78vw;
+          }
+        }
+
+        @keyframes marqueeScrollMobile {
+          0% {
+            transform: translateX(0);
+          }
+          100% {
+            transform: translateX(calc(-50% - 8px));
+          }
+        }
+
+        @keyframes marqueeScrollSmall {
+          0% {
+            transform: translateX(0);
+          }
+          100% {
+            transform: translateX(calc(-50% - 7px));
+          }
+        }
+
         /* Lightbox */
         .ref-modal-backdrop {
           position: fixed;
