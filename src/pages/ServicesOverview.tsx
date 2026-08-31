@@ -90,24 +90,18 @@ export default function ServicesOverview() {
       </section>
 
 
-      {/* ── STICKY ANCHOR TAB BAR ──────────────────────────── */}
+      {/* ── QUICK NAV JUMP BAR (NON-STICKY) ──────────────────── */}
       <div style={{
-        position: 'sticky',
-        top: '72px',
-        zIndex: 40,
-        background: 'rgba(255, 255, 255, 0.95)',
-        backdropFilter: 'blur(12px)',
-        WebkitBackdropFilter: 'blur(12px)',
+        background: '#ffffff',
         borderBottom: '1px solid #e2e8f0',
-        padding: '12px 0',
-        boxShadow: '0 4px 20px rgba(0, 0, 0, 0.04)',
+        padding: '24px 0',
       }}>
         <div style={container}>
           <div style={{
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            gap: '12px',
+            gap: '10px',
             flexWrap: 'wrap',
           }}>
             {services.map((svc) => (
@@ -115,10 +109,10 @@ export default function ServicesOverview() {
                 key={svc.slug}
                 onClick={() => scrollToSection(svc.slug)}
                 style={{
-                  background: '#f1f5f9',
+                  background: '#f8fafc',
                   border: '1px solid #e2e8f0',
-                  borderRadius: '20px',
-                  padding: '8px 20px',
+                  borderRadius: '999px',
+                  padding: '10px 22px',
                   fontSize: '0.92rem',
                   fontWeight: 600,
                   color: '#334155',
@@ -130,11 +124,13 @@ export default function ServicesOverview() {
                   e.currentTarget.style.background = 'var(--color-primary)';
                   e.currentTarget.style.color = '#ffffff';
                   e.currentTarget.style.borderColor = 'var(--color-primary)';
+                  e.currentTarget.style.transform = 'translateY(-2px)';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.background = '#f1f5f9';
+                  e.currentTarget.style.background = '#f8fafc';
                   e.currentTarget.style.color = '#334155';
                   e.currentTarget.style.borderColor = '#e2e8f0';
+                  e.currentTarget.style.transform = 'translateY(0)';
                 }}
               >
                 {svc.title}
