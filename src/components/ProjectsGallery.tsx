@@ -391,7 +391,7 @@ export default function ProjectsGallery() {
 
         @media (max-width: 768px) {
           .marquee-content {
-            animation: marqueeScrollMobile 24s linear infinite;
+            animation: marqueeScrollMobile 29s linear infinite;
             gap: 16px;
           }
           .marquee-card {
@@ -401,7 +401,7 @@ export default function ProjectsGallery() {
 
         @media (max-width: 480px) {
           .marquee-content {
-            animation: marqueeScrollSmall 20s linear infinite;
+            animation: marqueeScrollSmall 26s linear infinite;
             gap: 14px;
           }
           .marquee-card {
