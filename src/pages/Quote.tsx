@@ -44,7 +44,7 @@ const inputStyle: React.CSSProperties = {
 
 function focusInput(e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) {
   e.currentTarget.style.borderColor = 'var(--color-primary)';
-  e.currentTarget.style.boxShadow = '0 0 0 3px rgba(234, 88, 12, 0.15)';
+  e.currentTarget.style.boxShadow = '0 0 0 3px rgba(220, 38, 38, 0.15)';
 }
 function blurInput(e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) {
   e.currentTarget.style.borderColor = '#e5e7eb';
@@ -53,8 +53,8 @@ function blurInput(e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | 
 
 export default function Quote() {
   usePageTitle(
-    'Begär offert | Dannes Bygg & Entreprenad AB',
-    'Beskriv ditt projekt och begär en kostnadsfri offert för snickeri, renovering, tillbyggnad, altan eller totalentreprenad med 3D-ritningar i Mariestad och Skaraborg.'
+    'Begär offert | Jönssons Byggtjänst AB',
+    'Beskriv ditt byggprojekt och begär en kostnadsfri offert för nybyggnation, renovering, montage eller betongarbeten i Umeå och Västerbotten.'
   );
   const [name, setName]       = useState('');
   const [email, setEmail]     = useState('');
@@ -189,10 +189,10 @@ export default function Quote() {
                     onBlur={blurInput}
                   >
                     <option value="">Välj tjänst...</option>
-                    <option value="nybyggnation">Nybyggnation</option>
-                    <option value="renovering">Renovering</option>
-                    <option value="tillbyggnad">Tillbyggnad</option>
-                    <option value="totalentreprenad">Totalentreprenad</option>
+                    <option value="nybyggnation">Nybyggnation och Stomresning</option>
+                    <option value="renovering">Renovering och Snickeri</option>
+                    <option value="montage">Montage och Tillbyggnad</option>
+                    <option value="betong">Betongarbeten och Totalentreprenad</option>
                     <option value="annat">Annat projekt</option>
                   </select>
 

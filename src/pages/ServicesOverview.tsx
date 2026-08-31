@@ -14,8 +14,8 @@ const container: React.CSSProperties = {
 
 export default function ServicesOverview() {
   usePageTitle(
-    'Våra Tjänster | Dannes Bygg & Entreprenad AB Mariestad',
-    'Utforska våra tjänster: Snickeri, renovering, tillbyggnad, altaner och totalentreprenad med 3D-ritningar i Mariestad och Skaraborg.'
+    'Våra Tjänster | Jönssons Byggtjänst AB Umeå',
+    'Utforska våra byggtjänster: Nybyggnation, renovering, montage och betongarbeten i Umeå och Västerbotten.'
   );
 
   const { hash } = useLocation();
@@ -53,7 +53,7 @@ export default function ServicesOverview() {
       {/* ── HERO HEADER ──────────── */}
       <section style={{
         position: 'relative',
-        backgroundImage: 'url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3G5LlmMYORSdAk8SxzXrK2S0Is5%2Fhf_20260821_184821_7f998fbb-7324-4488-8afb-075158c654a2.png&w=1920&q=85")',
+        backgroundImage: 'url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3G5LlmMYORSdAk8SxzXrK2S0Is5%2Fhf_20260828_123600_f786f0eb-959c-4d95-9250-dd73436438d3.png&w=1280&q=85")',
         backgroundSize: 'cover',
         backgroundPosition: 'center 45%',
         paddingTop: '140px',
@@ -83,7 +83,7 @@ export default function ServicesOverview() {
               margin: '0 auto',
               lineHeight: 1.65,
             }}>
-              Dannes Bygg & Entreprenad AB erbjuder gedigna hantverkstjänster, snickeri och 3D-ritningar med inredare i Mariestad och Skaraborg.
+              Jönssons Byggtjänst AB erbjuder professionella byggtjänster inom nyproduktion, renovering, montage och betong i Umeå och hela Västerbotten.
             </p>
           </ScrollReveal>
         </div>
@@ -265,7 +265,7 @@ export default function ServicesOverview() {
                           padding: '14px 28px',
                           borderRadius: 'var(--border-radius-pill)',
                           textDecoration: 'none',
-                          boxShadow: '0 4px 14px rgba(234, 88, 12, 0.35)',
+                          boxShadow: '0 4px 14px rgba(220, 38, 38, 0.35)',
                           transition: 'all 0.25s ease',
                         }}
                         onMouseEnter={(e) => {

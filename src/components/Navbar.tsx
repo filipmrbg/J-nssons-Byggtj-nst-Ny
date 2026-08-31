@@ -1,8 +1,10 @@
 import { useEffect, useState, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { Phone, Menu, X, ChevronDown } from 'lucide-react';
+import { usePageTitle } from '../hooks/usePageTitle';
 import images from '../data/images';
 import services from '../data/services';
+import { useCallModal } from '../context/CallModalContext';
 
 const navLinks = [
   { label: 'Hem', href: '/' },
@@ -22,6 +24,7 @@ function isActive(href: string, pathname: string, activeSection: string | null):
 }
 
 export default function Navbar() {
+  const { handleCallClick } = useCallModal();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(null);
@@ -104,28 +107,18 @@ export default function Navbar() {
 
     if (href.includes('#')) {
       const [path, hashId] = href.split('#');
-      if (location.pathname === path) {
+      const targetPath = path === '' ? '/' : path;
+
+      if (location.pathname === targetPath) {
         const el = document.getElementById(hashId);
         if (el) {
-          const y = el.getBoundingClientRect().top + window.pageYOffset - 100;
+          const y = el.getBoundingClientRect().top + window.pageYOffset - 90;
           window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
-          window.history.pushState(null, '', `#${hashId}`);
+          window.history.pushState(null, '', `${targetPath === '/' ? '' : targetPath}#${hashId}`);
+          setActiveSection(hashId);
         }
       } else {
-        navigate(href);
-      }
-    } else if (href.startsWith('/#')) {
-      const id = href.slice(2);
-      if (location.pathname === '/') {
-        setTimeout(() => {
-          const el = document.getElementById(id);
-          if (el) {
-            const y = el.getBoundingClientRect().top + window.pageYOffset - 90;
-            window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
-          }
-        }, 100);
-      } else {
-        navigate('/', { state: { scrollTo: id } });
+        navigate(`${targetPath}#${hashId}`, { state: { scrollTo: hashId } });
       }
     } else {
       navigate(href);
@@ -329,7 +322,8 @@ export default function Navbar() {
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexShrink: 0 }}>
           <div className="phone-link-wrapper" style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: '12px' }}>
             <a
-              href="tel:0768267271"
+              href="tel:0765785167"
+              onClick={handleCallClick}
               className="phone-link"
               style={{
                 display: 'flex',
@@ -347,7 +341,7 @@ export default function Navbar() {
               onMouseLeave={e => (e.currentTarget.style.color = 'var(--color-white)')}
             >
               <Phone size={14} color="var(--color-primary)" />
-              <span>076-826 72 71</span>
+              <span>076-578 51 67</span>
             </a>
           </div>
 
@@ -366,19 +360,19 @@ export default function Navbar() {
               transition: 'all 0.3s ease',
               display: 'inline-block',
               cursor: 'pointer',
-              boxShadow: '0 4px 16px rgba(234, 88, 12, 0.35)',
+              boxShadow: '0 4px 16px rgba(220, 38, 38, 0.35)',
             }}
             onMouseEnter={e => {
               const el = e.currentTarget as HTMLElement;
               el.style.background = 'var(--color-primary-hover)';
               el.style.transform = 'translateY(-2px)';
-              el.style.boxShadow = '0 8px 24px rgba(234, 88, 12, 0.5)';
+              el.style.boxShadow = '0 8px 24px rgba(220, 38, 38, 0.5)';
             }}
             onMouseLeave={e => {
               const el = e.currentTarget as HTMLElement;
               el.style.background = 'var(--color-primary)';
               el.style.transform = 'translateY(0)';
-              el.style.boxShadow = '0 4px 16px rgba(234, 88, 12, 0.35)';
+              el.style.boxShadow = '0 4px 16px rgba(220, 38, 38, 0.35)';
             }}
           >
             <span className="offert-full">Begär offert</span>
@@ -388,7 +382,8 @@ export default function Navbar() {
           {/* Phone icon — shown on mobile only */}
           <div className="mobile-phone-btn" style={{ position: 'relative', display: 'none' }}>
             <a
-              href="tel:0768267271"
+              href="tel:0765785167"
+              onClick={handleCallClick}
               aria-label="Ring oss"
               style={{
                 display: 'flex',
@@ -541,8 +536,15 @@ export default function Navbar() {
             Ring oss direkt:
           </span>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'center' }}>
-            <a href="tel:0768267271" style={{ color: 'var(--color-white)', fontWeight: 600, fontSize: '0.95rem', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-              <Phone size={14} color="var(--color-primary)" /> 076-826 72 71
+            <a
+              href="tel:0765785167"
+              onClick={(e) => {
+                setMobileOpen(false);
+                handleCallClick(e);
+              }}
+              style={{ color: 'var(--color-white)', fontWeight: 600, fontSize: '0.95rem', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+            >
+              <Phone size={14} color="var(--color-primary)" /> 076-578 51 67
             </a>
           </div>
         </div>

@@ -4,6 +4,7 @@ import ScrollReveal from '../components/ScrollReveal';
 import FAQAccordion from '../components/FAQAccordion';
 import CTABanner from '../components/CTABanner';
 import { usePageTitle } from '../hooks/usePageTitle';
+import { useCallModal } from '../context/CallModalContext';
 
 const container: React.CSSProperties = {
   maxWidth: 'var(--container-max)',
@@ -21,12 +22,12 @@ const faqItems = [
     answer: 'Vi återkopplar vanligtvis inom 24 timmar och lämnar en tydlig, specificerad offert inom 1–3 arbetsdagar efter genomgång eller platsbesök.',
   },
   {
-    question: 'Vilka områden i Skaraborg är ert huvudsakliga upptagningsområde?',
-    answer: 'Vi har vår bas i Mariestad och utför uppdrag i Mariestad, Skövde, Töreboda, Götene, Lidköping, Tibro, Hova och hela Skaraborgsområdet.',
+    question: 'Vilka områden i Västerbotten är ert huvudsakliga upptagningsområde?',
+    answer: 'Vi har vår bas i Umeå och utför uppdrag i Umeå, Holmsund, Vännäs, Sävar, Hörnefors, Nordmaling och övriga Västerbottens län.',
   },
   {
     question: 'Kan jag boka ett kostnadsfritt platsbesök?',
-    answer: 'Självklart! Kontakta oss via formuläret eller ring Daniel på 076-826 72 71 så bokar vi in en tid som passar dig.',
+    answer: 'Självklart! Kontakta oss via formuläret eller ring Alexander på 076-578 51 67 så bokar vi in en tid som passar dig.',
   },
 ];
 
@@ -48,7 +49,7 @@ const inputStyle: React.CSSProperties = {
 
 function focusInput(e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) {
   e.currentTarget.style.borderColor = 'var(--color-primary)';
-  e.currentTarget.style.boxShadow = '0 0 0 3px rgba(234, 88, 12, 0.15)';
+  e.currentTarget.style.boxShadow = '0 0 0 3px rgba(220, 38, 38, 0.15)';
 }
 function blurInput(e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) {
   e.currentTarget.style.borderColor = '#e5e7eb';
@@ -56,9 +57,10 @@ function blurInput(e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) 
 }
 
 export default function Contact() {
+  const { handleCallClick } = useCallModal();
   usePageTitle(
-    'Kontakta Dannes Bygg & Entreprenad AB | Mariestad & Skaraborg',
-    'Kontakta Daniel Larsson på Dannes Bygg & Entreprenad AB i Mariestad. Vi utför allt inom snickeri, renovering, tillbyggnad och totalentreprenad med 3D-ritningar i Skaraborg. Ring 076-826 72 71.'
+    'Kontakta Jönssons Byggtjänst AB | Umeå och Västerbotten',
+    'Kontakta Alexander Jönsson på Jönssons Byggtjänst AB i Umeå. Vi utför nyproduktion, renovering, montage och betongarbeten i Västerbotten. Ring 076-578 51 67.'
   );
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -95,7 +97,7 @@ export default function Contact() {
             </ScrollReveal>
             <ScrollReveal animation="fade-up" delay={150}>
               <p style={{ color: 'rgba(255,255,255,0.9)', fontSize: '1.08rem', margin: 0, maxWidth: '600px', marginInline: 'auto', lineHeight: 1.6 }}>
-                Vi återkopplar vanligtvis inom 24 timmar. Kostnadsfritt platsbesök & 3D-konsultation ingår alltid.
+                Vi återkopplar vanligtvis inom 24 timmar. Kostnadsfritt platsbesök och personlig rådgivning ingår alltid.
               </p>
             </ScrollReveal>
           </div>
@@ -124,7 +126,7 @@ export default function Contact() {
                 Så når du oss
               </h2>
               <p style={{ color: 'var(--color-gray-600)', fontSize: '1rem', lineHeight: 1.8, margin: 0 }}>
-                Du kan nå oss via formuläret, telefon eller e-post. Oavsett om det gäller snickeri, kök, badrum, attefallshus, tillbyggnad eller 3D-ritningar med inredare hjälper vi dig gärna.
+                Du kan nå oss via formuläret, telefon eller e-post. Oavsett om det gäller nyproduktion, renovering, stomresning, altan, montage eller betongarbeten hjälper vi dig gärna.
               </p>
 
               <div style={{ marginTop: '40px', display: 'flex', flexDirection: 'column', gap: '24px' }}>
@@ -133,7 +135,7 @@ export default function Contact() {
                     width: '48px',
                     height: '48px',
                     minWidth: '48px',
-                    background: 'rgba(234, 88, 12, 0.1)',
+                    background: 'rgba(220, 38, 38, 0.1)',
                     borderRadius: '12px',
                     display: 'flex',
                     alignItems: 'center',
@@ -147,12 +149,13 @@ export default function Contact() {
                     </p>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                       <a
-                        href="tel:0768267271"
+                        href="tel:0765785167"
+                        onClick={handleCallClick}
                         style={{ color: 'var(--color-gray-600)', fontSize: '0.95rem', textDecoration: 'none', lineHeight: 1.5, transition: 'color 0.2s ease' }}
                         onMouseEnter={e => (e.currentTarget.style.color = 'var(--color-primary)')}
                         onMouseLeave={e => (e.currentTarget.style.color = 'var(--color-gray-600)')}
                       >
-                        076-826 72 71
+                        076-578 51 67
                       </a>
                     </div>
                   </div>
@@ -163,7 +166,7 @@ export default function Contact() {
                     width: '48px',
                     height: '48px',
                     minWidth: '48px',
-                    background: 'rgba(234, 88, 12, 0.1)',
+                    background: 'rgba(220, 38, 38, 0.1)',
                     borderRadius: '12px',
                     display: 'flex',
                     alignItems: 'center',
@@ -173,10 +176,10 @@ export default function Contact() {
                   </div>
                   <div>
                     <p style={{ margin: '0 0 4px 0', fontWeight: 700, fontSize: '0.9rem', color: 'var(--color-text-dark)' }}>
-                      Plats & Område
+                      Plats och Område
                     </p>
                     <p style={{ margin: 0, color: 'var(--color-gray-600)', fontSize: '0.95rem', lineHeight: 1.5 }}>
-                      Bas i Mariestad • Skövde, Töreboda, Götene, Lidköping & hela Skaraborg
+                      Bas i Umeå • Holmsund, Vännäs, Sävar och hela Västerbotten
                     </p>
                   </div>
                 </div>
@@ -186,7 +189,7 @@ export default function Contact() {
                     width: '48px',
                     height: '48px',
                     minWidth: '48px',
-                    background: 'rgba(234, 88, 12, 0.1)',
+                    background: 'rgba(220, 38, 38, 0.1)',
                     borderRadius: '12px',
                     display: 'flex',
                     alignItems: 'center',
@@ -199,12 +202,12 @@ export default function Contact() {
                       E-post
                     </p>
                     <a
-                      href="mailto:dlarsson1991@gmail.com"
+                      href="mailto:alexander@Jbyggtjanst.se"
                       style={{ color: 'var(--color-gray-600)', fontSize: '0.95rem', textDecoration: 'none', lineHeight: 1.5, transition: 'color 0.2s ease' }}
                       onMouseEnter={e => (e.currentTarget.style.color = 'var(--color-primary)')}
                       onMouseLeave={e => (e.currentTarget.style.color = 'var(--color-gray-600)')}
                     >
-                      dlarsson1991@gmail.com
+                      alexander@Jbyggtjanst.se
                     </a>
                   </div>
                 </div>
@@ -287,7 +290,7 @@ export default function Contact() {
                       const el = e.currentTarget as HTMLElement;
                       el.style.background = 'var(--color-primary-hover)';
                       el.style.transform = 'translateY(-2px)';
-                      el.style.boxShadow = '0 8px 24px rgba(234, 88, 12, 0.45)';
+                      el.style.boxShadow = '0 8px 24px rgba(220, 38, 38, 0.45)';
                     }}
                     onMouseLeave={e => {
                       const el = e.currentTarget as HTMLElement;

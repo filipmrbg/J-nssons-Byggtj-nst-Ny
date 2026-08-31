@@ -62,89 +62,89 @@ export interface SiteImages {
 const images: SiteImages = {
   logo: {
     url: '/logo.png',
-    alt: 'Dannes Bygg & Entreprenad AB',
+    alt: 'Jönssons Byggtjänst AB',
   },
   logoDark: {
     url: '/logo-dark.png',
-    alt: 'Dannes Bygg & Entreprenad AB',
+    alt: 'Jönssons Byggtjänst AB',
   },
 
   hero: {
     background: {
       url: '/hero-main.webp',
-      alt: 'Dannes Bygg & Entreprenad AB hantverk och snickeri Mariestad Skaraborg',
+      alt: 'Jönssons Byggtjänst AB nyproduktion renovering montage och betong i Umeå och Västerbotten',
     },
   },
 
   services: {
     nybyggnation: {
       url: '/service-smahusbyggnation.webp',
-      alt: 'Nybyggnation, garage och attefallshus i Mariestad och Skaraborg',
+      alt: 'Nybyggnation och lösvirkeshus i Umeå och Västerbotten',
     },
     smahusbyggnation: {
       url: '/service-smahusbyggnation.webp',
-      alt: 'Småhusbyggnation och attefallshus i Skaraborg',
+      alt: 'Småhusbyggnation, garage och attefallshus i Västerbotten',
     },
     renovering: {
       url: '/service-renovering.webp',
-      alt: 'Totalrenovering, kök och badrum i Mariestad',
+      alt: 'Totalrenovering, kök och badrum i Umeå',
     },
     ombyggnation: {
       url: '/service-ombyggnation.webp',
-      alt: 'Ombyggnation, tak och tillbyggnad i Skaraborg',
+      alt: 'Montage, tak och tillbyggnad i Västerbotten',
     },
     totalentreprenad: {
       url: '/service-totalentreprenad.webp',
-      alt: 'Totalentreprenad och 3D-ritningar med inredare',
+      alt: 'Totalentreprenad och betongarbeten i Umeå',
     },
   },
 
   gallery: [
     {
       url: '/gallery/gallery-1.jpg',
-      alt: 'Dannes Bygg & Entreprenad AB snickeriarbete och renovering',
+      alt: 'Jönssons Byggtjänst AB nyproduktion och byggnation i Umeå',
     },
     {
       url: '/gallery/gallery-2.jpg',
-      alt: 'Dannes Bygg & Entreprenad AB hantverk och interiör',
+      alt: 'Jönssons Byggtjänst AB hantverk och snickeriarbeten',
     },
     {
       url: '/gallery/gallery-3.jpg',
-      alt: 'Dannes Bygg & Entreprenad AB kök och renovering',
+      alt: 'Jönssons Byggtjänst AB betonggjutning och grundarbete',
     },
     {
       url: '/gallery/gallery-4.jpg',
-      alt: 'Dannes Bygg & Entreprenad AB träaltan och utemiljö',
+      alt: 'Jönssons Byggtjänst AB altanbygge och montage',
     },
     {
       url: '/gallery/gallery-5.jpg',
-      alt: 'Dannes Bygg & Entreprenad AB specialsnickeri och detaljer',
+      alt: 'Jönssons Byggtjänst AB köksmontering och renovering',
     },
     {
       url: '/gallery/gallery-6.jpg',
-      alt: 'Dannes Bygg & Entreprenad AB färdigställt byggprojekt',
+      alt: 'Jönssons Byggtjänst AB färdigställt byggprojekt i Västerbotten',
     },
   ],
 
   cta: {
     banner: {
       url: '/hero-main.webp',
-      alt: 'Dannes Bygg & Entreprenad AB projekt',
+      alt: 'Jönssons Byggtjänst AB projekt',
     },
     midSection: {
       url: '/hero-main.webp',
-      alt: 'Dannes Bygg arbetsplats Mariestad',
+      alt: 'Jönssons Byggtjänst AB arbetsplats Umeå',
     },
   },
 
   about: {
     hero: {
-      url: '/about-us.jpg',
-      alt: 'Dannes Bygg & Entreprenad AB grundare och verksamhet',
+      url: '/about.jpg',
+      alt: 'Alexander Jönsson och Jönssons Byggtjänst AB verksamhet i Umeå',
     },
     teamMember: {
       url: '/logo.png',
-      alt: 'Teammedlem Dannes Bygg',
+      alt: 'Teammedlem Jönssons Byggtjänst AB',
     },
   },
 
@@ -155,57 +155,57 @@ const images: SiteImages = {
 
   ideaToResult: {
     url: '/idea-to-result.webp',
-    alt: 'Från idé och 3D-ritning till färdigt resultat',
+    alt: 'Från idé till färdigt bygge i Umeå',
   },
 
   portfolio: [
     {
       image: {
         url: '/gallery/gallery-1.jpg',
-        alt: 'Snickeri och renovering i Mariestad',
+        alt: 'Garage i Obbola - Jönssons Byggtjänst AB',
       },
-      title: 'Skräddarsytt Snickeri & Renovering',
-      category: 'Snickeri',
+      title: 'Garage i Obbola',
+      category: 'Nybyggnation',
     },
     {
       image: {
         url: '/gallery/gallery-2.jpg',
-        alt: 'Interiördesign och 3D-visualisering',
+        alt: 'Takbyte - Jönssons Byggtjänst AB',
       },
-      title: 'Interiör & 3D-Visualisering',
-      category: '3D-Design',
+      title: 'Takbyte',
+      category: 'Tak',
     },
     {
       image: {
         url: '/gallery/gallery-3.jpg',
-        alt: 'Kök- och rumsrenovering Skaraborg',
+        alt: 'Bastubygge - Jönssons Byggtjänst AB',
       },
-      title: 'Köks- & Interiörrenovering',
-      category: 'Renovering',
+      title: 'Bastubygge',
+      category: 'Snickeri',
     },
     {
       image: {
         url: '/gallery/gallery-4.jpg',
-        alt: 'Trädäck och altanbygge Mariestad',
+        alt: 'Renovering av badrum - Jönssons Byggtjänst AB',
       },
-      title: 'Trädäck, Altan & Uterum',
-      category: 'Tillbyggnad',
+      title: 'Renovering av badrum',
+      category: 'Badrum',
     },
     {
       image: {
         url: '/gallery/gallery-5.jpg',
-        alt: 'Finsnickeri och detaljarbete',
+        alt: 'Farstukvist och Entré - Jönssons Byggtjänst AB',
       },
-      title: 'Finsnickeri & Platsbyggt',
+      title: 'Farstukvist och Entré',
       category: 'Snickeri',
     },
     {
       image: {
         url: '/gallery/gallery-6.jpg',
-        alt: 'Totalentreprenad Mariestad Skaraborg',
+        alt: 'Utbyggnad i Borgafjäll - Jönssons Byggtjänst AB',
       },
-      title: 'Totalentreprenad & Ombyggnad',
-      category: 'Totalentreprenad',
+      title: 'Utbyggnad',
+      category: 'Tillbyggnad',
     },
   ],
 
@@ -221,7 +221,7 @@ const images: SiteImages = {
       },
       section2: {
         url: '/hero-main.webp',
-        alt: 'Arbetsplats Stockholm',
+        alt: 'Arbetsplats Umeå',
       },
     },
     dranering: {

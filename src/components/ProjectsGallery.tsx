@@ -1,46 +1,75 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
 import Button from './Button';
-
 import images from '../data/images';
 
-interface ReferenceItem {
+interface ProjectItem {
   id: string;
   image: string;
   alt: string;
+  title: string;
+  description: string;
 }
 
-const references: ReferenceItem[] = images.gallery.map((g, i) => ({
-  id: String(i + 1),
-  image: g.url,
-  alt: g.alt,
-}));
-
+const projects: ProjectItem[] = [
+  {
+    id: '1',
+    image: images.gallery[0]?.url || '/gallery/gallery-1.jpg',
+    alt: 'Garage i Obbola - Jönssons Byggtjänst AB',
+    title: 'Garage i Obbola',
+    description: 'Nybyggnation av garage i Obbola',
+  },
+  {
+    id: '2',
+    image: images.gallery[1]?.url || '/gallery/gallery-2.jpg',
+    alt: 'Takbyte - Jönssons Byggtjänst AB',
+    title: 'Takbyte',
+    description: 'Renovering av tak och takbyte',
+  },
+  {
+    id: '3',
+    image: images.gallery[2]?.url || '/gallery/gallery-3.jpg',
+    alt: 'Bastubygge - Jönssons Byggtjänst AB',
+    title: 'Bastubygge',
+    description: 'Vi har varit och byggt en bastu åt kund',
+  },
+  {
+    id: '4',
+    image: images.gallery[3]?.url || '/gallery/gallery-4.jpg',
+    alt: 'Renovering av badrum - Jönssons Byggtjänst AB',
+    title: 'Renovering av badrum',
+    description: 'Badrum och helrenovering av våtrum',
+  },
+  {
+    id: '5',
+    image: images.gallery[4]?.url || '/gallery/gallery-5.jpg',
+    alt: 'Farstukvist och Entré - Jönssons Byggtjänst AB',
+    title: 'Farstukvist och Entré',
+    description: 'Nybyggd farstukvist med snickarglädje och trätrappa',
+  },
+  {
+    id: '6',
+    image: images.gallery[5]?.url || '/gallery/gallery-6.jpg',
+    alt: 'Utbyggnad i Borgafjäll - Jönssons Byggtjänst AB',
+    title: 'Utbyggnad',
+    description: 'Utbyggnad av fritidshus i Borgafjäll',
+  },
+];
 
 export default function ProjectsGallery() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const total = projects.length;
 
-  const total = references.length;
-
-  const handlePrev = useCallback(() => {
-    setLightboxIndex((prev) => (prev === null ? 0 : (prev - 1 + total) % total));
-  }, [total]);
-
-  const handleNext = useCallback(() => {
-    setLightboxIndex((prev) => (prev === null ? 0 : (prev + 1) % total));
-  }, [total]);
-
-  // Lightbox keyboard navigation & body lock
+  // Lightbox keyboard navigation
   useEffect(() => {
     if (lightboxIndex === null) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setLightboxIndex(null);
-      if (e.key === 'ArrowLeft') handlePrev();
-      if (e.key === 'ArrowRight') handleNext();
+      if (e.key === 'ArrowLeft') setLightboxIndex((prev) => (prev === null ? 0 : (prev - 1 + total) % total));
+      if (e.key === 'ArrowRight') setLightboxIndex((prev) => (prev === null ? 0 : (prev + 1) % total));
     };
 
     window.addEventListener('keydown', handleKeyDown);
@@ -51,16 +80,17 @@ export default function ProjectsGallery() {
       window.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = origOverflow;
     };
-  }, [lightboxIndex, handlePrev, handleNext]);
+  }, [lightboxIndex, total]);
 
   return (
     <section
       id="projekt"
       style={{
-        background: 'radial-gradient(ellipse at 50% 40%, rgba(234, 88, 12, 0.03) 0%, transparent 65%), #f8fafc',
-        padding: 'clamp(58px, 7.5vw, 92px) 0',
+        background: '#ffffff',
+        padding: 'clamp(64px, 8vw, 100px) 0',
         position: 'relative',
-        borderTop: '1px solid #e2e8f0',
+        borderTop: '1px solid #e8e8e8',
+        overflow: 'hidden',
       }}
     >
       <div
@@ -70,14 +100,14 @@ export default function ProjectsGallery() {
           padding: '0 clamp(20px, 5vw, 40px)',
         }}
       >
-        {/* Clean Authentic Split-Header */}
+        {/* Split Header */}
         <div style={{
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'flex-end',
           flexWrap: 'wrap',
-          gap: '20px',
-          marginBottom: '32px',
+          gap: '24px',
+          marginBottom: 'clamp(32px, 4vw, 44px)',
         }}>
           <div>
             <ScrollReveal animation="fade-right">
@@ -90,7 +120,7 @@ export default function ProjectsGallery() {
                 display: 'block',
                 marginBottom: '8px',
               }}>
-                Utförda projekt
+                Referenser
               </span>
               <h2
                 style={{
@@ -102,7 +132,7 @@ export default function ProjectsGallery() {
                   lineHeight: 1.2,
                 }}
               >
-                Ett urval av våra referenser
+                Ett urval av våra projekt
               </h2>
             </ScrollReveal>
           </div>
@@ -117,59 +147,85 @@ export default function ProjectsGallery() {
                   margin: 0,
                 }}
               >
-                Ett urval av våra utförda byggprojekt och renoveringar. Klicka på valfri bild för fullskärmsvy.
+                Se exempel på våra genomförda byggprojekt. Hovra för att pausa och klicka på en bild för att förstora.
               </p>
             </ScrollReveal>
           </div>
         </div>
+      </div>
 
-        {/* 6-Image Dynamic Ratio Collage Grid */}
-        <div
-          className="collage-grid"
-          onMouseLeave={() => setHoveredIndex(null)}
-        >
-          {references.map((item, idx) => {
-            const isHovered = hoveredIndex === idx;
-            const isAnyHovered = hoveredIndex !== null;
-
-            return (
-              <div
-                key={item.id}
-                className={`collage-item collage-item-${idx + 1} ${isHovered ? 'hovered' : ''} ${isAnyHovered && !isHovered ? 'dimmed' : ''}`}
-                onClick={() => setLightboxIndex(idx)}
-                onMouseEnter={() => setHoveredIndex(idx)}
-                role="button"
-                tabIndex={0}
-                aria-label={`Visa referensbild ${idx + 1}`}
-              >
+      {/* Infinite Slow Auto-Scrolling Marquee Track */}
+      <div className="marquee-wrapper">
+        <div className="marquee-content">
+          {/* First set of projects */}
+          {projects.map((project, idx) => (
+            <div
+              key={`orig-${project.id}`}
+              className="marquee-card"
+              onClick={() => setLightboxIndex(idx)}
+            >
+              <div className="marquee-img-box">
                 <img
-                  src={item.image}
-                  alt={item.alt}
+                  src={project.image}
+                  alt={project.alt}
                   loading="lazy"
-                  className="collage-card-img"
+                  className="marquee-img"
                 />
               </div>
-            );
-          })}
-        </div>
+              <div className="marquee-card-body">
+                <h3 className="marquee-card-title">
+                  {project.title}
+                </h3>
+                <p className="marquee-card-desc">
+                  {project.description}
+                </p>
+              </div>
+            </div>
+          ))}
 
-        {/* Bottom CTA */}
-        <div style={{ textAlign: 'center', marginTop: '40px' }}>
-          <ScrollReveal animation="fade-up" delay={100}>
-            <Button variant="primary" href="/offert" size="md">
-              Begär offert för ditt projekt
-            </Button>
-          </ScrollReveal>
+          {/* Duplicate set for seamless continuous loop */}
+          {projects.map((project, idx) => (
+            <div
+              key={`dup-${project.id}`}
+              className="marquee-card"
+              onClick={() => setLightboxIndex(idx)}
+            >
+              <div className="marquee-img-box">
+                <img
+                  src={project.image}
+                  alt={project.alt}
+                  loading="lazy"
+                  className="marquee-img"
+                />
+              </div>
+              <div className="marquee-card-body">
+                <h3 className="marquee-card-title">
+                  {project.title}
+                </h3>
+                <p className="marquee-card-desc">
+                  {project.description}
+                </p>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 
-      {/* Lightbox Modal via Portal directly to body */}
+      {/* Bottom CTA */}
+      <div style={{ textAlign: 'center', marginTop: '40px' }}>
+        <ScrollReveal animation="fade-up" delay={100}>
+          <Button variant="primary" href="/offert" size="md">
+            Begär offert för ditt projekt
+          </Button>
+        </ScrollReveal>
+      </div>
+
+      {/* Lightbox Modal via Portal */}
       {lightboxIndex !== null && typeof document !== 'undefined' && createPortal(
         <div
           className="ref-modal-backdrop"
           onClick={() => setLightboxIndex(null)}
         >
-          {/* Close Button */}
           <button
             onClick={() => setLightboxIndex(null)}
             className="ref-modal-close"
@@ -178,11 +234,10 @@ export default function ProjectsGallery() {
             <X size={24} />
           </button>
 
-          {/* Previous Arrow */}
           <button
             onClick={(e) => {
               e.stopPropagation();
-              handlePrev();
+              setLightboxIndex((prev) => (prev === null ? 0 : (prev - 1 + total) % total));
             }}
             className="ref-modal-arrow prev"
             aria-label="Föregående bild"
@@ -190,11 +245,10 @@ export default function ProjectsGallery() {
             <ChevronLeft size={30} />
           </button>
 
-          {/* Next Arrow */}
           <button
             onClick={(e) => {
               e.stopPropagation();
-              handleNext();
+              setLightboxIndex((prev) => (prev === null ? 0 : (prev + 1) % total));
             }}
             className="ref-modal-arrow next"
             aria-label="Nästa bild"
@@ -202,18 +256,22 @@ export default function ProjectsGallery() {
             <ChevronRight size={30} />
           </button>
 
-          {/* Modal Image Wrapper */}
           <div
             className="ref-modal-dialog"
             onClick={(e) => e.stopPropagation()}
           >
             <img
-              src={references[lightboxIndex].image}
-              alt={references[lightboxIndex].alt}
+              src={projects[lightboxIndex].image}
+              alt={projects[lightboxIndex].alt}
               className="ref-modal-img"
             />
-            <div className="ref-modal-counter">
-              {lightboxIndex + 1} / {total}
+            <div className="ref-modal-info">
+              <h4 style={{ margin: '0 0 4px 0', fontSize: '1.2rem', fontWeight: 800, color: '#ffffff' }}>
+                {projects[lightboxIndex].title}
+              </h4>
+              <p style={{ margin: 0, fontSize: '0.92rem', color: 'rgba(255, 255, 255, 0.75)' }}>
+                {projects[lightboxIndex].description}
+              </p>
             </div>
           </div>
         </div>,
@@ -221,177 +279,201 @@ export default function ProjectsGallery() {
       )}
 
       <style>{`
-        /* Desktop Dynamic Ratio 2-Row Collage */
-        .collage-grid {
-          display: grid;
-          grid-template-columns: repeat(12, 1fr);
-          grid-auto-rows: 250px;
-          gap: 20px;
+        .marquee-wrapper {
+          width: 100%;
+          overflow: hidden;
+          padding: 10px 0 20px;
+          position: relative;
+          mask-image: linear-gradient(
+            to right,
+            transparent 0%,
+            black 5%,
+            black 95%,
+            transparent 100%
+          );
+          -webkit-mask-image: linear-gradient(
+            to right,
+            transparent 0%,
+            black 5%,
+            black 95%,
+            transparent 100%
+          );
         }
 
-        .collage-item {
-          position: relative;
+        .marquee-content {
+          display: flex;
+          gap: 24px;
+          width: max-content;
+          animation: marqueeScroll 45s linear infinite;
+          will-change: transform;
+        }
+
+        .marquee-wrapper:hover .marquee-content {
+          animation-play-state: paused;
+        }
+
+        @keyframes marqueeScroll {
+          0% {
+            transform: translateX(0);
+          }
+          100% {
+            transform: translateX(calc(-50% - 12px));
+          }
+        }
+
+        .marquee-card {
+          width: clamp(300px, 32vw, 420px);
+          background: #ffffff;
           border-radius: 16px;
           overflow: hidden;
-          background: #e2e8f0;
-          border: 1px solid rgba(15, 23, 42, 0.08);
+          border: 1px solid #e8e8e8;
           cursor: pointer;
-          transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease, opacity 0.3s ease;
-          box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.02);
+          flex-shrink: 0;
+          display: flex;
+          flex-direction: column;
+          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+          transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
         }
 
-        /* Row 1: 5 cols (Wide) + 4 cols (Med) + 3 cols (Compact) */
-        .collage-item-1 {
-          grid-column: span 5;
+        .marquee-card:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
+          border-color: #d1d5db;
         }
 
-        .collage-item-2 {
-          grid-column: span 4;
+        .marquee-img-box {
+          position: relative;
+          width: 100%;
+          aspect-ratio: 16 / 11;
+          background: #f1f5f9;
+          overflow: hidden;
         }
 
-        .collage-item-3 {
-          grid-column: span 3;
-        }
-
-        /* Row 2: 3 cols (Compact) + 4 cols (Med) + 5 cols (Wide) */
-        .collage-item-4 {
-          grid-column: span 3;
-        }
-
-        .collage-item-5 {
-          grid-column: span 4;
-        }
-
-        .collage-item-6 {
-          grid-column: span 5;
-        }
-
-        .collage-card-img {
+        .marquee-img {
           width: 100%;
           height: 100%;
           object-fit: cover;
-          display: block;
-          user-select: none;
-          transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+          object-position: center;
+          transition: transform 0.5s ease;
         }
 
-        .collage-item.hovered {
-          transform: translateY(-5px);
-          border-color: rgba(234, 88, 12, 0.35);
-          box-shadow: 0 20px 40px -8px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(234, 88, 12, 0.2);
-          z-index: 2;
+        .marquee-card:hover .marquee-img {
+          transform: scale(1.03);
         }
 
-        .collage-item.hovered .collage-card-img {
-          transform: scale(1.035);
+        .marquee-card-body {
+          padding: 18px 20px 22px;
+          display: flex;
+          flex-direction: column;
+          flex-grow: 1;
         }
 
-        .collage-item.dimmed {
-          opacity: 0.76;
+        .marquee-card-title {
+          color: var(--color-text-dark);
+          font-weight: 700;
+          font-size: 1.12rem;
+          margin: 0 0 6px 0;
+          line-height: 1.3;
+          letter-spacing: -0.01em;
+          transition: color 0.2s ease;
         }
 
-        /* Lightbox Modal (Directly on body) */
+        .marquee-card:hover .marquee-card-title {
+          color: var(--color-primary);
+        }
+
+        .marquee-card-desc {
+          color: var(--color-gray-600);
+          font-size: 0.9rem;
+          line-height: 1.55;
+          margin: 0;
+        }
+
+        /* Lightbox */
         .ref-modal-backdrop {
           position: fixed;
-          top: 0;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          width: 100vw;
-          height: 100vh;
-          background: rgba(10, 15, 29, 0.95);
-          backdrop-filter: blur(10px);
-          -webkit-backdrop-filter: blur(10px);
-          z-index: 999999;
+          inset: 0;
+          z-index: 99999;
+          background: rgba(10, 15, 29, 0.94);
+          backdrop-filter: blur(12px);
           display: flex;
           align-items: center;
           justify-content: center;
-          padding: 24px;
-          margin: 0;
-          box-sizing: border-box;
-          animation: modalFadeIn 0.2s ease;
+          padding: 20px;
+          animation: modalFadeIn 0.25s ease-out;
         }
 
         .ref-modal-dialog {
           position: relative;
           max-width: 90vw;
-          max-height: 85vh;
+          max-height: 88vh;
           display: flex;
           flex-direction: column;
           align-items: center;
-          justify-content: center;
-          animation: modalScaleUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-          z-index: 1000000;
+          animation: modalZoomIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .ref-modal-img {
-          max-width: 88vw;
-          max-height: 80vh;
-          width: auto;
-          height: auto;
+          max-width: 90vw;
+          max-height: 76vh;
           object-fit: contain;
-          border-radius: 12px;
-          box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.1);
+          border-radius: 14px;
+          box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.7);
         }
 
-        .ref-modal-counter {
-          color: rgba(255, 255, 255, 0.75);
-          font-size: 0.9rem;
-          font-weight: 500;
+        .ref-modal-info {
           margin-top: 14px;
-          letter-spacing: 0.05em;
+          width: 100%;
+          text-align: left;
         }
 
         .ref-modal-close {
-          position: fixed;
+          position: absolute;
           top: 24px;
           right: 24px;
-          width: 46px;
-          height: 46px;
-          border-radius: 50%;
           background: rgba(255, 255, 255, 0.12);
+          border: 1px solid rgba(255, 255, 255, 0.2);
           color: #ffffff;
-          border: 1px solid rgba(255, 255, 255, 0.25);
+          border-radius: 50%;
+          width: 44px;
+          height: 44px;
           display: flex;
           align-items: center;
           justify-content: center;
           cursor: pointer;
-          z-index: 1000001;
           transition: all 0.2s ease;
+          z-index: 10;
         }
-
         .ref-modal-close:hover {
-          background: rgba(255, 255, 255, 0.25);
-          transform: scale(1.06);
+          background: var(--color-primary);
+          border-color: var(--color-primary);
+          transform: rotate(90deg);
         }
 
         .ref-modal-arrow {
-          position: fixed;
+          position: absolute;
           top: 50%;
           transform: translateY(-50%);
+          background: rgba(255, 255, 255, 0.12);
+          border: 1px solid rgba(255, 255, 255, 0.2);
+          color: #ffffff;
+          border-radius: 50%;
           width: 50px;
           height: 50px;
-          border-radius: 50%;
-          background: rgba(255, 255, 255, 0.12);
-          color: #ffffff;
-          border: 1px solid rgba(255, 255, 255, 0.25);
           display: flex;
           align-items: center;
           justify-content: center;
           cursor: pointer;
-          z-index: 1000001;
           transition: all 0.2s ease;
+          z-index: 10;
         }
-
         .ref-modal-arrow:hover {
-          background: rgba(255, 255, 255, 0.25);
-          transform: translateY(-50%) scale(1.08);
+          background: var(--color-primary);
+          border-color: var(--color-primary);
         }
-
         .ref-modal-arrow.prev {
           left: 24px;
         }
-
         .ref-modal-arrow.next {
           right: 24px;
         }
@@ -400,48 +482,9 @@ export default function ProjectsGallery() {
           from { opacity: 0; }
           to { opacity: 1; }
         }
-
-        @keyframes modalScaleUp {
-          from { opacity: 0; transform: scale(0.95); }
+        @keyframes modalZoomIn {
+          from { opacity: 0; transform: scale(0.94); }
           to { opacity: 1; transform: scale(1); }
-        }
-
-        /* Tablet & Mobile Fallbacks (Simple, non-messy) */
-        @media (max-width: 900px) {
-          .collage-grid {
-            grid-template-columns: repeat(2, 1fr);
-            grid-auto-rows: unset;
-            gap: 16px;
-          }
-          .collage-item-1,
-          .collage-item-2,
-          .collage-item-3,
-          .collage-item-4,
-          .collage-item-5,
-          .collage-item-6 {
-            grid-column: span 1 !important;
-            aspect-ratio: 4 / 3;
-          }
-        }
-
-        @media (max-width: 580px) {
-          .collage-grid {
-            grid-template-columns: 1fr;
-            gap: 14px;
-          }
-          .collage-item {
-            aspect-ratio: 4 / 3;
-          }
-          .ref-modal-close {
-            top: 16px;
-            right: 16px;
-            width: 40px;
-            height: 40px;
-          }
-          .ref-modal-img {
-            max-width: 92vw;
-            max-height: 70vh;
-          }
         }
       `}</style>
     </section>

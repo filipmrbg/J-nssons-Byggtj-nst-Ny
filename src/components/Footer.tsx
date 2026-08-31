@@ -1,6 +1,7 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Instagram, Facebook, Mail, Phone, MapPin } from 'lucide-react';
 import images from '../data/images';
+import { useCallModal } from '../context/CallModalContext';
 
 const serviceLinks = [
   { label: 'Nybyggnation', href: '/tjanster#nybyggnation' },
@@ -10,11 +11,12 @@ const serviceLinks = [
 ];
 
 const socialIcons = [
-  { Icon: Instagram, label: 'Instagram', href: 'https://www.instagram.com/dannesbygg/' },
-  { Icon: Facebook, label: 'Facebook', href: 'https://www.facebook.com/p/DannesBygg-61573343107638/' },
+  { Icon: Instagram, label: 'Instagram', href: 'https://www.instagram.com/jbyggtjanst_ab/' },
+  { Icon: Facebook, label: 'Facebook', href: 'https://www.facebook.com/p/J%C3%B6nssons-Byggtj%C3%A4nst-AB-61576290460539/' },
 ];
 
 export default function Footer() {
+  const { handleCallClick } = useCallModal();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -57,7 +59,7 @@ export default function Footer() {
               </Link>
             </div>
             <p style={{ color: 'var(--color-gray-600)', fontSize: '0.9rem', lineHeight: 1.7, margin: '0 0 20px 0' }}>
-              Dannes Bygg & Entreprenad AB drivs av Daniel Larsson. Vi utför allt inom snickeri, renovering, tillbyggnad och totalentreprenad med 3D-ritningar tillsammans med inredare i Mariestad och Skaraborg.
+              Jönssons Byggtjänst AB drivs av Alexander Jönsson. Vi utför nyproduktion, renovering, montage och betongarbeten i Umeå och Västerbotten med högsta kvalitet och yrkesstolthet.
             </p>
             <div style={{ display: 'flex', gap: '12px' }}>
               {socialIcons.map(({ Icon, label, href }) => (
@@ -130,23 +132,24 @@ export default function Footer() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '0.95rem' }}>
 
               <a
-                href="mailto:dlarsson1991@gmail.com"
+                href="mailto:alexander@Jbyggtjanst.se"
                 className="footer-contact-item"
               >
                 <div className="footer-contact-icon">
                   <Mail size={16} strokeWidth={2} />
                 </div>
-                <span>dlarsson1991@gmail.com</span>
+                <span>alexander@Jbyggtjanst.se</span>
               </a>
 
               <a
-                href="tel:0768267271"
+                href="tel:0765785167"
+                onClick={handleCallClick}
                 className="footer-contact-item"
               >
                 <div className="footer-contact-icon">
                   <Phone size={16} strokeWidth={2} />
                 </div>
-                <span>076-826 72 71</span>
+                <span>076-578 51 67</span>
               </a>
 
               <div
@@ -155,7 +158,7 @@ export default function Footer() {
                 <div className="footer-contact-icon">
                   <MapPin size={16} strokeWidth={2} />
                 </div>
-                <span>Mariestad • Skaraborg • Västra Götaland</span>
+                <span>Umeå • Västerbotten med omnejd</span>
               </div>
             </div>
           </div>
@@ -177,7 +180,7 @@ export default function Footer() {
           }}
         >
           <div style={{ display: 'flex', gap: '12px', alignItems: 'center', color: 'var(--color-gray-600)', fontSize: '0.875rem', flexWrap: 'wrap' }}>
-            <span>© 2026 - Dannes Bygg & Entreprenad AB</span>
+            <span>© 2026 - Jönssons Byggtjänst AB</span>
           </div>
         </div>
       </div>

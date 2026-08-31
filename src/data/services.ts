@@ -36,26 +36,26 @@ export const services: ServiceItem[] = [
   {
     slug: 'nybyggnation',
     title: 'Nybyggnation',
-    shortDescription: 'Kundanpassade attefallshus, garage, förråd och fritidsboenden byggda i lösvirke från stabil grund till färdigt tak.',
-    heroText: 'Förverkliga ditt nybygge i Mariestad och Skaraborg – från mark och stomme till färdigt hus.',
-    detailedDescription: `Vill du bygga ett attefallshus, ett rymligt garage eller ett nytt fritidsboende? Hos Dannes Bygg & Entreprenad AB bygger vi i lösvirke efter dina exakta önskemål och mått.
+    shortDescription: 'Kundanpassade villor, garage, attefallshus och förrådsbyggnader byggda i lösvirke från stabil grund till färdigt tak.',
+    heroText: 'Förverkliga ditt nybygge i Umeå och Västerbotten – från stabil grund och stomme till inflyttningsklart hus.',
+    detailedDescription: `Vill du bygga ett kundanpassat bostadshus, ett rymligt garage eller ett nytt attefallshus? Hos Jönssons Byggtjänst AB bygger vi i lösvirke med precision och yrkesstolthet utifrån dina ritningar och önskemål.
 
-Vi hjälper dig från idé till nyckelfärdigt bygge med stabil grund, täta konstruktioner och energieffektiva lösningar anpassade för det svenska klimatet.`,
+Vi hjälper dig genom hela byggprocessen med energieffektiva konstruktioner, noggrant utvalda material och konstruktioner anpassade för det norrländska klimatet.`,
     heroImage: '/service-smahusbyggnation.webp',
     image: '/service-smahusbyggnation.webp',
     href: '/tjanster#nybyggnation',
     tag: 'Nybyggnation',
     badge: 'Lösvirkesbygge',
     highlights: [
-      'Skräddarsydda attefallshus och garage',
+      'Skräddarsydda villor, garage och attefallshus',
       'Fritidshus och förrådsbyggnader',
       'Gediget hantverk i lösvirke från grund till tak',
       'Hjälp med ritningar och bygglovsunderlag',
     ],
     faq: [
       {
-        question: 'Hur lång tid tar ett attefallshus eller garage?',
-        answer: 'Ett nyckelfärdigt attefallshus eller garage tar vanligtvis mellan 4 och 8 veckor från byggstart till färdigställande.',
+        question: 'Hur lång tid tar en nybyggnation eller ett garage?',
+        answer: 'Ett nyckelfärdigt garage eller attefallshus tar vanligtvis mellan 4 och 8 veckor från byggstart till färdigställande, medan en villa planeras med en tydlig etappindelad tidsplan.',
       },
       {
         question: 'Hjälper ni till med bygglov och anmälan?',
@@ -66,11 +66,11 @@ Vi hjälper dig från idé till nyckelfärdigt bygge med stabil grund, täta kon
   {
     slug: 'renovering',
     title: 'Renovering',
-    shortDescription: 'Gediget hantverk inom kök, badrum, golvläggning och fönsterbyten med fullt fokus på finish och kvalitet.',
-    heroText: 'Förvandla ditt hem med noggrant hantverk och professionell renovering i Mariestad och Skaraborg.',
-    detailedDescription: `Planerar du att renovera köket, badrummet eller göra en genomgripande renovering av hela bostaden? Dannes Bygg & Entreprenad AB hjälper dig genom hela processen med stor yrkesstolthet.
+    shortDescription: 'Gediget hantverk inom kök, badrum, ytskikt och fönsterbyten med fullt fokus på finish och kvalitet.',
+    heroText: 'Förvandla ditt hem med noggrant hantverk och professionell renovering i Umeå och Västerbotten.',
+    detailedDescription: `Planerar du att renovera köket, badrummet eller göra en genomgripande renovering av hela bostaden? Jönssons Byggtjänst AB hjälper dig genom hela processen med stor yrkesstolthet.
 
-Vi utför allt från köksmontage och certifierade våtrumsarbeten till golvläggning, fönsterbyten och specialsnickerier. Som privatperson nyttjar du 30 % ROT-avdrag direkt på fakturan.`,
+Vi utför allt från köksmontage och certifierade våtrumsarbeten till golvläggning, fönsterbyten och snickerier. Som privatperson nyttjar du 30 % ROT-avdrag direkt på fakturan.`,
     heroImage: '/service-renovering.webp',
     image: '/service-renovering.webp',
     href: '/tjanster#renovering',
@@ -95,12 +95,12 @@ Vi utför allt från köksmontage och certifierade våtrumsarbeten till golvläg
   },
   {
     slug: 'tillbyggnad',
-    title: 'Tillbyggnad',
-    shortDescription: 'Fler kvadratmeter boyta, inglasade uterum, rymliga altaner och taklyft anpassade efter husets arkitektur.',
-    heroText: 'Skapa mer plats att leva på med kundanpassade tillbyggnader och altaner i Skaraborg.',
-    detailedDescription: `Behöver du större boyta, ett nytt sovrum eller en rymlig altan? En genomtänkt tillbyggnad är det bästa sättet att öka både trivsel och fastighetsvärde.
+    title: 'Montage och Tillbyggnad',
+    shortDescription: 'Fler kvadratmeter boyta, inglasade uterum, rymliga altaner, fasadbyten och takarbeten.',
+    heroText: 'Skapa mer plats att leva på med kundanpassade tillbyggnader och montage i Umeå med omnejd.',
+    detailedDescription: `Behöver du större boyta, ett extra rum eller en rymlig altan? En genomtänkt tillbyggnad är det bästa sättet att öka både trivsel och fastighetsvärde.
 
-Vi bygger till villor och fritidshus med nyckelfärdiga lösningar som harmonierar med husets befintliga stil och arkitektur.`,
+Vi utför stommontering, fasadarbeten, tak och tillbyggnader som harmonierar med fastighetens befintliga stil och arkitektur.`,
     heroImage: '/service-ombyggnation.webp',
     image: '/service-ombyggnation.webp',
     href: '/tjanster#tillbyggnad',
@@ -109,8 +109,8 @@ Vi bygger till villor och fritidshus med nyckelfärdiga lösningar som harmonier
     highlights: [
       'Utbyggnad av villa och fritidshus',
       'Altaner, trädäck och verandor',
-      'Inglasade uterum',
-      'Taklyft och fasadarbeten',
+      'Fasadbyte och takarbeten',
+      'Stommontering och fönstermontage',
     ],
     faq: [
       {
@@ -121,31 +121,31 @@ Vi bygger till villor och fritidshus med nyckelfärdiga lösningar som harmonier
   },
   {
     slug: 'totalentreprenad',
-    title: 'Totalentreprenad',
-    shortDescription: 'Ett samlat helhetsansvar från idé och 3D-ritning med inredare till godkänt och nyckelfärdigt resultat.',
-    heroText: 'Bekymmersfritt byggande – en enda kontaktperson för alla hantverkare.',
-    detailedDescription: `Med totalentreprenad från Dannes Bygg & Entreprenad AB slipper du samordna snickare, elektriker, rörmokare och målare på egen hand.
+    title: 'Betong och Totalentreprenad',
+    shortDescription: 'Ett samlat helhetsansvar från betongplatta och grundläggning till godkänt och nyckelfärdigt resultat.',
+    heroText: 'Bekymmersfritt byggande – en enda kontaktperson för grund, betong och byggnation.',
+    detailedDescription: `Med totalentreprenad från Jönssons Byggtjänst AB slipper du samordna snickare, elektriker, rörmokare och betongarbetare på egen hand.
 
-Daniel Larsson är din personliga kontaktperson genom hela projektet. Vi tar det fulla ansvaret för planering, kvalitet och genomförande med fasta priser och tydliga tidsplaner.`,
+Alexander Jönsson är din personliga projektledare genom hela projektet. Vi tar det fulla ansvaret för planering, kvalitet och genomförande med fasta priser och tydliga tidsplaner.`,
     heroImage: '/service-totalentreprenad.webp',
     image: '/service-totalentreprenad.webp',
     href: '/tjanster#totalentreprenad',
     tag: 'Totalentreprenad',
     badge: '100% Trygghet',
     highlights: [
-      'En enda projektledare (Daniel Larsson)',
-      'Fotorealistiska 3D-ritningar med inredare',
+      'En enda projektledare (Alexander Jönsson)',
+      'Betonggjutning, platta på mark och grunder',
       'Full samordning av el, VVS, snickeri och måleri',
       'Tydlig tidsplan och fast pris',
     ],
     faq: [
       {
         question: 'Vad innebär totalentreprenad för mig som beställare?',
-        answer: 'Du har endast ett avtal och en kontaktperson. Vi leder och ansvarar för alla yrkesgrupper så att hela bygget flyter på tryggt och enligt tidsplan.',
+        answer: 'Du har endast ett avtal och en kontaktperson. Vi leder och ansvarar för alla moment och yrkesgrupper så att hela bygget flyter på tryggt och enligt tidsplan.',
       },
       {
-        question: 'Erbjuder ni 3D-ritningar innan start?',
-        answer: 'Ja, vi kan visualisera ditt projekt i fotorealistisk 3D tillsammans med inredare innan arbetet startar så att du ser slutresultatet i förväg.',
+        question: 'Utför ni även betong- och grundarbeten?',
+        answer: 'Ja, vi har stor erfarenhet av betonggjutning, armering och grundläggning för såväl garage och villor som tillbyggnader.',
       },
     ],
   },

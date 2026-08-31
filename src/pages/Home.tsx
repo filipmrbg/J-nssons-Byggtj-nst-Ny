@@ -15,9 +15,9 @@ import ReviewCard from '../components/ReviewCard';
 import SocialBanner from '../components/SocialBanner';
 import ProjectsGallery from '../components/ProjectsGallery';
 import FAQAccordion from '../components/FAQAccordion';
-import CallModal from '../components/CallModal';
 import { ServiceIcon } from '../components/ServiceIcons';
 import { usePageTitle } from '../hooks/usePageTitle';
+import { useCallModal } from '../context/CallModalContext';
 import services, { ServiceItem } from '../data/services';
 import images from '../data/images';
 
@@ -52,13 +52,13 @@ const homeFaqItems = [
 
 export default function Home() {
   usePageTitle(
-    'Dannes Bygg & Entreprenad AB | Snickeri & Renovering i Mariestad & Skaraborg',
-    'Dannes Bygg & Entreprenad AB utför allt inom snickeri, renovering, tillbyggnad, totalentreprenad och 3D-ritningar med inredare i Mariestad och Skaraborg. Kontakta Daniel för fri offert!'
+    'Jönssons Byggtjänst AB | Nyproduktion, Renovering och Betong i Umeå',
+    'Jönssons Byggtjänst AB utför nyproduktion, renovering, montage och betongarbeten i Umeå och Västerbotten. Kontakta Alexander Jönsson för fri offert!'
   );
 
+  const { handleCallClick } = useCallModal();
   const heroBgRef = useRef<HTMLDivElement>(null);
   const heroVideoRef = useRef<HTMLVideoElement>(null);
-  const [isCallModalOpen, setIsCallModalOpen] = useState(false);
 
   useEffect(() => {
     let ticking = false;
@@ -147,7 +147,7 @@ export default function Home() {
         >
           <video
             ref={heroVideoRef}
-            src="https://d8j0ntlcm91z4.cloudfront.net/user_3G5LlmMYORSdAk8SxzXrK2S0Is5/hf_20260821_174947_7e05591f-10fc-4e7f-88c6-98aa7c0b9577.mp4"
+            src="/hero-video.mp4"
             preload="auto"
             autoPlay
             loop
@@ -160,7 +160,7 @@ export default function Home() {
               objectPosition: 'center',
             }}
           >
-            <source src="https://d8j0ntlcm91z4.cloudfront.net/user_3G5LlmMYORSdAk8SxzXrK2S0Is5/hf_20260821_174947_7e05591f-10fc-4e7f-88c6-98aa7c0b9577.mp4" type="video/mp4" />
+            <source src="/hero-video.mp4" type="video/mp4" />
           </video>
         </div>
         {/* Dark overlay */}
@@ -194,29 +194,32 @@ export default function Home() {
                 display: 'block',
                 marginBottom: '14px',
               }}>
-                MARIESTAD • SKARABORG • VÄSTRA GÖTALAND
+                UMEÅ • VÄSTERBOTTEN • HOLMSUND • VÄNNÄS • SÄVAR
               </span>
             </ScrollReveal>
 
-            {/* Huge Bold Headline (H1) using Outfit font */}
-            <ScrollReveal animation="fade-up" delay={100} duration={0.8}>
-              <h1 style={{
-                fontFamily: "'Outfit', sans-serif",
-                color: '#ffffff',
-                fontSize: 'clamp(2.8rem, 6.5vw, 5.2rem)',
-                fontWeight: 900,
-                lineHeight: 0.98,
-                textTransform: 'uppercase',
-                letterSpacing: '-0.01em',
-                margin: '0 0 24px 0',
-                textShadow: '0 4px 18px rgba(0, 0, 0, 0.75)',
-              }}>
-                DANNES BYGG &<br />ENTREPRENAD
-              </h1>
-            </ScrollReveal>
+            {/* Huge Bold Headline (H1) with Elite Cover style reveal animation */}
+            <h1 style={{
+              fontFamily: "'Outfit', sans-serif",
+              color: '#ffffff',
+              fontSize: 'clamp(2.8rem, 6.5vw, 5.2rem)',
+              fontWeight: 900,
+              lineHeight: 1.02,
+              textTransform: 'uppercase',
+              letterSpacing: '-0.01em',
+              margin: '0 0 24px 0',
+              textShadow: '0 4px 18px rgba(0, 0, 0, 0.75)',
+            }}>
+              <span className="hero-reveal-line">
+                <span className="hero-reveal-inner hero-delay-1">JÖNSSONS</span>
+              </span>
+              <span className="hero-reveal-line">
+                <span className="hero-reveal-inner hero-delay-2">BYGGTJÄNST AB</span>
+              </span>
+            </h1>
 
             {/* Subtitle / Description */}
-            <ScrollReveal animation="fade-up" delay={200} duration={0.8}>
+            <ScrollReveal animation="fade-up" delay={260} duration={0.8}>
               <p style={{
                 fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif",
                 color: 'rgba(255, 255, 255, 0.88)',
@@ -226,13 +229,15 @@ export default function Home() {
                 margin: '0 0 36px 0',
                 textShadow: '0 2px 12px rgba(0, 0, 0, 0.85)',
                 fontWeight: 400,
+                borderLeft: '2px solid var(--color-primary)',
+                paddingLeft: '16px',
               }}>
-                Utför allt inom snickeri & renoveringsprojekt i Mariestad och Skaraborg. Från 3D-ritningar tillsammans med inredare till nyckelfärdiga lösningar med högsta precision och yrkesstolthet.
+                Professionell byggfirma i Umeå med expertis inom nyproduktion, renovering, montage och betongarbeten. Vi levererar gediget hantverk med högsta kvalitet och personligt engagemang.
               </p>
             </ScrollReveal>
 
             {/* Action Buttons */}
-            <ScrollReveal animation="fade-up" delay={300} duration={0.8}>
+            <ScrollReveal animation="fade-up" delay={400} duration={0.8}>
               <div style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -246,17 +251,12 @@ export default function Home() {
                 <Button
                   variant="outline"
                   size="lg"
-                  href="tel:0768267271"
-                  onClick={(e) => {
-                    if (window.innerWidth > 768) {
-                      e.preventDefault();
-                      setIsCallModalOpen(true);
-                    }
-                  }}
+                  href="tel:0765785167"
+                  onClick={handleCallClick}
                 >
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
                     <Phone size={18} />
-                    Ring 076-826 72 71
+                    Ring 076-578 51 67
                   </span>
                 </Button>
               </div>
@@ -264,12 +264,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* ── CALL MODAL POPUP ────────────────────────────────────── */}
-      <CallModal
-        isOpen={isCallModalOpen}
-        onClose={() => setIsCallModalOpen(false)}
-      />
 
       {/* ── SECTION 2: VÅRA TJÄNSTER (MODERN CLEAN PHOTO CARDS) ───── */}
       <section
@@ -324,7 +318,7 @@ export default function Home() {
                   lineHeight: 1.65,
                   margin: '0 0 12px 0',
                 }}>
-                  Från snickeri och renovering till tillbyggnad, altaner och totalentreprenad i Mariestad och Skaraborg.
+                  Från nyproduktion och renovering till montage och betongarbeten i Umeå och Västerbotten.
                 </p>
                 <Link
                   to="/tjanster"
@@ -371,7 +365,7 @@ export default function Home() {
                     const card = e.currentTarget;
                     card.style.transform = 'translateY(-6px)';
                     card.style.boxShadow = '0 20px 40px rgba(15, 23, 42, 0.12)';
-                    card.style.borderColor = 'rgba(234, 88, 12, 0.3)';
+                    card.style.borderColor = 'rgba(220, 38, 38, 0.3)';
                     const img = card.querySelector('.card-photo') as HTMLElement;
                     if (img) img.style.transform = 'scale(1.05)';
                   }}
@@ -504,7 +498,7 @@ export default function Home() {
               }}>
                 <img
                   src={images.about.hero.url}
-                  alt="Dannes Bygg & Entreprenad AB"
+                  alt="Jönssons Byggtjänst AB"
                   style={{
                     width: '100%',
                     height: '100%',
@@ -527,7 +521,7 @@ export default function Home() {
                   lineHeight: 1.2,
                   margin: '0 0 14px 0',
                 }}>
-                  Din lokala snickare & byggpartner i Mariestad & Skaraborg
+                  Din lokala byggpartner i Umeå och Västerbotten
                 </h2>
               </ScrollReveal>
               <ScrollReveal animation="scale-x-left" delay={200} duration={0.6}>
@@ -540,16 +534,16 @@ export default function Home() {
                   lineHeight: 1.75,
                   margin: '0 0 32px 0',
                 }}>
-                  Bakom Dannes Bygg & Entreprenad AB står Daniel Larsson. Med bas i Mariestad utför vi allt inom snickeri, renovering, tillbyggnad, altaner och totalentreprenad i hela Skaraborg. Vi kombinerar traditionellt snickarkunnande med moderna 3D-ritningar tillsammans med inredare – så att du får ett perfekt planerat projekt från start till mål.
+                  Bakom Jönssons Byggtjänst AB står Alexander Jönsson. Med bas i Umeå utför vi allt inom nyproduktion, renovering, montage och professionella betongarbeten i hela Västerbotten. Vi kombinerar gedigen yrkeskunskap med personligt engagemang och noggrann planering – så att du får ett perfekt genomfört projekt från start till mål.
                 </p>
               </ScrollReveal>
               <ScrollReveal animation="fade-right" duration={0.8} delay={200}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                   {[
-                    'En och samma kontaktperson – Daniel Larsson från start till mål',
+                    'En och samma kontaktperson – Alexander Jönsson från start till mål',
                     'Tydliga offerter, fasta priser och direkt ROT-avdrag (30%)',
-                    '3D-ritningar med inredare för perfekt visualisering före start',
-                    'Lokal närvaro och snabb service i Mariestad & Skaraborg',
+                    'Totalentreprenad för nybyggnation, renovering, montage och betong',
+                    'Lokal närvaro och starkt kvalitetsfokus i Umeå med omnejd',
                   ].map((item, i) => (
                     <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                       <CheckCircle2 size={24} color="var(--color-primary)" style={{ flexShrink: 0 }} />
@@ -575,130 +569,105 @@ export default function Home() {
       {/* ── SECTION 4: REFERENSER / PROJEKT ──────────────────────── */}
       <ProjectsGallery />
 
-      {/* ── SECTION 5: HUR DET FUNGERAR (3-STEGS PROCESS MED PILAR) ── */}
+      {/* ── SECTION 5: HUR DET FUNGERAR ── */}
       <section style={{
-        background: '#ffffff',
-        padding: 'clamp(60px, 8vw, 100px) 0',
-        borderTop: '1px solid #e2e8f0',
+        background: '#111827',
+        padding: 'clamp(72px, 9vw, 110px) 0',
+        position: 'relative',
       }}>
         <div style={container}>
-          {/* Clean Authentic Split-Header */}
-          <div style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'flex-end',
-            flexWrap: 'wrap',
-            gap: '24px',
-            marginBottom: '44px',
-          }}>
-            <div style={{ maxWidth: '540px' }}>
-              <ScrollReveal animation="fade-right">
-                <span style={{
-                  color: 'var(--color-primary)',
-                  fontWeight: 700,
-                  fontSize: '0.82rem',
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
-                  display: 'block',
-                  marginBottom: '8px',
-                }}>
-                  Enkelt & tryggt
-                </span>
+          {/* Header */}
+          <ScrollReveal animation="fade-up">
+            <div style={{
+              borderBottom: '1px solid rgba(255,255,255,0.1)',
+              paddingBottom: '32px',
+              marginBottom: '0',
+            }}>
+              <span style={{
+                color: 'var(--color-primary)',
+                fontWeight: 700,
+                fontSize: '0.78rem',
+                letterSpacing: '0.1em',
+                textTransform: 'uppercase',
+                display: 'block',
+                marginBottom: '12px',
+              }}>
+                Arbetsgång
+              </span>
+              <div className="process-header-row" style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'flex-end',
+                gap: '40px',
+                flexWrap: 'wrap',
+              }}>
                 <h2 style={{
-                  color: 'var(--color-text-dark)',
+                  color: '#ffffff',
                   fontWeight: 800,
-                  fontSize: 'clamp(1.9rem, 3.4vw, 2.6rem)',
+                  fontSize: 'clamp(1.8rem, 3.4vw, 2.5rem)',
                   letterSpacing: '-0.025em',
                   margin: 0,
-                  lineHeight: 1.2,
+                  lineHeight: 1.15,
+                  maxWidth: '500px',
                 }}>
-                  Så går det till från idé till verklighet
+                  Tre steg till ditt färdiga projekt
                 </h2>
-              </ScrollReveal>
-            </div>
-
-            <div style={{ maxWidth: '420px' }}>
-              <ScrollReveal animation="fade-left" delay={150}>
                 <p style={{
-                  color: 'var(--color-gray-600)',
-                  fontSize: '1rem',
-                  lineHeight: 1.65,
+                  color: 'rgba(255,255,255,0.5)',
+                  fontSize: '0.95rem',
+                  lineHeight: 1.7,
                   margin: 0,
+                  maxWidth: '380px',
                 }}>
-                  Från första kontakt till nyckelfärdigt resultat i tre enkla steg med full transparens och trygghet.
+                  En kontaktperson, tydliga priser och full insyn — från första samtal till slutbesiktning.
                 </p>
-              </ScrollReveal>
+              </div>
             </div>
-          </div>
+          </ScrollReveal>
 
-          <div className="steps-grid-wrapper" style={{
-            display: 'flex',
-            alignItems: 'flex-start',
-            justifyContent: 'center',
+          {/* Three columns — straightforward */}
+          <div className="process-cols" style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(3, 1fr)',
             gap: '0',
-            textAlign: 'center',
           }}>
             {[
               {
-                icon: Phone,
-                title: '1. Kontakta oss',
-                desc: 'Berätta om dina planer och idéer. Vi ger kostnadsfri rådgivning och bollar möjligheter för ditt projekt.',
+                title: 'Kontakta oss',
+                desc: 'Ring, mejla eller fyll i formuläret. Berätta om ditt projekt så återkopplar vi inom 24 timmar.',
               },
               {
-                icon: MapPin,
-                title: '2. Platsbesök & offert',
-                desc: 'Vi går igenom förutsättningarna på plats och tar fram en tydlig offert med fast pris och tidsplan.',
+                title: 'Platsbesök och offert',
+                desc: 'Vi kommer ut, tittar på förutsättningarna och tar fram en tydlig offert med fast pris.',
               },
               {
-                icon: Hammer,
-                title: '3. Vi bygger',
-                desc: 'Vi utför arbetet enligt överenskommelse med hög kvalitet, full insyn och trygga garantier.',
+                title: 'Vi bygger',
+                desc: 'Arbetet utförs med yrkesstolthet, löpande kontakt och trygga garantier.',
               },
-            ].map(({ icon: Icon, title, desc }, i) => (
-              <div key={i} style={{ display: 'contents' }}>
-                <ScrollReveal animation="blur-in" delay={i * 150} duration={0.8}>
-                  <div className="step-card" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', flex: '1', maxWidth: '280px' }}>
-                    <div style={{
-                      width: '70px',
-                      height: '70px',
-                      background: 'var(--color-primary)',
-                      borderRadius: 'var(--border-radius-md)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      marginBottom: '20px',
-                    }}>
-                      <Icon size={28} color="#1a1f2e" />
-                    </div>
-                    <h3 style={{
-                      color: 'var(--color-text-dark)',
-                      fontWeight: 700,
-                      fontSize: '1.15rem',
-                      margin: '0 0 12px 0',
-                    }}>
-                      {title}
-                    </h3>
-                    <p style={{
-                      color: 'var(--color-gray-600)',
-                      fontSize: '0.95rem',
-                      lineHeight: 1.65,
-                      margin: 0,
-                      maxWidth: '260px',
-                    }}>
-                      {desc}
-                    </p>
-                  </div>
-                </ScrollReveal>
-                {i < 2 && (
-                  <div className="step-arrow">
-                    <svg width="65" height="24" viewBox="0 0 65 24" fill="none" stroke="#C4C4C4" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.75 }}>
-                      <path d="M 5 12 C 20 10, 40 10, 58 11" />
-                      <path d="M 49 5 C 52 8, 56 10, 58 11" />
-                      <path d="M 48 18 C 51 15, 56 12, 58 11" />
-                    </svg>
-                  </div>
-                )}
-              </div>
+            ].map(({ title, desc }, i) => (
+              <ScrollReveal key={i} animation="fade-up" delay={i * 120} duration={0.6}>
+                <div style={{
+                  padding: 'clamp(24px, 3vw, 36px)',
+                  borderLeft: i > 0 ? '1px solid rgba(255,255,255,0.08)' : 'none',
+                }}>
+                  <h3 style={{
+                    color: '#ffffff',
+                    fontWeight: 700,
+                    fontSize: '1.1rem',
+                    margin: '0 0 10px 0',
+                  }}>
+                    {title}
+                  </h3>
+                  <p style={{
+                    color: 'rgba(255,255,255,0.45)',
+                    fontSize: '0.93rem',
+                    lineHeight: 1.7,
+                    margin: 0,
+                  }}>
+                    {desc}
+                  </p>
+                </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -809,7 +778,7 @@ export default function Home() {
                       <Star key={i} size={15} fill="#FBBC05" color="#FBBC05" />
                     ))}
                   </div>
-                  <span style={{ color: 'var(--color-gray-600)', fontSize: '0.85rem' }}>(Omdömen i Skaraborg)</span>
+                  <span style={{ color: 'var(--color-gray-600)', fontSize: '0.85rem' }}>(Omdömen i Umeå och Västerbotten)</span>
                 </div>
               </ScrollReveal>
             </div>
@@ -818,30 +787,30 @@ export default function Home() {
           <div className="reviews-grid">
             {[
               {
-                name: 'Alexander Lindberg',
-                location: 'Mariestad',
-                text: 'Vi anlitade Dannes Bygg & Entreprenad AB för en totalrenovering av kök och vardagsrum. Otroligt proffsigt bemötande från Daniel och fantastiskt smidigt med 3D-ritningarna innan start så vi visste exakt hur det skulle bli. Perfekt finish och snabbt utfört!',
+                name: 'Johan Eriksson',
+                location: 'Umeå',
+                text: 'Vi anlitade Jönssons Byggtjänst AB för nybyggnation av vårt garage och gjutning av betongplattan. Alexander och teamet var fantastiskt duktiga, punktliga och höll både tidsplan och budget perfekt. Kan varmt rekommenderas!',
                 stars: 5,
                 date: 'för 2 veckor sedan',
-                authorSub: 'Lokal guide • 18 omdömen',
+                authorSub: 'Lokal guide • 14 omdömen',
                 avatarUrl: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=120&h=120'
               },
               {
-                name: 'Sofia & Henrik Berg',
-                location: 'Skövde',
-                text: 'Daniel hjälpte oss med en tillbyggnad och ett stort trädäck. Från första skissen till färdigt bygge flöt allt på helt utan problem. Mycket noggrann hantverkare som höll budgeten exakt.',
+                name: 'Karin och Magnus Lindgren',
+                location: 'Holmsund',
+                text: 'Alexander hjälpte oss med en omfattande renovering och stommontage. Otroligt smidigt med en engagerad hantverkare som tar fullt ansvar för hela processen. Slutresultatet blev över förväntan!',
                 stars: 5,
                 date: 'för en månad sedan',
-                authorSub: '9 omdömen',
+                authorSub: '8 omdömen',
                 avatarUrl: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=120&h=120'
               },
               {
-                name: 'Mikael Eklund',
-                location: 'Töreboda',
-                text: 'Toppklassigt snickeriarbete och totalentreprenad vid vår renovering. Daniel samordnade allt med precision och resultatet överträffade alla förväntningar. Ett hantverksföretag man verkligen kan lita på!',
+                name: 'Markus Lundström',
+                location: 'Vännäs',
+                text: 'Grymt bra bemötande och proffsigt betong- och snickeriarbete. Alltid raka rör, bra kommunikation och ett hantverk av absolut högsta klass. Kommer definitivt anlita Jönssons Byggtjänst igen.',
                 stars: 5,
                 date: 'för 2 månader sedan',
-                authorSub: 'Lokal guide • 24 omdömen',
+                authorSub: 'Lokal guide • 19 omdömen',
                 avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=120&h=120'
               },
             ].map((review, i) => {
@@ -867,7 +836,7 @@ export default function Home() {
         <div style={{
           position: 'absolute',
           inset: 0,
-          background: 'radial-gradient(ellipse at 85% 25%, rgba(234, 88, 12, 0.08) 0%, transparent 60%)',
+          background: 'radial-gradient(ellipse at 85% 25%, rgba(220, 38, 38, 0.08) 0%, transparent 60%)',
           pointerEvents: 'none',
         }} />
         <div style={{ ...container, position: 'relative', zIndex: 1 }}>
@@ -967,11 +936,43 @@ export default function Home() {
           color: var(--color-primary);
         }
 
-        .steps-grid-wrapper {
-          display: flex;
-          align-items: flex-start;
-          justify-content: center;
+        /* Elite Cover style hero text reveal animation */
+        .hero-reveal-line {
+          display: block;
+          overflow: hidden;
+          padding: 0.18em 0 0.12em 0;
         }
+        .hero-reveal-line + .hero-reveal-line {
+          margin-top: -0.16em;
+        }
+        .hero-reveal-inner {
+          display: block;
+          transform: translateY(115%) rotate(1.2deg);
+          transform-origin: 0% 100%;
+          opacity: 0;
+          animation: heroSlideUpMask 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+          will-change: transform, opacity;
+        }
+        .hero-reveal-inner.hero-delay-1 {
+          animation-delay: 0.12s;
+        }
+        .hero-reveal-inner.hero-delay-2 {
+          animation-delay: 0.32s;
+        }
+        @keyframes heroSlideUpMask {
+          0% {
+            transform: translateY(115%) rotate(1.2deg);
+            opacity: 0;
+          }
+          30% {
+            opacity: 1;
+          }
+          100% {
+            transform: translateY(0%) rotate(0deg);
+            opacity: 1;
+          }
+        }
+
         .review-card-el {
           background: var(--color-white);
           border: 1px solid #EDE8E0;
@@ -986,25 +987,19 @@ export default function Home() {
           transform: translateY(-5px) rotate(-0.5deg);
           box-shadow: 0 16px 40px rgba(28,21,16,0.10);
         }
-        .step-arrow {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          width: 80px;
-          height: 70px;
-        }
         @media (max-width: 1024px) {
           .spaced-screenshot-grid { grid-template-columns: repeat(2, 1fr) !important; }
           .reviews-grid { grid-template-columns: repeat(2, 1fr) !important; }
+        }
+        @media (max-width: 860px) {
+          .process-header-row { flex-direction: column !important; align-items: flex-start !important; }
+          .process-cols { grid-template-columns: 1fr !important; }
+          .process-cols > div > div { border-left: none !important; border-top: 1px solid rgba(255,255,255,0.08) !important; }
         }
         @media (max-width: 768px) {
           .spaced-screenshot-grid { grid-template-columns: 1fr !important; }
           .two-col { grid-template-columns: 1fr !important; gap: 32px !important; }
           .reviews-grid { grid-template-columns: 1fr !important; gap: 20px !important; }
-          .steps-grid-wrapper { flex-direction: column !important; align-items: center !important; gap: 24px !important; }
-          .step-arrow {
-            transform: rotate(90deg);
-          }
         }
       `}</style>
     </main>

@@ -1,4 +1,5 @@
-import { Phone, X, UserCheck } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Phone, X, User, Copy, Check, Clock, Mail } from 'lucide-react';
 
 interface CallModalProps {
   isOpen: boolean;
@@ -6,16 +7,33 @@ interface CallModalProps {
 }
 
 export default function CallModal({ isOpen, onClose }: CallModalProps) {
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    if (isOpen) {
+      window.addEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = 'hidden';
+    }
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
-  const contacts = [
-    {
-      name: 'Dannes Bygg & Entreprenad AB',
-      role: 'Daniel Larsson',
-      phone: '076-826 72 71',
-      tel: 'tel:0768267271',
-    },
-  ];
+  const phoneDisplay = '076-578 51 67';
+  const phoneRaw = '0765785167';
+
+  const handleCopy = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    navigator.clipboard.writeText(phoneDisplay);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
 
   return (
     <div
@@ -28,8 +46,8 @@ export default function CallModal({ isOpen, onClose }: CallModalProps) {
         justifyContent: 'center',
         padding: '20px',
         background: 'rgba(15, 23, 42, 0.75)',
-        backdropFilter: 'blur(6px)',
-        animation: 'fadeIn 0.25s ease-out',
+        backdropFilter: 'blur(8px)',
+        animation: 'callModalFadeIn 0.2s ease-out',
       }}
       onClick={onClose}
     >
@@ -37,19 +55,20 @@ export default function CallModal({ isOpen, onClose }: CallModalProps) {
         style={{
           position: 'relative',
           width: '100%',
-          maxWidth: '440px',
+          maxWidth: '460px',
           background: '#ffffff',
           borderRadius: '24px',
-          padding: '32px 28px',
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.35)',
-          border: '1px solid rgba(255, 255, 255, 0.1)',
-          animation: 'scaleUp 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
+          padding: '36px 32px 32px',
+          boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.4)',
+          border: '1px solid rgba(226, 232, 240, 0.8)',
+          animation: 'callModalScaleUp 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
         }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
         <button
           onClick={onClose}
+          aria-label="Stäng"
           style={{
             position: 'absolute',
             top: '20px',
@@ -64,28 +83,31 @@ export default function CallModal({ isOpen, onClose }: CallModalProps) {
             justifyContent: 'center',
             cursor: 'pointer',
             color: '#64748b',
-            transition: 'background 0.2s ease, color 0.2s ease',
+            transition: 'background 0.2s ease, color 0.2s ease, transform 0.2s ease',
           }}
           onMouseEnter={(e) => {
             e.currentTarget.style.background = '#e2e8f0';
             e.currentTarget.style.color = '#0f172a';
+            e.currentTarget.style.transform = 'rotate(90deg)';
           }}
           onMouseLeave={(e) => {
             e.currentTarget.style.background = '#f1f5f9';
             e.currentTarget.style.color = '#64748b';
+            e.currentTarget.style.transform = 'rotate(0deg)';
           }}
         >
-          <X size={20} />
+          <X size={18} />
         </button>
 
-        {/* Modal Header */}
-        <div style={{ textAlign: 'center', marginBottom: '28px' }}>
+        {/* Header Icon & Title */}
+        <div style={{ textAlign: 'center', marginBottom: '24px' }}>
           <div
             style={{
-              width: '56px',
-              height: '56px',
-              background: 'rgba(234, 88, 12, 0.12)',
-              borderRadius: '16px',
+              width: '58px',
+              height: '58px',
+              background: 'rgba(220, 38, 38, 0.1)',
+              border: '1px solid rgba(220, 38, 38, 0.2)',
+              borderRadius: '18px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -96,109 +118,189 @@ export default function CallModal({ isOpen, onClose }: CallModalProps) {
           </div>
           <h2
             style={{
-              fontSize: '1.4rem',
+              fontSize: '1.45rem',
               fontWeight: 800,
               color: '#0f172a',
-              margin: '0 0 8px 0',
+              margin: '0 0 6px 0',
               fontFamily: 'var(--font-family)',
+              letterSpacing: '-0.02em',
             }}
           >
-            Ring Dannes Bygg & Entreprenad AB
+            Ring oss direkt
           </h2>
-          <p style={{ fontSize: '0.9rem', color: '#64748b', margin: 0, lineHeight: 1.5 }}>
-            Kontakta oss direkt för rådgivning, frågor och kostnadsfri kalkyl.
+          <p style={{ fontSize: '0.92rem', color: '#64748b', margin: 0, lineHeight: 1.5 }}>
+            Välkommen att kontakta Alexander för rådgivning, frågor eller kostnadsfritt platsbesök.
           </p>
         </div>
 
-
-        {/* Contacts List */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-          {contacts.map((c) => (
-            <a
-              key={c.name}
-              href={c.tel}
+        {/* Contact Card */}
+        <div
+          style={{
+            background: '#f8fafc',
+            border: '1.5px solid #e2e8f0',
+            borderRadius: '18px',
+            padding: '20px',
+            marginBottom: '20px',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '16px' }}>
+            <div
               style={{
+                width: '46px',
+                height: '46px',
+                borderRadius: '14px',
+                background: '#ffffff',
+                border: '1px solid #e2e8f0',
                 display: 'flex',
                 alignItems: 'center',
-                justifyContent: 'space-between',
-                padding: '16px 20px',
-                background: '#f8fafc',
-                border: '1.5px solid #e2e8f0',
-                borderRadius: '16px',
-                textDecoration: 'none',
-                transition: 'all 0.25s ease',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = '#ffffff';
-                e.currentTarget.style.borderColor = 'var(--color-primary)';
-                e.currentTarget.style.transform = 'translateY(-2px)';
-                e.currentTarget.style.boxShadow = '0 10px 25px rgba(234, 88, 12, 0.18)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = '#f8fafc';
-                e.currentTarget.style.borderColor = '#e2e8f0';
-                e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.boxShadow = 'none';
+                justifyContent: 'center',
+                flexShrink: 0,
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-                <div
-                  style={{
-                    width: '42px',
-                    height: '42px',
-                    borderRadius: '12px',
-                    background: '#ffffff',
-                    border: '1px solid #e2e8f0',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  }}
-                >
-                  <UserCheck size={20} color="var(--color-primary)" />
-                </div>
-                <div>
-                  <h3
-                    style={{
-                      margin: '0 0 2px 0',
-                      fontSize: '1.05rem',
-                      fontWeight: 700,
-                      color: '#0f172a',
-                    }}
-                  >
-                    {c.name}
-                  </h3>
-                  <span style={{ fontSize: '0.8rem', color: '#64748b', fontWeight: 500 }}>
-                    {c.phone}
-                  </span>
-                </div>
+              <User size={22} color="var(--color-primary)" />
+            </div>
+            <div>
+              <div style={{ fontWeight: 800, fontSize: '1.05rem', color: '#0f172a' }}>
+                Alexander Jönsson
               </div>
+              <div style={{ fontSize: '0.82rem', color: '#64748b', fontWeight: 500 }}>
+                Jönssons Byggtjänst AB • Umeå
+              </div>
+            </div>
+          </div>
 
-              <div
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  padding: '8px 14px',
-                  background: 'var(--color-primary)',
-                  color: '#1a1f2e',
-                  borderRadius: '10px',
-                  fontWeight: 700,
-                  fontSize: '0.85rem',
-                }}
-              >
-                <Phone size={14} /> RING
-              </div>
-            </a>
-          ))}
+          {/* Phone row with copy button */}
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              background: '#ffffff',
+              border: '1px solid #e2e8f0',
+              borderRadius: '12px',
+              padding: '10px 14px',
+              gap: '10px',
+            }}
+          >
+            <span
+              style={{
+                fontFamily: 'var(--font-family)',
+                fontSize: '1.15rem',
+                fontWeight: 800,
+                color: '#0f172a',
+                letterSpacing: '0.02em',
+              }}
+            >
+              {phoneDisplay}
+            </span>
+
+            <button
+              onClick={handleCopy}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                background: copied ? '#16a34a' : '#f1f5f9',
+                color: copied ? '#ffffff' : '#475569',
+                border: 'none',
+                padding: '6px 12px',
+                borderRadius: '8px',
+                fontSize: '0.82rem',
+                fontWeight: 600,
+                cursor: 'pointer',
+                transition: 'all 0.2s ease',
+              }}
+            >
+              {copied ? (
+                <>
+                  <Check size={14} /> Kopierat!
+                </>
+              ) : (
+                <>
+                  <Copy size={14} /> Kopiera
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+
+        {/* Primary Call Action Button */}
+        <a
+          href={`tel:${phoneRaw}`}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '10px',
+            width: '100%',
+            padding: '16px',
+            background: 'var(--color-primary)',
+            color: '#ffffff',
+            borderRadius: '14px',
+            fontWeight: 700,
+            fontSize: '1.05rem',
+            textDecoration: 'none',
+            boxShadow: '0 8px 24px rgba(220, 38, 38, 0.35)',
+            transition: 'all 0.25s ease',
+            marginBottom: '14px',
+            boxSizing: 'border-box',
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.background = 'var(--color-primary-hover)';
+            e.currentTarget.style.transform = 'translateY(-2px)';
+            e.currentTarget.style.boxShadow = '0 12px 28px rgba(220, 38, 38, 0.45)';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.background = 'var(--color-primary)';
+            e.currentTarget.style.transform = 'translateY(0)';
+            e.currentTarget.style.boxShadow = '0 8px 24px rgba(220, 38, 38, 0.35)';
+          }}
+        >
+          <Phone size={20} />
+          Ring nu ({phoneDisplay})
+        </a>
+
+        {/* Extra info footer */}
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '16px',
+            fontSize: '0.8rem',
+            color: '#94a3b8',
+            flexWrap: 'wrap',
+            paddingTop: '8px',
+          }}
+        >
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+            <Clock size={13} /> Vardagar 07:00 – 17:00
+          </span>
+          <span>•</span>
+          <a
+            href="mailto:jonssonsbyggtjanst@gmail.com"
+            style={{
+              color: '#64748b',
+              textDecoration: 'none',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '4px',
+              transition: 'color 0.2s',
+            }}
+            onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--color-primary)')}
+            onMouseLeave={(e) => (e.currentTarget.style.color = '#64748b')}
+          >
+            <Mail size={13} /> Skicka mejl istället
+          </a>
         </div>
 
         <style>{`
-          @keyframes fadeIn {
+          @keyframes callModalFadeIn {
             from { opacity: 0; }
             to { opacity: 1; }
           }
-          @keyframes scaleUp {
-            from { opacity: 0; transform: scale(0.94); }
+          @keyframes callModalScaleUp {
+            from { opacity: 0; transform: scale(0.92); }
             to { opacity: 1; transform: scale(1); }
           }
         `}</style>

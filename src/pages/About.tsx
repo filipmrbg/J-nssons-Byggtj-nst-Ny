@@ -12,29 +12,29 @@ const container: React.CSSProperties = {
 
 const teamMembers = [
   {
-    role: 'Ägare & Grundare / Finsnickare',
-    name: 'Daniel Larsson',
-    initials: 'D',
-    description: 'Driver Dannes Bygg & Entreprenad AB med passion för gediget snickeri, noggranna renoveringar och kundanpassade 3D-lösningar.',
+    role: 'Ägare och Grundare / Byggmästare',
+    name: 'Alexander Jönsson',
+    initials: 'A',
+    description: 'Driver Jönssons Byggtjänst AB med passion för gediget hantverk, nyproduktion, stomresning och betongkonstruktioner.',
   },
   {
-    role: 'Yrkeshantverkare & Snickare',
+    role: 'Yrkeshantverkare och Snickare',
     name: 'Jonas K.',
     initials: 'J',
-    description: 'Mångårig erfarenhet inom stomresning, köksmontering, altanbyggnationer och interiöra snickerier.',
+    description: 'Mångårig erfarenhet inom stomresning, köksmontering, tillbyggnader och interiöra snickerier.',
   },
   {
-    role: 'Yrkeshantverkare & Plattsättare / Montör',
+    role: 'Yrkeshantverkare och Betong / Montör',
     name: 'Marcus E.',
     initials: 'M',
-    description: 'Specialist på våtrum, badrumsrenoveringar, golvläggning och teknisk montering med högsta finish.',
+    description: 'Specialist på betonggjutning, grundarbeten, montage och exteriört byggnadsarbete med högsta finish.',
   },
 ];
 
 export default function About() {
   usePageTitle(
-    'Om Dannes Bygg & Entreprenad AB | Snickeri & Renovering i Mariestad',
-    'Läs om Dannes Bygg & Entreprenad AB. Daniel Larsson utför allt inom snickeri, renovering, tillbyggnad, totalentreprenad och 3D-ritningar med inredare i Mariestad och Skaraborg.'
+    'Om Jönssons Byggtjänst AB | Nyproduktion och Renovering i Umeå',
+    'Läs om Jönssons Byggtjänst AB. Alexander Jönsson och teamet utför nyproduktion, renovering, montage och betongarbeten i Umeå och Västerbotten.'
   );
   return (
     <main style={{ fontFamily: 'var(--font-family)' }}>
@@ -61,12 +61,12 @@ export default function About() {
                 lineHeight: 1.15,
                 letterSpacing: '-0.02em',
               }}>
-                Om Dannes Bygg & Entreprenad AB
+                Om Jönssons Byggtjänst AB
               </h1>
             </ScrollReveal>
             <ScrollReveal animation="fade-up" delay={150}>
               <p style={{ color: 'rgba(255,255,255,0.9)', fontSize: '1.08rem', margin: '0 auto', maxWidth: '640px', lineHeight: 1.6 }}>
-                Utför allt inom snickeri & renoveringsprojekt – från idé och 3D-ritningar med inredare till färdigt mästerverk i Mariestad och Skaraborg.
+                Utför allt inom nyproduktion, renovering, montage och betongarbeten – med högsta precision och yrkesstolthet i Umeå och Västerbotten.
               </p>
             </ScrollReveal>
           </div>
@@ -93,7 +93,7 @@ export default function About() {
               }}>
                 <img
                   src={images.about.hero.url || images.logoDark?.url || '/logo-dark.png'}
-                  alt="Dannes Bygg & Entreprenad AB"
+                  alt="Jönssons Byggtjänst AB"
                   loading="eager"
                   decoding="async"
                   style={{
@@ -122,7 +122,7 @@ export default function About() {
                   letterSpacing: '-0.03em',
                   margin: '0 0 20px 0',
                 }}>
-                  Professionellt hantverk med passion, precision och 3D-projektering
+                  Professionellt byggarbete med kvalitet, noggrannhet och trygghet
                 </h2>
               </ScrollReveal>
               <ScrollReveal animation="fade-up" delay={100}>
@@ -134,11 +134,11 @@ export default function About() {
                     margin: '0 0 20px 0',
                     fontWeight: 500,
                   }}>
-                    Dannes Bygg & Entreprenad AB drivs av Daniel Larsson och erbjuder ett komplett utbud av tjänster inom snickeri, renovering, tillbyggnad och totalentreprenad. Med bas i Mariestad verkar vi över hela Skaraborg för både privatpersoner och företag.
+                    Jönssons Byggtjänst AB drivs av Alexander Jönsson och erbjuder ett komplett utbud av tjänster inom nyproduktion, renovering, montage och betongarbeten. Med bas i Umeå verkar vi över hela Västerbotten för både privatpersoner och företag.
                   </p>
                   
                   <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--color-text-dark)', margin: '28px 0 12px 0' }}>
-                    Se ditt resultat innan bygget startar – 3D-ritningar med inredare
+                    Helhetslösningar från grund till färdigt montage
                   </h3>
                   <p style={{
                     color: 'var(--color-gray-600)',
@@ -146,7 +146,7 @@ export default function About() {
                     lineHeight: 1.8,
                     margin: '0 0 16px 0',
                   }}>
-                    Det som skiljer oss från traditionella byggfirmor är vårt nära samarbete med professionella inredare och fotorealistisk 3D-visualisering. Innan vi sätter igång ritar vi upp hela köket, badrummet eller utbyggnaden i detalj – så att du i lugn och ro kan justera materialval, belysning och funktioner.
+                    Vi tar hand om allt från stomresning, formsättning och gjutning av betongplattor till kompletta renoveringar, fasadbyten, altaner och montering. Genom att samordna alla moment säkerställer vi ett smidigt arbetsflöde och en slutprodukt som håller högsta nordiska standard.
                   </p>
                   <p style={{
                     color: 'var(--color-gray-600)',
@@ -154,12 +154,12 @@ export default function About() {
                     lineHeight: 1.8,
                     margin: '0 0 24px 0',
                   }}>
-                    När du anlitar Dannes Bygg & Entreprenad AB får du en trygg kontaktperson genom hela resan. Vi sätter stor ära i att hålla utlovade tider, lämna snyggt och städat efter oss samt leverera resultat som håller i generationer.
+                    När du anlitar Jönssons Byggtjänst AB får du en trygg kontaktperson genom hela resan. Vi sätter stor ära i att hålla utlovade tider, ha transparent kommunikation samt leverera hantverk som står starkt i många årtionden.
                   </p>
 
                   {/* Founder Quote Card */}
                   <div style={{
-                    background: 'rgba(234, 88, 12, 0.06)',
+                    background: 'rgba(220, 38, 38, 0.06)',
                     borderLeft: '4px solid var(--color-primary)',
                     padding: '24px 28px',
                     borderRadius: '0 16px 16px 0',
@@ -173,7 +173,7 @@ export default function About() {
                       lineHeight: 1.7,
                       margin: '0 0 10px 0',
                     }}>
-                      "Vi utför allt inom snickeri & renoveringsprojekt med största yrkesstolthet. Med personlig service, fasta priser och 3D-ritningar ser vi till att dina visioner blir verklighet precis som du önskat."
+                      "Vi utför nyproduktion, renoveringar, montage och betongarbeten med största yrkesstolthet. Med personlig service, fasta priser och noggrannhet ser vi till att dina byggdrömmar förverkligas precis som du önskat."
                     </p>
                     <span style={{
                       color: 'var(--color-primary)',
@@ -181,12 +181,12 @@ export default function About() {
                       fontSize: '0.9rem',
                       display: 'block',
                     }}>
-                      Daniel Larsson, Grundare & Ägare för Dannes Bygg & Entreprenad AB
+                      Alexander Jönsson, Grundare och Ägare för Jönssons Byggtjänst AB
                     </span>
                   </div>
 
                   <Button variant="primary" size="lg" href="/kontakt">
-                    Kontakta Daniel för rådgivning
+                    Kontakta Alexander för rådgivning
                   </Button>
                 </div>
               </ScrollReveal>
@@ -219,7 +219,7 @@ export default function About() {
                 maxWidth: '580px',
                 margin: '0 auto',
               }}>
-                Erfarna och engagerade hantverkare som levererar kvalitet och noggrannhet i Mariestad och Skaraborg.
+                Erfarna och engagerade hantverkare som levererar kvalitet och noggrannhet i Umeå och Västerbotten.
               </p>
             </ScrollReveal>
           </div>
@@ -246,7 +246,7 @@ export default function About() {
                 onMouseEnter={(e) => {
                   e.currentTarget.style.transform = 'translateY(-6px)';
                   e.currentTarget.style.boxShadow = '0 16px 36px rgba(0, 0, 0, 0.09)';
-                  e.currentTarget.style.borderColor = 'rgba(234, 88, 12, 0.3)';
+                  e.currentTarget.style.borderColor = 'rgba(220, 38, 38, 0.3)';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.transform = 'translateY(0)';
@@ -259,7 +259,7 @@ export default function About() {
                       width: '68px',
                       height: '68px',
                       borderRadius: '50%',
-                      background: i === 0 ? 'rgba(234, 88, 12, 0.12)' : 'rgba(15, 23, 42, 0.08)',
+                      background: i === 0 ? 'rgba(220, 38, 38, 0.12)' : 'rgba(15, 23, 42, 0.08)',
                       color: i === 0 ? 'var(--color-primary)' : 'var(--color-text-dark)',
                       display: 'flex',
                       alignItems: 'center',
@@ -267,7 +267,7 @@ export default function About() {
                       fontSize: '1.7rem',
                       fontWeight: 800,
                       margin: '0 auto 18px auto',
-                      border: i === 0 ? '2px solid rgba(234, 88, 12, 0.3)' : '2px solid rgba(15, 23, 42, 0.1)',
+                      border: i === 0 ? '2px solid rgba(220, 38, 38, 0.3)' : '2px solid rgba(15, 23, 42, 0.1)',
                     }}>
                       {member.initials}
                     </div>

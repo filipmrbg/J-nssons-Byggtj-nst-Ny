@@ -1,11 +1,11 @@
 {
-  "name": "Dannes Bygg & Entreprenad AB",
-  "short_name": "Dannes Bygg",
-  "description": "Utför allt inom snickeri & renoveringsprojekt i Mariestad och Skaraborg. 3D-ritningar med inredare.",
+  "name": "Jönssons Byggtjänst AB",
+  "short_name": "Jönssons Bygg",
+  "description": "Utför nyproduktion, renovering, montage och betongarbeten i Umeå och Västerbotten.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#ea580c",
+  "theme_color": "#dc2626",
   "icons": [
     {
       "src": "/logo.png",
