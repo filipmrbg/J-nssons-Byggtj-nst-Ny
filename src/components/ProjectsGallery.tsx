@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, LayoutGrid, Play } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
 import Button from './Button';
 import images from '../data/images';
+
+type FilterGroup = 'Alla' | 'Nybyggnation' | 'Tillbyggnad & Uterum' | 'Bastu & Snickeri' | 'Tak & Badrum';
 
 interface ProjectItem {
   id: string;
@@ -11,6 +13,8 @@ interface ProjectItem {
   alt: string;
   title: string;
   description: string;
+  category: string;
+  filterGroup: Exclude<FilterGroup, 'Alla'>;
   objectPosition?: string;
 }
 
@@ -21,6 +25,8 @@ const projects: ProjectItem[] = [
     alt: 'Nyproduktion av fritidshus - Jönssons Byggtjänst AB',
     title: 'Nyproduktion av fritidshus',
     description: 'Nybyggd trävilla med stora gavelpartier och stående träpanel',
+    category: 'Nybyggnation',
+    filterGroup: 'Nybyggnation',
     objectPosition: 'center 25%',
   },
   {
@@ -29,6 +35,8 @@ const projects: ProjectItem[] = [
     alt: 'Uterum och altan under tak - Jönssons Byggtjänst AB',
     title: 'Uterum & altan under tak',
     description: 'Nybyggt inglasat uterum och skyddad uteplats i klassisk stil',
+    category: 'Uterum',
+    filterGroup: 'Tillbyggnad & Uterum',
     objectPosition: 'center 42%',
   },
   {
@@ -37,6 +45,8 @@ const projects: ProjectItem[] = [
     alt: 'Bastu och relax - Jönssons Byggtjänst AB',
     title: 'Bastu & relax',
     description: 'Platsbyggd bastu med glasdörr, vedeldat aggregat och furupanel',
+    category: 'Bastu',
+    filterGroup: 'Bastu & Snickeri',
     objectPosition: 'center 55%',
   },
   {
@@ -45,6 +55,8 @@ const projects: ProjectItem[] = [
     alt: 'Stomresning och montage - Jönssons Byggtjänst AB',
     title: 'Stomresning & montage',
     description: 'Effektivt montage av stomme och takkonstruktion med kran',
+    category: 'Montage',
+    filterGroup: 'Nybyggnation',
     objectPosition: 'center 42%',
   },
   {
@@ -53,6 +65,8 @@ const projects: ProjectItem[] = [
     alt: 'Tillbyggnad med skjutpartier - Jönssons Byggtjänst AB',
     title: 'Tillbyggnad & uterum',
     description: 'Tillbyggnad med spröjsade fönster, skjutpartier och trätrall',
+    category: 'Tillbyggnad',
+    filterGroup: 'Tillbyggnad & Uterum',
     objectPosition: 'center 58%',
   },
   {
@@ -61,6 +75,8 @@ const projects: ProjectItem[] = [
     alt: 'Nyproduktion i fjällmiljö - Jönssons Byggtjänst AB',
     title: 'Nyproduktion i fjällmiljö',
     description: 'Komplett stomresning och nybyggnation på plats',
+    category: 'Nybyggnation',
+    filterGroup: 'Nybyggnation',
     objectPosition: 'center 46%',
   },
   {
@@ -69,6 +85,8 @@ const projects: ProjectItem[] = [
     alt: 'Garage i Obbola - Jönssons Byggtjänst AB',
     title: 'Garage i Obbola',
     description: 'Nybyggnation av garage i Obbola',
+    category: 'Nybyggnation',
+    filterGroup: 'Nybyggnation',
   },
   {
     id: '2',
@@ -76,6 +94,8 @@ const projects: ProjectItem[] = [
     alt: 'Takbyte - Jönssons Byggtjänst AB',
     title: 'Takbyte',
     description: 'Renovering av tak och takbyte',
+    category: 'Tak',
+    filterGroup: 'Tak & Badrum',
   },
   {
     id: '3',
@@ -83,6 +103,8 @@ const projects: ProjectItem[] = [
     alt: 'Bastubygge - Jönssons Byggtjänst AB',
     title: 'Bastubygge',
     description: 'Vi har varit och byggt en bastu åt kund',
+    category: 'Bastu',
+    filterGroup: 'Bastu & Snickeri',
   },
   {
     id: '4',
@@ -90,6 +112,8 @@ const projects: ProjectItem[] = [
     alt: 'Renovering av badrum - Jönssons Byggtjänst AB',
     title: 'Renovering av badrum',
     description: 'Badrum och helrenovering av våtrum',
+    category: 'Badrum',
+    filterGroup: 'Tak & Badrum',
   },
   {
     id: '5',
@@ -97,6 +121,8 @@ const projects: ProjectItem[] = [
     alt: 'Farstukvist och Entré - Jönssons Byggtjänst AB',
     title: 'Farstukvist och Entré',
     description: 'Nybyggd farstukvist med snickarglädje och trätrappa',
+    category: 'Snickeri',
+    filterGroup: 'Bastu & Snickeri',
   },
   {
     id: '6',
@@ -104,14 +130,31 @@ const projects: ProjectItem[] = [
     alt: 'Utbyggnad i Borgafjäll - Jönssons Byggtjänst AB',
     title: 'Utbyggnad',
     description: 'Utbyggnad av fritidshus i Borgafjäll',
+    category: 'Tillbyggnad',
+    filterGroup: 'Tillbyggnad & Uterum',
   },
+];
+
+const filterGroups: FilterGroup[] = [
+  'Alla',
+  'Nybyggnation',
+  'Tillbyggnad & Uterum',
+  'Bastu & Snickeri',
+  'Tak & Badrum',
 ];
 
 export default function ProjectsGallery() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-  const total = projects.length;
+  const [viewMode, setViewMode] = useState<'marquee' | 'grid'>('marquee');
+  const [activeFilter, setActiveFilter] = useState<FilterGroup>('Alla');
 
-  // Lightbox keyboard navigation
+  const visibleProjects =
+    viewMode === 'grid' && activeFilter !== 'Alla'
+      ? projects.filter((p) => p.filterGroup === activeFilter)
+      : projects;
+
+  const total = visibleProjects.length;
+
   useEffect(() => {
     if (lightboxIndex === null) return;
 
@@ -130,6 +173,11 @@ export default function ProjectsGallery() {
       document.body.style.overflow = origOverflow;
     };
   }, [lightboxIndex, total]);
+
+  const toggleViewMode = () => {
+    setLightboxIndex(null);
+    setViewMode((prev) => (prev === 'marquee' ? 'grid' : 'marquee'));
+  };
 
   return (
     <section
@@ -156,7 +204,7 @@ export default function ProjectsGallery() {
           alignItems: 'flex-end',
           flexWrap: 'wrap',
           gap: '24px',
-          marginBottom: 'clamp(32px, 4vw, 44px)',
+          marginBottom: 'clamp(28px, 4vw, 40px)',
         }}>
           <div>
             <ScrollReveal animation="fade-right">
@@ -186,81 +234,182 @@ export default function ProjectsGallery() {
             </ScrollReveal>
           </div>
 
-          <div style={{ maxWidth: '400px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '14px', maxWidth: '420px' }}>
             <ScrollReveal animation="fade-left" delay={100}>
               <p
                 style={{
                   color: 'var(--color-gray-600)',
                   fontSize: '0.96rem',
                   lineHeight: 1.6,
-                  margin: 0,
+                  margin: '0 0 12px 0',
                 }}
               >
-                Se exempel på våra genomförda byggprojekt. Hovra för att pausa och klicka på en bild för att förstora.
+                {viewMode === 'marquee'
+                  ? 'Se exempel på våra genomförda byggprojekt. Hovra för att pausa och klicka på en bild för att förstora.'
+                  : 'Filtrera mellan projektkategorier och klicka på valfri bild för att öppna i helskärm.'}
               </p>
+              <button
+                type="button"
+                onClick={toggleViewMode}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  padding: '9px 16px',
+                  borderRadius: '999px',
+                  background: viewMode === 'grid' ? 'var(--color-text-dark)' : '#f8fafc',
+                  color: viewMode === 'grid' ? '#ffffff' : 'var(--color-text-dark)',
+                  border: '1px solid #cbd5e1',
+                  fontSize: '0.86rem',
+                  fontWeight: 700,
+                  fontFamily: 'var(--font-family)',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s ease',
+                }}
+              >
+                {viewMode === 'marquee' ? (
+                  <>
+                    <LayoutGrid size={15} />
+                    Visa alla {projects.length} projekt
+                  </>
+                ) : (
+                  <>
+                    <Play size={15} />
+                    Tillbaka till bildspel
+                  </>
+                )}
+              </button>
             </ScrollReveal>
           </div>
         </div>
+
+        {/* Filter Pills (shown in Grid mode) */}
+        {viewMode === 'grid' && (
+          <div style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: '8px',
+            marginBottom: '28px',
+          }}>
+            {filterGroups.map((group) => {
+              const isSelected = activeFilter === group;
+              return (
+                <button
+                  key={group}
+                  type="button"
+                  onClick={() => {
+                    setActiveFilter(group);
+                    setLightboxIndex(null);
+                  }}
+                  style={{
+                    padding: '8px 16px',
+                    borderRadius: '999px',
+                    border: isSelected ? '1px solid var(--color-primary)' : '1px solid #e2e8f0',
+                    background: isSelected ? 'var(--color-primary)' : '#f8fafc',
+                    color: isSelected ? '#ffffff' : '#334155',
+                    fontSize: '0.85rem',
+                    fontWeight: 600,
+                    fontFamily: 'var(--font-family)',
+                    cursor: 'pointer',
+                    transition: 'all 0.2s ease',
+                  }}
+                >
+                  {group}
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
-      {/* Infinite Slow Auto-Scrolling Marquee Track */}
-      <div className="marquee-wrapper">
-        <div className="marquee-content">
-          {/* First set of projects */}
-          {projects.map((project, idx) => (
-            <div
-              key={`orig-${project.id}`}
-              className="marquee-card"
-              onClick={() => setLightboxIndex(idx)}
-            >
-              <div className="marquee-img-box">
-                <img
-                  src={project.image}
-                  alt={project.alt}
-                  loading="lazy"
-                  className="marquee-img"
-                  style={project.objectPosition ? { objectPosition: project.objectPosition } : undefined}
-                />
+      {viewMode === 'marquee' ? (
+        /* Infinite Slow Auto-Scrolling Marquee Track */
+        <div className="marquee-wrapper">
+          <div className="marquee-content">
+            {/* First set of projects */}
+            {projects.map((project, idx) => (
+              <div
+                key={`orig-${project.id}`}
+                className="marquee-card"
+                onClick={() => setLightboxIndex(idx)}
+              >
+                <div className="marquee-img-box">
+                  <img
+                    src={project.image}
+                    alt={project.alt}
+                    loading="lazy"
+                    className="marquee-img"
+                    style={project.objectPosition ? { objectPosition: project.objectPosition } : undefined}
+                  />
+                  <span className="project-cat-badge">{project.category}</span>
+                </div>
+                <div className="marquee-card-body">
+                  <h3 className="marquee-card-title">{project.title}</h3>
+                  <p className="marquee-card-desc">{project.description}</p>
+                </div>
               </div>
-              <div className="marquee-card-body">
-                <h3 className="marquee-card-title">
-                  {project.title}
-                </h3>
-                <p className="marquee-card-desc">
-                  {project.description}
-                </p>
-              </div>
-            </div>
-          ))}
+            ))}
 
-          {/* Duplicate set for seamless continuous loop */}
-          {projects.map((project, idx) => (
-            <div
-              key={`dup-${project.id}`}
-              className="marquee-card"
-              onClick={() => setLightboxIndex(idx)}
-            >
-              <div className="marquee-img-box">
-                <img
-                  src={project.image}
-                  alt={project.alt}
-                  loading="lazy"
-                  className="marquee-img"
-                  style={project.objectPosition ? { objectPosition: project.objectPosition } : undefined}
-                />
+            {/* Duplicate set for seamless continuous loop */}
+            {projects.map((project, idx) => (
+              <div
+                key={`dup-${project.id}`}
+                className="marquee-card"
+                onClick={() => setLightboxIndex(idx)}
+              >
+                <div className="marquee-img-box">
+                  <img
+                    src={project.image}
+                    alt={project.alt}
+                    loading="lazy"
+                    className="marquee-img"
+                    style={project.objectPosition ? { objectPosition: project.objectPosition } : undefined}
+                  />
+                  <span className="project-cat-badge">{project.category}</span>
+                </div>
+                <div className="marquee-card-body">
+                  <h3 className="marquee-card-title">{project.title}</h3>
+                  <p className="marquee-card-desc">{project.description}</p>
+                </div>
               </div>
-              <div className="marquee-card-body">
-                <h3 className="marquee-card-title">
-                  {project.title}
-                </h3>
-                <p className="marquee-card-desc">
-                  {project.description}
-                </p>
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-      </div>
+      ) : (
+        /* Responsive Grid View of All Projects */
+        <div
+          style={{
+            maxWidth: 'var(--container-max)',
+            margin: '0 auto',
+            padding: '0 clamp(20px, 5vw, 40px)',
+          }}
+        >
+          <div className="projects-grid-view">
+            {visibleProjects.map((project, idx) => (
+              <div
+                key={project.id}
+                className="marquee-card grid-card-full"
+                onClick={() => setLightboxIndex(idx)}
+              >
+                <div className="marquee-img-box">
+                  <img
+                    src={project.image}
+                    alt={project.alt}
+                    loading="lazy"
+                    className="marquee-img"
+                    style={project.objectPosition ? { objectPosition: project.objectPosition } : undefined}
+                  />
+                  <span className="project-cat-badge">{project.category}</span>
+                </div>
+                <div className="marquee-card-body">
+                  <h3 className="marquee-card-title">{project.title}</h3>
+                  <p className="marquee-card-desc">{project.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Bottom CTA */}
       <div style={{ textAlign: 'center', marginTop: '40px' }}>
@@ -272,7 +421,7 @@ export default function ProjectsGallery() {
       </div>
 
       {/* Lightbox Modal via Portal */}
-      {lightboxIndex !== null && typeof document !== 'undefined' && createPortal(
+      {lightboxIndex !== null && visibleProjects[lightboxIndex] && typeof document !== 'undefined' && createPortal(
         <div
           className="ref-modal-backdrop"
           onClick={() => setLightboxIndex(null)}
@@ -312,16 +461,27 @@ export default function ProjectsGallery() {
             onClick={(e) => e.stopPropagation()}
           >
             <img
-              src={projects[lightboxIndex].image}
-              alt={projects[lightboxIndex].alt}
+              src={visibleProjects[lightboxIndex].image}
+              alt={visibleProjects[lightboxIndex].alt}
               className="ref-modal-img"
             />
             <div className="ref-modal-info">
+              <span style={{
+                display: 'inline-block',
+                fontSize: '0.72rem',
+                fontWeight: 700,
+                textTransform: 'uppercase',
+                letterSpacing: '0.06em',
+                color: '#fca5a5',
+                marginBottom: '4px',
+              }}>
+                {visibleProjects[lightboxIndex].category} • {lightboxIndex + 1} / {total}
+              </span>
               <h4 style={{ margin: '0 0 4px 0', fontSize: '1.2rem', fontWeight: 800, color: '#ffffff' }}>
-                {projects[lightboxIndex].title}
+                {visibleProjects[lightboxIndex].title}
               </h4>
               <p style={{ margin: 0, fontSize: '0.92rem', color: 'rgba(255, 255, 255, 0.75)' }}>
-                {projects[lightboxIndex].description}
+                {visibleProjects[lightboxIndex].description}
               </p>
             </div>
           </div>
@@ -372,6 +532,12 @@ export default function ProjectsGallery() {
           }
         }
 
+        .projects-grid-view {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 24px;
+        }
+
         .marquee-card {
           width: clamp(300px, 32vw, 420px);
           background: #ffffff;
@@ -386,6 +552,10 @@ export default function ProjectsGallery() {
           transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
         }
 
+        .grid-card-full {
+          width: 100% !important;
+        }
+
         .marquee-card:hover {
           transform: translateY(-4px);
           box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
@@ -398,6 +568,24 @@ export default function ProjectsGallery() {
           aspect-ratio: 16 / 11;
           background: #f1f5f9;
           overflow: hidden;
+        }
+
+        .project-cat-badge {
+          position: absolute;
+          top: 12px;
+          left: 12px;
+          background: rgba(15, 23, 42, 0.72);
+          backdrop-filter: blur(8px);
+          -webkit-backdrop-filter: blur(8px);
+          color: #ffffff;
+          font-size: 0.7rem;
+          font-weight: 700;
+          letter-spacing: 0.05em;
+          text-transform: uppercase;
+          padding: 4px 10px;
+          border-radius: 999px;
+          border: 1px solid rgba(255, 255, 255, 0.16);
+          pointer-events: none;
         }
 
         .marquee-img {
@@ -440,6 +628,12 @@ export default function ProjectsGallery() {
           margin: 0;
         }
 
+        @media (max-width: 980px) {
+          .projects-grid-view {
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
+
         @media (max-width: 768px) {
           .marquee-content {
             animation: marqueeScrollMobile 58s linear infinite;
@@ -447,6 +641,12 @@ export default function ProjectsGallery() {
           }
           .marquee-card {
             width: clamp(260px, 72vw, 320px);
+          }
+        }
+
+        @media (max-width: 580px) {
+          .projects-grid-view {
+            grid-template-columns: 1fr;
           }
         }
 

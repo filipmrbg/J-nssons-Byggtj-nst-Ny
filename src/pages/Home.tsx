@@ -94,9 +94,9 @@ export default function Home() {
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
-    }, 4000);
+    }, 4500);
     return () => clearInterval(timer);
-  }, [heroSlides.length]);
+  }, [heroSlides.length, currentSlide]);
 
   useEffect(() => {
     let ticking = false;
@@ -125,8 +125,8 @@ export default function Home() {
         display: 'flex',
         alignItems: 'center',
         overflow: 'hidden',
-        paddingTop: '120px',
-        paddingBottom: '80px',
+        paddingTop: '96px',
+        paddingBottom: '78px',
         boxSizing: 'border-box',
       }}>
         {/* Hero Slideshow Background with Parallax */}
@@ -189,8 +189,8 @@ export default function Home() {
             textAlign: 'left',
             maxWidth: '720px',
             margin: '0',
-            paddingTop: '60px',
-            paddingBottom: '40px',
+            paddingTop: '18px',
+            paddingBottom: '20px',
           }}>
             {/* Top Location Line */}
             <ScrollReveal animation="fade-down" delay={0} duration={0.6}>
@@ -272,7 +272,7 @@ export default function Home() {
                 <Button
                   variant="outline"
                   size="lg"
-                  href="tel:0765785167"
+                  href="tel:+46765785167"
                   onClick={handleCallClick}
                 >
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
@@ -282,7 +282,96 @@ export default function Home() {
                 </Button>
               </div>
             </ScrollReveal>
+
+            {/* Compact Trust Strip */}
+            <ScrollReveal animation="fade-up" delay={520} duration={0.8}>
+              <div style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                gap: '10px 22px',
+                marginTop: '34px',
+                paddingTop: '22px',
+                borderTop: '1px solid rgba(255, 255, 255, 0.16)',
+              }}>
+                <a
+                  href="https://www.google.com/maps?cid=8019568418460527972"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    color: '#ffffff',
+                    fontSize: '0.88rem',
+                    fontWeight: 600,
+                    textDecoration: 'none',
+                  }}
+                >
+                  <Star size={15} fill="#FBBC05" color="#FBBC05" />
+                  <span>5,0 på Google</span>
+                </a>
+                <span style={{ color: 'rgba(255,255,255,0.35)' }}>•</span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'rgba(255,255,255,0.9)', fontSize: '0.88rem', fontWeight: 500 }}>
+                  <CheckCircle2 size={15} color="#ef4444" />
+                  30 % ROT-avdrag
+                </span>
+                <span style={{ color: 'rgba(255,255,255,0.35)' }}>•</span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'rgba(255,255,255,0.9)', fontSize: '0.88rem', fontWeight: 500 }}>
+                  <CheckCircle2 size={15} color="#ef4444" />
+                  Svar inom 24h
+                </span>
+                <span style={{ color: 'rgba(255,255,255,0.35)' }}>•</span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'rgba(255,255,255,0.9)', fontSize: '0.88rem', fontWeight: 500 }}>
+                  <MapPin size={15} color="#ef4444" />
+                  Umeå &amp; Västerbotten
+                </span>
+              </div>
+            </ScrollReveal>
           </div>
+        </div>
+
+        {/* Hero Slideshow Indicators */}
+        <div
+          aria-label="Välj bakgrundsbild"
+          style={{
+            position: 'absolute',
+            bottom: '28px',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            zIndex: 3,
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            background: 'rgba(15, 23, 42, 0.45)',
+            backdropFilter: 'blur(8px)',
+            WebkitBackdropFilter: 'blur(8px)',
+            padding: '8px 14px',
+            borderRadius: '999px',
+            border: '1px solid rgba(255, 255, 255, 0.14)',
+          }}
+        >
+          {heroSlides.map((slide, idx) => {
+            const active = idx === currentSlide;
+            return (
+              <button
+                key={slide.url}
+                type="button"
+                aria-label={`Visa bild ${idx + 1} av ${heroSlides.length}`}
+                onClick={() => setCurrentSlide(idx)}
+                style={{
+                  width: active ? '26px' : '8px',
+                  height: '8px',
+                  borderRadius: '999px',
+                  border: 'none',
+                  padding: 0,
+                  cursor: 'pointer',
+                  background: active ? 'var(--color-primary)' : 'rgba(255, 255, 255, 0.45)',
+                  transition: 'all 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
+                }}
+              />
+            );
+          })}
         </div>
       </section>
 
@@ -427,6 +516,26 @@ export default function Home() {
                       background: 'linear-gradient(180deg, transparent 40%, rgba(15, 23, 42, 0.6) 100%)',
                       pointerEvents: 'none',
                     }} />
+                    {svc.badge && (
+                      <span style={{
+                        position: 'absolute',
+                        top: '14px',
+                        left: '14px',
+                        background: 'rgba(15, 23, 42, 0.72)',
+                        backdropFilter: 'blur(8px)',
+                        WebkitBackdropFilter: 'blur(8px)',
+                        color: '#ffffff',
+                        fontSize: '0.72rem',
+                        fontWeight: 700,
+                        letterSpacing: '0.04em',
+                        textTransform: 'uppercase',
+                        padding: '5px 11px',
+                        borderRadius: '999px',
+                        border: '1px solid rgba(255, 255, 255, 0.18)',
+                      }}>
+                        {svc.badge}
+                      </span>
+                    )}
                   </div>
 
                   {/* Content Container */}
@@ -437,8 +546,18 @@ export default function Home() {
                     flex: 1,
                   }}>
                     {/* Architectural Service Icon */}
-                    <div style={{ marginBottom: '16px' }}>
-                      <ServiceIcon type={svc.slug} color="#c28447" size={38} />
+                    <div style={{
+                      marginBottom: '16px',
+                      width: '50px',
+                      height: '50px',
+                      borderRadius: '12px',
+                      background: 'rgba(220, 38, 38, 0.08)',
+                      border: '1px solid rgba(220, 38, 38, 0.16)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}>
+                      <ServiceIcon type={svc.slug} color="#dc2626" size={28} />
                     </div>
 
                     <h3 style={{
@@ -635,8 +754,8 @@ export default function Home() {
                   Tre steg till ditt färdiga projekt
                 </h2>
                 <p style={{
-                  color: 'rgba(255,255,255,0.5)',
-                  fontSize: '0.95rem',
+                  color: 'rgba(255,255,255,0.76)',
+                  fontSize: '0.96rem',
                   lineHeight: 1.7,
                   margin: 0,
                   maxWidth: '380px',
@@ -647,42 +766,71 @@ export default function Home() {
             </div>
           </ScrollReveal>
 
-          {/* Three columns — straightforward */}
+          {/* Three numbered steps */}
           <div className="process-cols" style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(3, 1fr)',
-            gap: '0',
+            gap: '20px',
+            marginTop: '36px',
           }}>
             {[
               {
+                step: '01',
                 title: 'Kontakta oss',
                 desc: 'Ring, mejla eller fyll i formuläret. Berätta om ditt projekt så återkopplar vi inom 24 timmar.',
               },
               {
+                step: '02',
                 title: 'Platsbesök och offert',
                 desc: 'Vi kommer ut, tittar på förutsättningarna och tar fram en tydlig offert med fast pris.',
               },
               {
+                step: '03',
                 title: 'Vi bygger',
                 desc: 'Arbetet utförs med yrkesstolthet, löpande kontakt och trygga garantier.',
               },
-            ].map(({ title, desc }, i) => (
+            ].map(({ step, title, desc }, i) => (
               <ScrollReveal key={i} animation="fade-up" delay={i * 120} duration={0.6}>
                 <div style={{
-                  padding: 'clamp(24px, 3vw, 36px)',
-                  borderLeft: i > 0 ? '1px solid rgba(255,255,255,0.08)' : 'none',
+                  padding: 'clamp(24px, 3vw, 32px)',
+                  background: 'rgba(255, 255, 255, 0.03)',
+                  border: '1px solid rgba(255, 255, 255, 0.09)',
+                  borderRadius: '18px',
+                  height: '100%',
                 }}>
+                  <div style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '12px',
+                    marginBottom: '18px',
+                  }}>
+                    <span style={{
+                      fontFamily: "'Outfit', sans-serif",
+                      fontSize: '1.75rem',
+                      fontWeight: 900,
+                      lineHeight: 1,
+                      color: 'var(--color-primary)',
+                      letterSpacing: '-0.03em',
+                    }}>
+                      {step}
+                    </span>
+                    <span style={{
+                      height: '1px',
+                      flex: 1,
+                      background: 'linear-gradient(90deg, rgba(220, 38, 38, 0.55) 0%, rgba(255, 255, 255, 0.08) 100%)',
+                    }} />
+                  </div>
                   <h3 style={{
                     color: '#ffffff',
                     fontWeight: 700,
-                    fontSize: '1.1rem',
+                    fontSize: '1.2rem',
                     margin: '0 0 10px 0',
                   }}>
                     {title}
                   </h3>
                   <p style={{
-                    color: 'rgba(255,255,255,0.45)',
-                    fontSize: '0.93rem',
+                    color: 'rgba(255,255,255,0.78)',
+                    fontSize: '0.95rem',
                     lineHeight: 1.7,
                     margin: 0,
                   }}>

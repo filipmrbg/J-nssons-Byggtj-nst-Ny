@@ -3,6 +3,7 @@ import { useEffect, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import { CallModalProvider } from './context/CallModalContext';
 import Footer from './components/Footer';
+import MobileStickyBar from './components/MobileStickyBar';
 import Home from './pages/Home';
 
 const About = lazy(() => import('./pages/About'));
@@ -87,6 +88,7 @@ export default function App() {
           </Routes>
         </Suspense>
         <Footer />
+        <MobileStickyBar />
       </CallModalProvider>
     </BrowserRouter>
   );

@@ -79,7 +79,7 @@ export default function SocialBanner() {
                 lineHeight: 1.6,
               }}
             >
-              Följ våra pågående byggprojekt, montages och se bilder från vår vardag i Umeå och Västerbotten.
+              Följ våra pågående byggprojekt, montage och bilder från vår vardag i Umeå och Västerbotten.
             </p>
           </ScrollReveal>
         </div>

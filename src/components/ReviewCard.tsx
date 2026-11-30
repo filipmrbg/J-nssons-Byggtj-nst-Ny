@@ -53,6 +53,7 @@ const ReviewCard: React.FC<ReviewCardProps> = ({ review }) => {
         display: 'flex',
         flexDirection: 'column',
         gap: '12px',
+        height: '100%',
         textAlign: 'left',
         transition: 'transform 0.2s ease, box-shadow 0.2s ease',
       }}
