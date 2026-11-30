@@ -53,8 +53,8 @@ function blurInput(e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | 
 
 export default function Quote() {
   usePageTitle(
-    'Begär offert | Jönssons Byggtjänst AB',
-    'Beskriv ditt byggprojekt och begär en kostnadsfri offert för nybyggnation, renovering, montage eller betongarbeten i Umeå och Västerbotten.'
+    'Begär kostnadsfri offert | Byggfirma i Umeå | Jönssons Byggtjänst AB för nybyggnation, renovering, tillbyggnad och betong i Västerbotten',
+    'Beskriv ditt byggprojekt och begär en kostnadsfri offert för nybyggnation, renovering, tillbyggnad, montage eller betongarbeten i Umeå och Västerbotten.'
   );
   const [name, setName]       = useState('');
   const [email, setEmail]     = useState('');

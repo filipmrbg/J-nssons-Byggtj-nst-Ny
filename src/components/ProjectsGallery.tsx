@@ -11,9 +11,58 @@ interface ProjectItem {
   alt: string;
   title: string;
   description: string;
+  objectPosition?: string;
 }
 
 const projects: ProjectItem[] = [
+  {
+    id: '7',
+    image: images.gallery[6]?.url || '/gallery/gallery-7.jpg',
+    alt: 'Nyproduktion av fritidshus - Jönssons Byggtjänst AB',
+    title: 'Nyproduktion av fritidshus',
+    description: 'Nybyggd trävilla med stora gavelpartier och stående träpanel',
+    objectPosition: 'center 25%',
+  },
+  {
+    id: '8',
+    image: images.gallery[7]?.url || '/gallery/gallery-8.jpg',
+    alt: 'Uterum och altan under tak - Jönssons Byggtjänst AB',
+    title: 'Uterum & altan under tak',
+    description: 'Nybyggt inglasat uterum och skyddad uteplats i klassisk stil',
+    objectPosition: 'center 42%',
+  },
+  {
+    id: '10',
+    image: images.gallery[9]?.url || '/gallery/gallery-10.jpg',
+    alt: 'Bastu och relax - Jönssons Byggtjänst AB',
+    title: 'Bastu & relax',
+    description: 'Platsbyggd bastu med glasdörr, vedeldat aggregat och furupanel',
+    objectPosition: 'center 55%',
+  },
+  {
+    id: '11',
+    image: images.gallery[10]?.url || '/gallery/gallery-11.jpg',
+    alt: 'Stomresning och montage - Jönssons Byggtjänst AB',
+    title: 'Stomresning & montage',
+    description: 'Effektivt montage av stomme och takkonstruktion med kran',
+    objectPosition: 'center 42%',
+  },
+  {
+    id: '9',
+    image: images.gallery[8]?.url || '/gallery/gallery-9.jpg',
+    alt: 'Tillbyggnad med skjutpartier - Jönssons Byggtjänst AB',
+    title: 'Tillbyggnad & uterum',
+    description: 'Tillbyggnad med spröjsade fönster, skjutpartier och trätrall',
+    objectPosition: 'center 58%',
+  },
+  {
+    id: '12',
+    image: images.gallery[11]?.url || '/gallery/gallery-12.jpg',
+    alt: 'Nyproduktion i fjällmiljö - Jönssons Byggtjänst AB',
+    title: 'Nyproduktion i fjällmiljö',
+    description: 'Komplett stomresning och nybyggnation på plats',
+    objectPosition: 'center 46%',
+  },
   {
     id: '1',
     image: images.gallery[0]?.url || '/gallery/gallery-1.jpg',
@@ -170,6 +219,7 @@ export default function ProjectsGallery() {
                   alt={project.alt}
                   loading="lazy"
                   className="marquee-img"
+                  style={project.objectPosition ? { objectPosition: project.objectPosition } : undefined}
                 />
               </div>
               <div className="marquee-card-body">
@@ -196,6 +246,7 @@ export default function ProjectsGallery() {
                   alt={project.alt}
                   loading="lazy"
                   className="marquee-img"
+                  style={project.objectPosition ? { objectPosition: project.objectPosition } : undefined}
                 />
               </div>
               <div className="marquee-card-body">
@@ -304,7 +355,7 @@ export default function ProjectsGallery() {
           display: flex;
           gap: 24px;
           width: max-content;
-          animation: marqueeScroll 45s linear infinite;
+          animation: marqueeScroll 90s linear infinite;
           will-change: transform;
         }
 
@@ -391,7 +442,7 @@ export default function ProjectsGallery() {
 
         @media (max-width: 768px) {
           .marquee-content {
-            animation: marqueeScrollMobile 29s linear infinite;
+            animation: marqueeScrollMobile 58s linear infinite;
             gap: 16px;
           }
           .marquee-card {
@@ -401,7 +452,7 @@ export default function ProjectsGallery() {
 
         @media (max-width: 480px) {
           .marquee-content {
-            animation: marqueeScrollSmall 26s linear infinite;
+            animation: marqueeScrollSmall 52s linear infinite;
             gap: 14px;
           }
           .marquee-card {

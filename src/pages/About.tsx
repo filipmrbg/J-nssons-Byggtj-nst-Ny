@@ -33,8 +33,8 @@ const teamMembers = [
 
 export default function About() {
   usePageTitle(
-    'Om Jönssons Byggtjänst AB | Nyproduktion och Renovering i Umeå',
-    'Läs om Jönssons Byggtjänst AB. Alexander Jönsson och teamet utför nyproduktion, renovering, montage och betongarbeten i Umeå och Västerbotten.'
+    'Om Jönssons Byggtjänst AB | Lokal byggfirma och snickare i Umeå och Västerbotten för nybyggnation, renovering, montage och betong',
+    'Läs om Jönssons Byggtjänst AB på Sjöråvägen 2D i Umeå. Alexander Jönsson och teamet utför nyproduktion, renovering, montage och betongarbeten i Västerbotten.'
   );
   return (
     <main style={{ fontFamily: 'var(--font-family)' }}>
@@ -66,7 +66,7 @@ export default function About() {
             </ScrollReveal>
             <ScrollReveal animation="fade-up" delay={150}>
               <p style={{ color: 'rgba(255,255,255,0.9)', fontSize: '1.08rem', margin: '0 auto', maxWidth: '640px', lineHeight: 1.6 }}>
-                Utför allt inom nyproduktion, renovering, montage och betongarbeten – med högsta precision och yrkesstolthet i Umeå och Västerbotten.
+                Utför allt inom nyproduktion, renovering, montage och betongarbeten med högsta precision och yrkesstolthet i Umeå och Västerbotten.
               </p>
             </ScrollReveal>
           </div>

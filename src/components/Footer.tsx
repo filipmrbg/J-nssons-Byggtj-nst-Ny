@@ -142,7 +142,7 @@ export default function Footer() {
               </a>
 
               <a
-                href="tel:0765785167"
+                href="tel:+46765785167"
                 onClick={handleCallClick}
                 className="footer-contact-item"
               >
@@ -158,7 +158,7 @@ export default function Footer() {
                 <div className="footer-contact-icon">
                   <MapPin size={16} strokeWidth={2} />
                 </div>
-                <span>Umeå • Västerbotten med omnejd</span>
+                <span>Sjöråvägen 2D, 907 54 Umeå</span>
               </div>
             </div>
           </div>
@@ -180,7 +180,7 @@ export default function Footer() {
           }}
         >
           <div style={{ display: 'flex', gap: '12px', alignItems: 'center', color: 'var(--color-gray-600)', fontSize: '0.875rem', flexWrap: 'wrap' }}>
-            <span>© 2026 - Jönssons Byggtjänst AB</span>
+            <span>© 2026 Jönssons Byggtjänst AB • Org.nr: 559529-6608 • Sjöråvägen 2D, 907 54 Umeå</span>
           </div>
         </div>
       </div>

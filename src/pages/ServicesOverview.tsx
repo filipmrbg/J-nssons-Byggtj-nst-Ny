@@ -14,8 +14,8 @@ const container: React.CSSProperties = {
 
 export default function ServicesOverview() {
   usePageTitle(
-    'Våra Tjänster | Jönssons Byggtjänst AB Umeå',
-    'Utforska våra byggtjänster: Nybyggnation, renovering, montage och betongarbeten i Umeå och Västerbotten.'
+    'Byggtjänster i Umeå | Nybyggnation, renovering, tillbyggnad, uterum, montage och betongarbeten | Jönssons Byggtjänst AB i Umeå och Västerbotten',
+    'Utforska våra byggtjänster i Umeå och Västerbotten: Nybyggnation i lösvirke, renovering med ROT-avdrag, tillbyggnad, uterum, montage och totalentreprenad.'
   );
 
   const { hash } = useLocation();
@@ -185,6 +185,7 @@ export default function ServicesOverview() {
                             width: '100%',
                             height: '100%',
                             objectFit: 'cover',
+                            objectPosition: svc.imagePosition || 'center',
                             display: 'block',
                           }}
                         />

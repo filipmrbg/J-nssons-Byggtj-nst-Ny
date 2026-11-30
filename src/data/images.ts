@@ -8,6 +8,7 @@
 export interface ImageSlot {
   url: string;
   alt: string;
+  objectPosition?: string;
 }
 
 export interface SiteImages {
@@ -15,6 +16,7 @@ export interface SiteImages {
   logoDark?: ImageSlot;
   hero: {
     background: ImageSlot;
+    slides?: ImageSlot[];
   };
   services: {
     nybyggnation?: ImageSlot;
@@ -71,30 +73,67 @@ const images: SiteImages = {
 
   hero: {
     background: {
-      url: '/hero-main.webp',
+      url: '/gallery/gallery-7.jpg',
       alt: 'Jönssons Byggtjänst AB nyproduktion renovering montage och betong i Umeå och Västerbotten',
     },
+    slides: [
+      {
+        url: '/gallery/gallery-7.jpg',
+        alt: 'Nyproduktion av modern trävilla med stora gavelpartier - Jönssons Byggtjänst AB',
+        objectPosition: 'center 30%',
+      },
+      {
+        url: '/gallery/gallery-8.jpg',
+        alt: 'Nybyggt inglasat uterum och altan under tak - Jönssons Byggtjänst AB',
+        objectPosition: 'center 42%',
+      },
+      {
+        url: '/gallery/gallery-2.jpg',
+        alt: 'Takbyte och plåttak i Västerbotten - Jönssons Byggtjänst AB',
+        objectPosition: 'center 55%',
+      },
+      {
+        url: '/gallery/gallery-1.jpg',
+        alt: 'Nybyggnation av garage i Obbola - Jönssons Byggtjänst AB',
+        objectPosition: 'center 45%',
+      },
+      {
+        url: '/gallery/gallery-10.jpg',
+        alt: 'Platsbyggd bastu med glasdörr och vedeldat aggregat - Jönssons Byggtjänst AB',
+        objectPosition: 'center 55%',
+      },
+      {
+        url: '/gallery/gallery-11.jpg',
+        alt: 'Stomresning och montage med kran - Jönssons Byggtjänst AB',
+        objectPosition: 'center 42%',
+      },
+      {
+        url: '/gallery/gallery-5.jpg',
+        alt: 'Nybyggd farstukvist och entré med snickarglädje - Jönssons Byggtjänst AB',
+        objectPosition: 'center 45%',
+      },
+    ],
   },
 
   services: {
     nybyggnation: {
-      url: '/service-smahusbyggnation.webp',
+      url: '/gallery/gallery-7.jpg',
       alt: 'Nybyggnation och lösvirkeshus i Umeå och Västerbotten',
     },
     smahusbyggnation: {
-      url: '/service-smahusbyggnation.webp',
+      url: '/gallery/gallery-7.jpg',
       alt: 'Småhusbyggnation, garage och attefallshus i Västerbotten',
     },
     renovering: {
-      url: '/service-renovering.webp',
+      url: '/gallery/gallery-4.jpg',
       alt: 'Totalrenovering, kök och badrum i Umeå',
     },
     ombyggnation: {
-      url: '/service-ombyggnation.webp',
+      url: '/gallery/gallery-8.jpg',
       alt: 'Montage, tak och tillbyggnad i Västerbotten',
     },
     totalentreprenad: {
-      url: '/service-totalentreprenad.webp',
+      url: '/gallery/gallery-11.jpg',
       alt: 'Totalentreprenad och betongarbeten i Umeå',
     },
   },
@@ -123,6 +162,30 @@ const images: SiteImages = {
     {
       url: '/gallery/gallery-6.jpg',
       alt: 'Jönssons Byggtjänst AB färdigställt byggprojekt i Västerbotten',
+    },
+    {
+      url: '/gallery/gallery-7.jpg',
+      alt: 'Nyproduktion av modern trävilla med stora gavelpartier - Jönssons Byggtjänst AB',
+    },
+    {
+      url: '/gallery/gallery-8.jpg',
+      alt: 'Nybyggt inglasat uterum och altan under tak - Jönssons Byggtjänst AB',
+    },
+    {
+      url: '/gallery/gallery-9.jpg',
+      alt: 'Tillbyggnad och uterum med skjutpartier - Jönssons Byggtjänst AB',
+    },
+    {
+      url: '/gallery/gallery-10.jpg',
+      alt: 'Specialbyggd bastu och relax med glasdörr och vedeldat aggregat - Jönssons Byggtjänst AB',
+    },
+    {
+      url: '/gallery/gallery-11.jpg',
+      alt: 'Stomresning och montage av nybyggnation med kran - Jönssons Byggtjänst AB',
+    },
+    {
+      url: '/gallery/gallery-12.jpg',
+      alt: 'Nyproduktion och stomresning i fjällmiljö - Jönssons Byggtjänst AB',
     },
   ],
 
@@ -206,6 +269,54 @@ const images: SiteImages = {
       },
       title: 'Utbyggnad',
       category: 'Tillbyggnad',
+    },
+    {
+      image: {
+        url: '/gallery/gallery-7.jpg',
+        alt: 'Nyproduktion av fritidshus - Jönssons Byggtjänst AB',
+      },
+      title: 'Nyproduktion av fritidshus',
+      category: 'Nybyggnation',
+    },
+    {
+      image: {
+        url: '/gallery/gallery-8.jpg',
+        alt: 'Inglasat uterum och altan - Jönssons Byggtjänst AB',
+      },
+      title: 'Uterum & altan under tak',
+      category: 'Tillbyggnad',
+    },
+    {
+      image: {
+        url: '/gallery/gallery-9.jpg',
+        alt: 'Tillbyggnad med skjutpartier - Jönssons Byggtjänst AB',
+      },
+      title: 'Tillbyggnad & uterum',
+      category: 'Tillbyggnad',
+    },
+    {
+      image: {
+        url: '/gallery/gallery-10.jpg',
+        alt: 'Bastu och relaxavdelning - Jönssons Byggtjänst AB',
+      },
+      title: 'Bastu & relax',
+      category: 'Snickeri',
+    },
+    {
+      image: {
+        url: '/gallery/gallery-11.jpg',
+        alt: 'Stomresning och montage - Jönssons Byggtjänst AB',
+      },
+      title: 'Stomresning & montage',
+      category: 'Montage',
+    },
+    {
+      image: {
+        url: '/gallery/gallery-12.jpg',
+        alt: 'Nyproduktion i fjällmiljö - Jönssons Byggtjänst AB',
+      },
+      title: 'Nyproduktion i fjällmiljö',
+      category: 'Nybyggnation',
     },
   ],
 

@@ -11,6 +11,7 @@ export interface ServiceItem {
   detailedDescription: string;
   heroImage: string;
   image: string;
+  imagePosition?: string;
   href: string;
   tag?: string;
   badge?: string;
@@ -37,12 +38,13 @@ export const services: ServiceItem[] = [
     slug: 'nybyggnation',
     title: 'Nybyggnation',
     shortDescription: 'Kundanpassade villor, garage, attefallshus och förrådsbyggnader byggda i lösvirke från stabil grund till färdigt tak.',
-    heroText: 'Förverkliga ditt nybygge i Umeå och Västerbotten – från stabil grund och stomme till inflyttningsklart hus.',
+    heroText: 'Förverkliga ditt nybygge i Umeå och Västerbotten, från stabil grund och stomme till inflyttningsklart hus.',
     detailedDescription: `Vill du bygga ett kundanpassat bostadshus, ett rymligt garage eller ett nytt attefallshus? Hos Jönssons Byggtjänst AB bygger vi i lösvirke med precision och yrkesstolthet utifrån dina ritningar och önskemål.
 
 Vi hjälper dig genom hela byggprocessen med energieffektiva konstruktioner, noggrant utvalda material och konstruktioner anpassade för det norrländska klimatet.`,
-    heroImage: '/service-smahusbyggnation.webp',
-    image: '/service-smahusbyggnation.webp',
+    heroImage: '/gallery/gallery-7.jpg',
+    image: '/gallery/gallery-7.jpg',
+    imagePosition: 'center 25%',
     href: '/tjanster#nybyggnation',
     tag: 'Nybyggnation',
     badge: 'Lösvirkesbygge',
@@ -71,8 +73,9 @@ Vi hjälper dig genom hela byggprocessen med energieffektiva konstruktioner, nog
     detailedDescription: `Planerar du att renovera köket, badrummet eller göra en genomgripande renovering av hela bostaden? Jönssons Byggtjänst AB hjälper dig genom hela processen med stor yrkesstolthet.
 
 Vi utför allt från köksmontage och certifierade våtrumsarbeten till golvläggning, fönsterbyten och snickerier. Som privatperson nyttjar du 30 % ROT-avdrag direkt på fakturan.`,
-    heroImage: '/service-renovering.webp',
-    image: '/service-renovering.webp',
+    heroImage: '/gallery/gallery-4.jpg',
+    image: '/gallery/gallery-4.jpg',
+    imagePosition: 'center 55%',
     href: '/tjanster#renovering',
     tag: 'Renovering',
     badge: 'ROT-avdrag 30%',
@@ -101,8 +104,9 @@ Vi utför allt från köksmontage och certifierade våtrumsarbeten till golvläg
     detailedDescription: `Behöver du större boyta, ett extra rum eller en rymlig altan? En genomtänkt tillbyggnad är det bästa sättet att öka både trivsel och fastighetsvärde.
 
 Vi utför stommontering, fasadarbeten, tak och tillbyggnader som harmonierar med fastighetens befintliga stil och arkitektur.`,
-    heroImage: '/service-ombyggnation.webp',
-    image: '/service-ombyggnation.webp',
+    heroImage: '/gallery/gallery-8.jpg',
+    image: '/gallery/gallery-8.jpg',
+    imagePosition: 'center 42%',
     href: '/tjanster#tillbyggnad',
     tag: 'Tillbyggnad',
     badge: 'Kundanpassat',
@@ -123,12 +127,13 @@ Vi utför stommontering, fasadarbeten, tak och tillbyggnader som harmonierar med
     slug: 'totalentreprenad',
     title: 'Betong och Totalentreprenad',
     shortDescription: 'Ett samlat helhetsansvar från betongplatta och grundläggning till godkänt och nyckelfärdigt resultat.',
-    heroText: 'Bekymmersfritt byggande – en enda kontaktperson för grund, betong och byggnation.',
+    heroText: 'Bekymmersfritt byggande med en enda kontaktperson för grund, betong och byggnation.',
     detailedDescription: `Med totalentreprenad från Jönssons Byggtjänst AB slipper du samordna snickare, elektriker, rörmokare och betongarbetare på egen hand.
 
 Alexander Jönsson är din personliga projektledare genom hela projektet. Vi tar det fulla ansvaret för planering, kvalitet och genomförande med fasta priser och tydliga tidsplaner.`,
-    heroImage: '/service-totalentreprenad.webp',
-    image: '/service-totalentreprenad.webp',
+    heroImage: '/gallery/gallery-11.jpg',
+    image: '/gallery/gallery-11.jpg',
+    imagePosition: 'center 42%',
     href: '/tjanster#totalentreprenad',
     tag: 'Totalentreprenad',
     badge: '100% Trygghet',

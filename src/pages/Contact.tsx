@@ -19,7 +19,7 @@ const faqItems = [
   },
   {
     question: 'Hur lång tid tar det att få ett prisförslag?',
-    answer: 'Vi återkopplar vanligtvis inom 24 timmar och lämnar en tydlig, specificerad offert inom 1–3 arbetsdagar efter genomgång eller platsbesök.',
+    answer: 'Vi återkopplar vanligtvis inom 24 timmar och lämnar en tydlig, specificerad offert inom 1 till 3 arbetsdagar efter genomgång eller platsbesök.',
   },
   {
     question: 'Vilka områden i Västerbotten är ert huvudsakliga upptagningsområde?',
@@ -59,8 +59,8 @@ function blurInput(e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) 
 export default function Contact() {
   const { handleCallClick } = useCallModal();
   usePageTitle(
-    'Kontakta Jönssons Byggtjänst AB | Umeå och Västerbotten',
-    'Kontakta Alexander Jönsson på Jönssons Byggtjänst AB i Umeå. Vi utför nyproduktion, renovering, montage och betongarbeten i Västerbotten. Ring 076-578 51 67.'
+    'Kontakt | Byggfirma i Umeå | Kontakta Jönssons Byggtjänst AB på Sjöråvägen 2D i Umeå för nybyggnation, renovering, montage och betong i Västerbotten',
+    'Kontakta Alexander Jönsson på Jönssons Byggtjänst AB (Sjöråvägen 2D, 907 54 Umeå). Nyproduktion, renovering, montage och betong i Västerbotten. Ring 076-578 51 67.'
   );
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -149,7 +149,7 @@ export default function Contact() {
                     </p>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                       <a
-                        href="tel:0765785167"
+                        href="tel:+46765785167"
                         onClick={handleCallClick}
                         style={{ color: 'var(--color-gray-600)', fontSize: '0.95rem', textDecoration: 'none', lineHeight: 1.5, transition: 'color 0.2s ease' }}
                         onMouseEnter={e => (e.currentTarget.style.color = 'var(--color-primary)')}
@@ -176,10 +176,10 @@ export default function Contact() {
                   </div>
                   <div>
                     <p style={{ margin: '0 0 4px 0', fontWeight: 700, fontSize: '0.9rem', color: 'var(--color-text-dark)' }}>
-                      Plats och Område
+                      Adress och Område
                     </p>
                     <p style={{ margin: 0, color: 'var(--color-gray-600)', fontSize: '0.95rem', lineHeight: 1.5 }}>
-                      Bas i Umeå • Holmsund, Vännäs, Sävar och hela Västerbotten
+                      Sjöråvägen 2D, 907 54 Umeå • Holmsund, Vännäs, Sävar och hela Västerbotten
                     </p>
                   </div>
                 </div>

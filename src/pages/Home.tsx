@@ -15,6 +15,7 @@ import ReviewCard from '../components/ReviewCard';
 import SocialBanner from '../components/SocialBanner';
 import ProjectsGallery from '../components/ProjectsGallery';
 import FAQAccordion from '../components/FAQAccordion';
+import LocalMapSection from '../components/LocalMapSection';
 import { ServiceIcon } from '../components/ServiceIcons';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useCallModal } from '../context/CallModalContext';
@@ -29,36 +30,73 @@ const container: React.CSSProperties = {
 
 const homeFaqItems = [
   {
-    question: 'Kostar det något att få en offert?',
-    answer: 'Nej, vi erbjuder alltid kostnadsfria offerter och rådgivning helt utan förbindelser.',
+    question: 'Kostar det något att få en offert från Jönssons Byggtjänst AB?',
+    answer: 'Nej, vi erbjuder alltid kostnadsfria offerter, platsbesök och rådgivning helt utan förbindelser i Umeå och Västerbotten.',
   },
   {
-    question: 'Hur fungerar ROT avdraget?',
-    answer: 'Som privatperson har du rätt till ROT avdrag som reducerar arbetskostnaden med 30 %. Vi sköter all administration direkt med Skatteverket och drar av beloppet på din faktura.',
+    question: 'Hur fungerar ROT-avdraget när jag anlitar er byggfirma i Umeå?',
+    answer: 'Som privatperson har du rätt till 30 % ROT-avdrag på arbetskostnaden upp till 50 000 kr per person och år. Vi sköter all administration direkt med Skatteverket och drar av beloppet på fakturan.',
   },
   {
-    question: 'Lämnar ni garanti på utfört arbete?',
-    answer: 'Ja, vi arbetar alltid enligt gällande branschregler och lämnar fullständiga garantier på både utfört arbete och material.',
+    question: 'Vilka områden utgår ni ifrån och arbetar i?',
+    answer: 'Jönssons Byggtjänst AB har sin bas på Sjöråvägen 2D i Umeå och utför byggprojekt i hela Umeå kommun samt Holmsund, Obbola, Sävar, Vännäs, Hörnefors, Nordmaling och övriga Västerbotten, inklusive fjällstugor i bland annat Borgafjäll.',
   },
   {
-    question: 'Hjälper ni till med både små och stora projekt?',
-    answer: 'Ja, vi åtar oss allt från mindre renoveringar och servicearbeten till mer omfattande nybyggnationer och tillbyggnader.',
+    question: 'Lämnar ni garanti på utfört byggarbete?',
+    answer: 'Ja, vi arbetar alltid enligt gällande svenska branschregler och lämnar fullständiga garantier på både utfört hantverk och material.',
   },
   {
-    question: 'Hur går processen till från start till mål?',
-    answer: 'Vi inleder med en dialog kring dina önskemål och förutsättningar, tar fram en tydlig offert och sätter en överenskommen tidsplan innan arbetet påbörjas.',
+    question: 'Hjälper ni till med både små snickerijobb och större nybyggnationer?',
+    answer: 'Ja, vi åtar oss allt från mindre renoveringar, altaner, bastubyggen och fönsterbyten till större tillbyggnader, garage och nyckelfärdiga lösvirkeshus.',
+  },
+  {
+    question: 'Utför ni betongarbeten och platta på mark?',
+    answer: 'Ja, vi utför betonggjutning, armering och platta på mark för villor, fritidshus, garage och tillbyggnader i Umeå med omnejd.',
+  },
+  {
+    question: 'Vad innebär totalentreprenad hos Jönssons Byggtjänst AB?',
+    answer: 'Vid totalentreprenad har du Alexander Jönsson som en enda kontaktperson genom hela bygget. Vi samordnar snickare, elektriker, rörmokare, plattsättare och betongarbetare med tydlig tidsplan.',
+  },
+  {
+    question: 'Hjälper ni till med bygglov och ritningar inför nybyggnation eller tillbyggnad?',
+    answer: 'Ja, vi hjälper dig med rådgivning och underlag för bygglov eller bygganmälan till kommunen så att projektet får rätt förutsättningar från start.',
+  },
+  {
+    question: 'Hur snabbt får jag svar och offert på mitt projekt?',
+    answer: 'Vi återkopplar normalt inom 24 timmar efter att du kontaktat oss och lämnar en tydlig, specificerad offert inom 1 till 3 arbetsdagar efter genomgång eller platsbesök.',
+  },
+  {
+    question: 'Hur går byggprocessen till från första kontakt till färdigt resultat?',
+    answer: 'Vi inleder med ett samtal och ett kostnadsfritt platsbesök, tar fram en tydlig offert och tidsplan, och genomför sedan arbetet med löpande avstämningar fram till godkänd slutbesiktning.',
   },
 ];
 
 export default function Home() {
   usePageTitle(
-    'Jönssons Byggtjänst AB | Nyproduktion, Renovering och Betong i Umeå',
-    'Jönssons Byggtjänst AB utför nyproduktion, renovering, montage och betongarbeten i Umeå och Västerbotten. Kontakta Alexander Jönsson för fri offert!'
+    'Byggfirma i Umeå | Söker du snickare, nybyggnation, renovering, tillbyggnad, uterum eller totalentreprenad nära dig? Jönssons Byggtjänst AB utför bygg och betong i Umeå och Västerbotten',
+    'Jönssons Byggtjänst AB (Sjöråvägen 2D, 907 54 Umeå) är din lokala byggfirma och snickare i Umeå och Västerbotten. Nybyggnation, renovering, montage och betong. Ring 076-578 51 67!'
   );
 
   const { handleCallClick } = useCallModal();
   const heroBgRef = useRef<HTMLDivElement>(null);
-  const heroVideoRef = useRef<HTMLVideoElement>(null);
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  const heroSlides = images.hero.slides || [
+    { url: '/gallery/gallery-7.jpg', alt: 'Nyproduktion av trävilla - Jönssons Byggtjänst AB', objectPosition: 'center 30%' },
+    { url: '/gallery/gallery-8.jpg', alt: 'Uterum och altan under tak - Jönssons Byggtjänst AB', objectPosition: 'center 42%' },
+    { url: '/gallery/gallery-2.jpg', alt: 'Takbyte - Jönssons Byggtjänst AB', objectPosition: 'center 55%' },
+    { url: '/gallery/gallery-1.jpg', alt: 'Garage i Obbola - Jönssons Byggtjänst AB', objectPosition: 'center 45%' },
+    { url: '/gallery/gallery-10.jpg', alt: 'Platsbyggd bastu - Jönssons Byggtjänst AB', objectPosition: 'center 55%' },
+    { url: '/gallery/gallery-11.jpg', alt: 'Stomresning och montage - Jönssons Byggtjänst AB', objectPosition: 'center 42%' },
+    { url: '/gallery/gallery-5.jpg', alt: 'Farstukvist och entré - Jönssons Byggtjänst AB', objectPosition: 'center 45%' },
+  ];
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, [heroSlides.length]);
 
   useEffect(() => {
     let ticking = false;
@@ -77,50 +115,6 @@ export default function Home() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  useEffect(() => {
-    const video = heroVideoRef.current;
-    if (!video) return;
-
-    const attemptPlay = () => {
-      if (!video) return;
-      video.muted = true;
-      video.defaultMuted = true;
-      video.playsInline = true;
-      const promise = video.play();
-      if (promise !== undefined) {
-        promise.catch(() => {
-          // Autoplay blocked (e.g. iOS Low Power Mode) — will unlock on user interaction
-        });
-      }
-    };
-
-    attemptPlay();
-
-    const events = ['loadedmetadata', 'loadeddata', 'canplay', 'canplaythrough', 'playing'];
-    events.forEach((event) => video.addEventListener(event, attemptPlay));
-
-    const unlockPlay = () => {
-      if (video && video.paused) {
-        attemptPlay();
-      }
-    };
-
-    window.addEventListener('touchstart', unlockPlay, { passive: true });
-    window.addEventListener('touchend', unlockPlay, { passive: true });
-    window.addEventListener('scroll', unlockPlay, { passive: true });
-    window.addEventListener('click', unlockPlay, { passive: true });
-
-    return () => {
-      events.forEach((event) => video.removeEventListener(event, attemptPlay));
-      window.removeEventListener('touchstart', unlockPlay);
-      window.removeEventListener('touchend', unlockPlay);
-      window.removeEventListener('scroll', unlockPlay);
-      window.removeEventListener('click', unlockPlay);
-    };
-  }, []);
-
-
-
   return (
     <main style={{ fontFamily: 'var(--font-family)' }}>
 
@@ -135,40 +129,56 @@ export default function Home() {
         paddingBottom: '80px',
         boxSizing: 'border-box',
       }}>
-        {/* Parallax Background Video */}
+        {/* Hero Slideshow Background with Parallax */}
         <div
           ref={heroBgRef}
           style={{
             position: 'absolute',
-            inset: '-20% 0',
+            inset: '-10% 0',
             zIndex: 0,
+            overflow: 'hidden',
             willChange: 'transform',
           }}
         >
-          <video
-            ref={heroVideoRef}
-            src="/hero-video.mp4"
-            preload="auto"
-            autoPlay
-            loop
-            muted
-            playsInline
-            style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              objectPosition: 'center',
-            }}
-          >
-            <source src="/hero-video.mp4" type="video/mp4" />
-          </video>
+          {heroSlides.map((slide, idx) => {
+            const isActive = idx === currentSlide;
+            return (
+              <div
+                key={slide.url}
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  opacity: isActive ? 1 : 0,
+                  transition: 'opacity 1.4s cubic-bezier(0.4, 0, 0.2, 1)',
+                  pointerEvents: 'none',
+                }}
+              >
+                <img
+                  src={slide.url}
+                  alt={slide.alt}
+                  loading={idx === 0 ? 'eager' : 'lazy'}
+                  decoding={idx === 0 ? 'sync' : 'async'}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    objectPosition: slide.objectPosition || 'center',
+                    transform: isActive ? 'scale(1.04)' : 'scale(1.0)',
+                    transition: 'transform 6s ease-out',
+                    filter: 'brightness(0.92) contrast(1.04)',
+                  }}
+                />
+              </div>
+            );
+          })}
         </div>
-        {/* Dark overlay */}
+        {/* Subtle dark gradient overlay */}
         <div style={{
           position: 'absolute',
           inset: 0,
-          background: 'rgba(15, 12, 8, 0.65)',
+          background: 'linear-gradient(90deg, rgba(15, 23, 42, 0.78) 0%, rgba(15, 23, 42, 0.52) 55%, rgba(15, 23, 42, 0.26) 100%)',
           zIndex: 1,
+          pointerEvents: 'none',
         }} />
 
         <div style={{ ...container, position: 'relative', zIndex: 2, width: '100%', display: 'flex', justifyContent: 'flex-start' }}>
@@ -216,6 +226,17 @@ export default function Home() {
               <span className="hero-reveal-line">
                 <span className="hero-reveal-inner hero-delay-2">BYGGTJÄNST AB</span>
               </span>
+              <span style={{
+                display: 'block',
+                fontSize: 'clamp(1rem, 2vw, 1.35rem)',
+                fontWeight: 700,
+                letterSpacing: '0.12em',
+                color: 'rgba(255, 255, 255, 0.9)',
+                marginTop: '12px',
+                lineHeight: 1.3,
+              }}>
+                BYGGFIRMA &amp; SNICKARE I UMEÅ
+              </span>
             </h1>
 
             {/* Subtitle / Description */}
@@ -232,7 +253,7 @@ export default function Home() {
                 borderLeft: '2px solid var(--color-primary)',
                 paddingLeft: '16px',
               }}>
-                Professionell byggfirma i Umeå med expertis inom nyproduktion, renovering, montage och betongarbeten. Vi levererar gediget hantverk med högsta kvalitet och personligt engagemang.
+                Jönssons Byggtjänst AB är en lokal byggfirma i Umeå som utför nybyggnation, renovering, tillbyggnad, montage och betongarbeten i hela Västerbotten. Med Alexander Jönsson som personlig kontaktperson får du gediget hantverk, tydliga offerter och trygga garantier från start till mål.
               </p>
             </ScrollReveal>
 
@@ -305,7 +326,7 @@ export default function Home() {
                   margin: 0,
                   lineHeight: 1.18,
                 }}>
-                  Byggtjänster med fokus på kvalitet
+                  Byggtjänster i Umeå med fokus på kvalitet
                 </h2>
               </ScrollReveal>
             </div>
@@ -395,6 +416,7 @@ export default function Home() {
                         width: '100%',
                         height: '100%',
                         objectFit: 'cover',
+                        objectPosition: svc.imagePosition || 'center',
                         display: 'block',
                         transition: 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)',
                       }}
@@ -534,13 +556,13 @@ export default function Home() {
                   lineHeight: 1.75,
                   margin: '0 0 32px 0',
                 }}>
-                  Bakom Jönssons Byggtjänst AB står Alexander Jönsson. Med bas i Umeå utför vi allt inom nyproduktion, renovering, montage och professionella betongarbeten i hela Västerbotten. Vi kombinerar gedigen yrkeskunskap med personligt engagemang och noggrann planering – så att du får ett perfekt genomfört projekt från start till mål.
+                  Bakom Jönssons Byggtjänst AB står Alexander Jönsson. Med bas på Sjöråvägen 2D i Umeå utför vi allt inom nyproduktion, renovering, montage och professionella betongarbeten i hela Västerbotten. Vi kombinerar gedigen yrkeskunskap med personligt engagemang och noggrann planering, så att du får ett väl genomfört projekt från start till mål.
                 </p>
               </ScrollReveal>
               <ScrollReveal animation="fade-right" duration={0.8} delay={200}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                   {[
-                    'En och samma kontaktperson – Alexander Jönsson från start till mål',
+                    'En och samma kontaktperson, Alexander Jönsson, från start till mål',
                     'Tydliga offerter, fasta priser och direkt ROT-avdrag (30%)',
                     'Totalentreprenad för nybyggnation, renovering, montage och betong',
                     'Lokal närvaro och starkt kvalitetsfokus i Umeå med omnejd',
@@ -619,7 +641,7 @@ export default function Home() {
                   margin: 0,
                   maxWidth: '380px',
                 }}>
-                  En kontaktperson, tydliga priser och full insyn — från första samtal till slutbesiktning.
+                  En kontaktperson, tydliga priser och full insyn från första samtal till slutbesiktning.
                 </p>
               </div>
             </div>
@@ -850,6 +872,9 @@ export default function Home() {
           />
         </div>
       </section>
+
+      {/* ── SECTION 9: LOKAL KARTA & NAP ─────────────────────────── */}
+      <LocalMapSection />
 
       {/* ── SOCIAL MEDIA BANNER ─────────────────────────────────── */}
       <SocialBanner />

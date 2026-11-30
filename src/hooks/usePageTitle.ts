@@ -40,8 +40,8 @@ export function usePageTitle(title: string, description?: string) {
     const origin = typeof window !== 'undefined' && window.location.origin.startsWith('http')
       ? window.location.origin
       : 'https://jbyggtjanst.se';
-    const absoluteUrl = `${origin}${pathname === '/' ? '' : pathname}`;
-    const ogImageUrl = 'https://i.imgur.com/cpayqbp.jpeg';
+    const absoluteUrl = `${origin}${pathname === '/' ? '/' : pathname}`;
+    const ogImageUrl = 'https://jbyggtjanst.se/gallery/gallery-7.jpg';
 
     let canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) {
