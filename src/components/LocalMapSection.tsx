@@ -164,7 +164,7 @@ export default function LocalMapSection({
                   <div>
                     <div style={{ fontWeight: 700, fontSize: '0.85rem', color: '#0F172A' }}>Öppettider</div>
                     <div style={{ fontSize: '0.95rem', color: '#334155' }}>
-                      Måndag till fredag 07:00 till 17:00
+                      Måndag till fredag 07:00 till 16:00
                     </div>
                   </div>
                 </div>
@@ -172,7 +172,7 @@ export default function LocalMapSection({
             </div>
 
             <a
-              href="https://www.google.com/maps/search/?api=1&query=J%C3%B6nssons+Byggtj%C3%A4nst+AB+Sj%C3%B6r%C3%A5v%C3%A4gen+2D+907+54+Ume%C3%A5"
+              href="https://www.google.com/maps?cid=8019568418460527972"
               target="_blank"
               rel="noopener noreferrer"
               style={{

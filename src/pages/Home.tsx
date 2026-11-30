@@ -705,9 +705,9 @@ export default function Home() {
         <div style={{
           position: 'absolute',
           inset: 0,
-          backgroundImage: `url(/cta-mid-section.webp)`,
+          backgroundImage: `url(/gallery/gallery-12.jpg)`,
           backgroundSize: 'cover',
-          backgroundPosition: 'center',
+          backgroundPosition: 'center 46%',
         }} />
         <div style={{ position: 'absolute', inset: 0, background: 'rgba(26,31,46,0.88)' }} />
         <div style={{ ...container, position: 'relative', zIndex: 1 }}>
@@ -775,33 +775,39 @@ export default function Home() {
 
             <div>
               <ScrollReveal animation="fade-left" delay={100}>
-                <div style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '10px',
-                  fontSize: '0.92rem',
-                  color: '#4b5563',
-                  fontWeight: 500,
-                  background: '#ffffff',
-                  padding: '10px 18px',
-                  borderRadius: '50px',
-                  border: '1px solid #e2e8f0',
-                  boxShadow: '0 2px 8px rgba(15, 23, 42, 0.04)',
-                }}>
+                <a
+                  href="https://www.google.com/maps?cid=8019568418460527972"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '10px',
+                    fontSize: '0.92rem',
+                    color: '#4b5563',
+                    fontWeight: 500,
+                    background: '#ffffff',
+                    padding: '10px 18px',
+                    borderRadius: '50px',
+                    border: '1px solid #e2e8f0',
+                    boxShadow: '0 2px 8px rgba(15, 23, 42, 0.04)',
+                    textDecoration: 'none',
+                  }}
+                >
                   <svg viewBox="0 0 24 24" width="18" height="18" style={{ flexShrink: 0 }}>
                     <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v3.92h6.69a5.74 5.74 0 0 1-2.49 3.77v3.13h4.01c2.34-2.16 3.69-5.32 3.69-8.75z" />
                     <path fill="#34A853" d="M12 24c3.24 0 5.97-1.08 7.96-2.91l-4.01-3.13c-1.11.75-2.53 1.19-3.95 1.19-3.04 0-5.61-2.05-6.53-4.82H1.31v3.23A12 12 0 0 0 12 24z" />
                     <path fill="#FBBC05" d="M5.47 14.33A7.16 7.16 0 0 1 5 12c0-.8.14-1.58.39-2.33V6.44H1.31A11.96 11.96 0 0 0 0 12c0 2.05.52 4 1.31 5.67l4.16-3.34z" />
                     <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.22 0 12 0A12 12 0 0 0 1.31 6.44l4.16 3.23a7.18 7.18 0 0 1 6.53-4.92z" />
                   </svg>
-                  <span style={{ fontWeight: 700, color: '#111827' }}>5.0 / 5</span>
+                  <span style={{ fontWeight: 700, color: '#111827' }}>5,0 / 5</span>
                   <div style={{ display: 'flex', gap: '2px' }}>
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star key={i} size={15} fill="#FBBC05" color="#FBBC05" />
                     ))}
                   </div>
-                  <span style={{ color: 'var(--color-gray-600)', fontSize: '0.85rem' }}>(Omdömen i Umeå och Västerbotten)</span>
-                </div>
+                  <span style={{ color: 'var(--color-gray-600)', fontSize: '0.85rem' }}>(3 Google-recensioner)</span>
+                </a>
               </ScrollReveal>
             </div>
           </div>
@@ -809,31 +815,28 @@ export default function Home() {
           <div className="reviews-grid">
             {[
               {
-                name: 'Johan Eriksson',
-                location: 'Umeå',
-                text: 'Vi anlitade Jönssons Byggtjänst AB för nybyggnation av vårt garage och gjutning av betongplattan. Alexander och teamet var fantastiskt duktiga, punktliga och höll både tidsplan och budget perfekt. Kan varmt rekommenderas!',
+                name: 'Christer Nordenelv',
+                text: 'Dom hjälpte oss att bygga en vedeldad bastu. Mycket nöjd! Trevliga och lyhörda snickare med snabb återkoppling och bra lösningar. Uppfyllde förväntningarna – kan absolut rekommendera.',
                 stars: 5,
-                date: 'för 2 veckor sedan',
-                authorSub: 'Lokal guide • 14 omdömen',
-                avatarUrl: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=120&h=120'
+                date: 'Google-recension',
+                authorSub: '3 recensioner • 1 foto',
+                priceAssessment: 'Prisbedömning: Rimligt pris',
               },
               {
-                name: 'Karin och Magnus Lindgren',
-                location: 'Holmsund',
-                text: 'Alexander hjälpte oss med en omfattande renovering och stommontage. Otroligt smidigt med en engagerad hantverkare som tar fullt ansvar för hela processen. Slutresultatet blev över förväntan!',
+                name: 'Thomas M',
+                text: 'Trevligt bemötande, effektiv, bra resultat, och bra pris ovanpå det! Mycket nöjd!',
                 stars: 5,
-                date: 'för en månad sedan',
-                authorSub: '8 omdömen',
-                avatarUrl: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=120&h=120'
+                date: 'Google-recension',
+                authorSub: '1 recension',
+                priceAssessment: 'Prisbedömning: Bra pris',
               },
               {
-                name: 'Markus Lundström',
-                location: 'Vännäs',
-                text: 'Grymt bra bemötande och proffsigt betong- och snickeriarbete. Alltid raka rör, bra kommunikation och ett hantverk av absolut högsta klass. Kommer definitivt anlita Jönssons Byggtjänst igen.',
+                name: 'Johan Bäckman',
+                text: '',
                 stars: 5,
-                date: 'för 2 månader sedan',
-                authorSub: 'Lokal guide • 19 omdömen',
-                avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=120&h=120'
+                date: 'Google-recension',
+                authorSub: '1 recension',
+                priceAssessment: 'Prisbedömning: Bra pris',
               },
             ].map((review, i) => {
               const delay = i * 150;

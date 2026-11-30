@@ -68,9 +68,9 @@ export default function Quote() {
       {/* ── SECTION A: HERO ───────────────────────────────────── */}
       <section style={{
         position: 'relative',
-        backgroundImage: 'url(/hero-main.webp)',
+        backgroundImage: 'url(/gallery/gallery-2.jpg)',
         backgroundSize: 'cover',
-        backgroundPosition: 'center',
+        backgroundPosition: 'center 50%',
         paddingTop: '140px',
         paddingBottom: '60px',
         textAlign: 'center',

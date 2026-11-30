@@ -1,4 +1,3 @@
-import { useEffect, useRef } from 'react';
 import { CheckCircle } from 'lucide-react';
 import Button from './Button';
 import ScrollReveal from './ScrollReveal';
@@ -12,80 +11,33 @@ const defaultHeading = 'Begär en kostnadsfri offert';
 const defaultCheckItems = [
   'Kostnadsfritt hembesök och offert',
   'Snabb återkoppling inom 24 timmar',
-  'ROT avdrag hanteras av oss',
+  'ROT-avdrag hanteras av oss',
 ];
 
 export default function CTABanner({ heading = defaultHeading, checkItems = defaultCheckItems }: Props) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    const attemptPlay = () => {
-      if (!video) return;
-      video.muted = true;
-      video.defaultMuted = true;
-      video.playsInline = true;
-      const promise = video.play();
-      if (promise !== undefined) {
-        promise.catch(() => {});
-      }
-    };
-
-    attemptPlay();
-
-    const events = ['loadedmetadata', 'loadeddata', 'canplay', 'canplaythrough', 'playing'];
-    events.forEach((event) => video.addEventListener(event, attemptPlay));
-
-    const unlockPlay = () => {
-      if (video && video.paused) {
-        attemptPlay();
-      }
-    };
-
-    window.addEventListener('touchstart', unlockPlay, { passive: true });
-    window.addEventListener('touchend', unlockPlay, { passive: true });
-    window.addEventListener('scroll', unlockPlay, { passive: true });
-    window.addEventListener('click', unlockPlay, { passive: true });
-
-    return () => {
-      events.forEach((event) => video.removeEventListener(event, attemptPlay));
-      window.removeEventListener('touchstart', unlockPlay);
-      window.removeEventListener('touchend', unlockPlay);
-      window.removeEventListener('scroll', unlockPlay);
-      window.removeEventListener('click', unlockPlay);
-    };
-  }, []);
-
   return (
-    <section style={{ 
-      position: 'relative', 
-      background: 'var(--color-dark)', 
+    <section style={{
+      position: 'relative',
+      background: 'var(--color-dark)',
       overflow: 'hidden',
       padding: 'clamp(60px, 8vw, 80px) 0',
     }}>
-      {/* Background Video */}
-      <video
-        ref={videoRef}
-        src="/cta-background-video.mp4"
-        preload="auto"
-        autoPlay
-        loop
-        muted
-        playsInline
+      {/* Real Project Background Image */}
+      <img
+        src="/gallery/gallery-9.jpg"
+        alt="Tillbyggnad och uterum byggt av Jönssons Byggtjänst AB"
+        loading="lazy"
         style={{
           position: 'absolute',
           inset: 0,
           width: '100%',
           height: '100%',
           objectFit: 'cover',
+          objectPosition: 'center 58%',
           zIndex: 0,
           pointerEvents: 'none',
         }}
-      >
-        <source src="/cta-background-video.mp4" type="video/mp4" />
-      </video>
+      />
 
       {/* Dark Premium Fading Overlay */}
       <div style={{

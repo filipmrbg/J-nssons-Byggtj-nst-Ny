@@ -191,11 +191,11 @@ const images: SiteImages = {
 
   cta: {
     banner: {
-      url: '/hero-main.webp',
+      url: '/gallery/gallery-9.jpg',
       alt: 'Jönssons Byggtjänst AB projekt',
     },
     midSection: {
-      url: '/hero-main.webp',
+      url: '/gallery/gallery-12.jpg',
       alt: 'Jönssons Byggtjänst AB arbetsplats Umeå',
     },
   },
@@ -212,12 +212,12 @@ const images: SiteImages = {
   },
 
   whyChooseUs: {
-    url: '/why-choose-us.webp',
+    url: '/gallery/gallery-5.jpg',
     alt: 'Noggrant hantverk i detalj',
   },
 
   ideaToResult: {
-    url: '/idea-to-result.webp',
+    url: '/gallery/gallery-11.jpg',
     alt: 'Från idé till färdigt bygge i Umeå',
   },
 
@@ -323,44 +323,44 @@ const images: SiteImages = {
   servicePages: {
     markarbete: {
       hero: {
-        url: '/service-markarbete.webp',
-        alt: 'Markarbete och schaktning',
+        url: '/gallery/gallery-12.jpg',
+        alt: 'Nyproduktion och grundförberedelse i Västerbotten',
       },
       section1: {
-        url: '/service-markarbete.webp',
-        alt: 'Förberedelse för tomtplanering',
+        url: '/gallery/gallery-11.jpg',
+        alt: 'Stomresning och byggnation på plats',
       },
       section2: {
-        url: '/hero-main.webp',
-        alt: 'Arbetsplats Umeå',
+        url: '/gallery/gallery-7.jpg',
+        alt: 'Färdigställd nyproduktion i Västerbotten',
       },
     },
     dranering: {
       hero: {
-        url: '/service-dranering.webp',
-        alt: 'Dränering av husgrund',
+        url: '/gallery/gallery-1.jpg',
+        alt: 'Garage på gjuten betongplatta i Obbola',
       },
       section1: {
-        url: '/service-dranering.webp',
-        alt: 'Fuktskydd och dränering',
+        url: '/gallery/gallery-8.jpg',
+        alt: 'Uterum och altan under tak',
       },
       section2: {
-        url: '/hero-main.webp',
-        alt: 'Dräneringsarbete',
+        url: '/gallery/gallery-2.jpg',
+        alt: 'Takbyte och plåtarbete',
       },
     },
     betong: {
       hero: {
-        url: '/service-betong.webp',
-        alt: 'Gjutning av betongplatta',
+        url: '/gallery/gallery-11.jpg',
+        alt: 'Betong och totalentreprenad i Umeå',
       },
       section1: {
-        url: '/service-betong.webp',
-        alt: 'Stenläggning och armering',
+        url: '/gallery/gallery-1.jpg',
+        alt: 'Betongplatta och nybyggnation av garage',
       },
       section2: {
-        url: '/hero-main.webp',
-        alt: 'Färdig betonggrund',
+        url: '/gallery/gallery-7.jpg',
+        alt: 'Färdigställt byggprojekt i Västerbotten',
       },
     },
   },

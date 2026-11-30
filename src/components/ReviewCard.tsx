@@ -3,11 +3,12 @@ import { Star } from 'lucide-react';
 
 interface Review {
   name: string;
-  location: string;
-  text: string;
+  location?: string;
+  text?: string;
   stars: number;
   date: string;
   authorSub?: string;
+  priceAssessment?: string;
 }
 
 interface ReviewCardProps {
@@ -36,7 +37,7 @@ const getAvatarColor = (name: string) => {
 };
 
 const ReviewCard: React.FC<ReviewCardProps> = ({ review }) => {
-  const { name, location, text, stars, date, authorSub } = review;
+  const { name, location, text, stars, date, authorSub, priceAssessment } = review;
   const initial = name.charAt(0).toUpperCase();
   const avatarBgColor = getAvatarColor(name);
 
@@ -124,15 +125,44 @@ const ReviewCard: React.FC<ReviewCardProps> = ({ review }) => {
       </div>
 
       {/* Review Text */}
-      <p style={{
-        margin: 0,
-        fontSize: '0.875rem',
-        lineHeight: '1.6',
-        color: '#4b5563',
-        fontWeight: 400,
-      }}>
-        {text}
-      </p>
+      {text ? (
+        <p style={{
+          margin: 0,
+          fontSize: '0.875rem',
+          lineHeight: '1.6',
+          color: '#4b5563',
+          fontWeight: 400,
+        }}>
+          {text}
+        </p>
+      ) : (
+        <p style={{
+          margin: 0,
+          fontSize: '0.875rem',
+          lineHeight: '1.6',
+          color: '#6b7280',
+          fontStyle: 'italic',
+        }}>
+          Verifierat 5-stjärnigt betyg på Google.
+        </p>
+      )}
+
+      {priceAssessment && (
+        <div style={{ marginTop: 'auto', paddingTop: '4px' }}>
+          <span style={{
+            display: 'inline-block',
+            fontSize: '0.75rem',
+            fontWeight: 600,
+            color: '#374151',
+            background: '#f3f4f6',
+            border: '1px solid #e5e7eb',
+            borderRadius: '999px',
+            padding: '4px 10px',
+          }}>
+            {priceAssessment}
+          </span>
+        </div>
+      )}
     </div>
   );
 };

@@ -42,9 +42,9 @@ export default function About() {
       {/* ── SECTION A: HERO HEADER ────────────────────────────── */}
       <section style={{
         position: 'relative',
-        backgroundImage: 'url(https://d8j0ntlcm91z4.cloudfront.net/user_3G5LlmMYORSdAk8SxzXrK2S0Is5/hf_20260821_183454_7eefa775-dd9b-4589-a201-64ab1b467991.png)',
+        backgroundImage: 'url(/gallery/gallery-11.jpg)',
         backgroundSize: 'cover',
-        backgroundPosition: 'center 40%',
+        backgroundPosition: 'center 42%',
         paddingTop: '150px',
         paddingBottom: '70px',
         textAlign: 'center',

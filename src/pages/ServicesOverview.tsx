@@ -53,9 +53,9 @@ export default function ServicesOverview() {
       {/* ── HERO HEADER ──────────── */}
       <section style={{
         position: 'relative',
-        backgroundImage: 'url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3G5LlmMYORSdAk8SxzXrK2S0Is5%2Fhf_20260828_123600_f786f0eb-959c-4d95-9250-dd73436438d3.png&w=1280&q=85")',
+        backgroundImage: 'url(/gallery/gallery-7.jpg)',
         backgroundSize: 'cover',
-        backgroundPosition: 'center 45%',
+        backgroundPosition: 'center 30%',
         paddingTop: '140px',
         paddingBottom: '46px',
         textAlign: 'center',

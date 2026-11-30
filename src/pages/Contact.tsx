@@ -73,9 +73,9 @@ export default function Contact() {
       {/* ── SECTION A: HERO ───────────────────────────────────── */}
       <section style={{
         position: 'relative',
-        backgroundImage: 'url(https://cdn.midjourney.com/6e079fd3-e098-4621-94e1-2dca52b0df2a/0_0.png)',
+        backgroundImage: 'url(/gallery/gallery-8.jpg)',
         backgroundSize: 'cover',
-        backgroundPosition: 'center 40%',
+        backgroundPosition: 'center 42%',
         paddingTop: '150px',
         paddingBottom: '70px',
         textAlign: 'center',
