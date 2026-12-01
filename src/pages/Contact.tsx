@@ -19,7 +19,7 @@ const faqItems = [
   },
   {
     question: 'Hur lång tid tar det att få ett prisförslag?',
-    answer: 'Vi återkopplar vanligtvis inom 24 timmar och lämnar en tydlig, specificerad offert inom 1 till 3 arbetsdagar efter genomgång eller platsbesök.',
+    answer: 'Vi återkopplar så fort som möjligt och tar fram en tydlig, specificerad offert efter genomgång eller platsbesök.',
   },
   {
     question: 'Vilka områden i Västerbotten är ert huvudsakliga upptagningsområde?',
@@ -97,7 +97,7 @@ export default function Contact() {
             </ScrollReveal>
             <ScrollReveal animation="fade-up" delay={150}>
               <p style={{ color: 'rgba(255,255,255,0.9)', fontSize: '1.08rem', margin: 0, maxWidth: '600px', marginInline: 'auto', lineHeight: 1.6 }}>
-                Vi återkopplar vanligtvis inom 24 timmar. Kostnadsfritt platsbesök och personlig rådgivning ingår alltid.
+                Vi återkopplar så fort som möjligt. Kostnadsfritt platsbesök och personlig rådgivning ingår alltid.
               </p>
             </ScrollReveal>
           </div>

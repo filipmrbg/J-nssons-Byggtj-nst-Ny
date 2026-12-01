@@ -100,7 +100,7 @@ export default function Quote() {
                 margin: '20px auto 0',
                 lineHeight: 1.65,
               }}>
-                Beskriv ditt projekt nedan så återkommer vi med en specificerad offert och kalkyl inom 24 timmar.
+                Beskriv ditt projekt nedan så återkommer vi så fort som möjligt för genomgång och en kostnadsfri offert.
               </p>
             </ScrollReveal>
           </div>
@@ -248,7 +248,7 @@ export default function Quote() {
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
                     <Clock size={24} color="var(--color-primary)" />
                     <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: 'var(--color-text-dark)' }}>
-                      Svar inom 24 timmar
+                      Snabb återkoppling
                     </h3>
                   </div>
                   <p style={{ margin: 0, color: 'var(--color-gray-600)', fontSize: '0.9rem', lineHeight: 1.6 }}>

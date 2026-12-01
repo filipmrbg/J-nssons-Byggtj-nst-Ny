@@ -63,7 +63,7 @@ const homeFaqItems = [
   },
   {
     question: 'Hur snabbt får jag svar och offert på mitt projekt?',
-    answer: 'Vi återkopplar normalt inom 24 timmar efter att du kontaktat oss och lämnar en tydlig, specificerad offert inom 1 till 3 arbetsdagar efter genomgång eller platsbesök.',
+    answer: 'Vi återkopplar så fort vi kan efter att du kontaktat oss och tar fram en tydlig, specificerad offert efter genomgång eller platsbesök.',
   },
   {
     question: 'Hur går byggprocessen till från första kontakt till färdigt resultat?',
@@ -319,7 +319,7 @@ export default function Home() {
                 <span style={{ color: 'rgba(255,255,255,0.35)' }}>•</span>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'rgba(255,255,255,0.9)', fontSize: '0.88rem', fontWeight: 500 }}>
                   <CheckCircle2 size={15} color="#ef4444" />
-                  Svar inom 24h
+                  Kostnadsfri offert
                 </span>
                 <span style={{ color: 'rgba(255,255,255,0.35)' }}>•</span>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'rgba(255,255,255,0.9)', fontSize: '0.88rem', fontWeight: 500 }}>
@@ -747,7 +747,7 @@ export default function Home() {
               {
                 step: '01',
                 title: 'Kontakta oss',
-                desc: 'Ring, mejla eller fyll i formuläret. Berätta om ditt projekt så återkopplar vi inom 24 timmar.',
+                desc: 'Ring, mejla eller fyll i formuläret. Berätta om ditt projekt så återkopplar vi så fort som möjligt.',
               },
               {
                 step: '02',
@@ -844,7 +844,7 @@ export default function Home() {
               margin: '0 0 32px 0',
               lineHeight: 1.7,
             }}>
-              Vi skickar en kostnadsfri offert inom 24 timmar.
+              Kontakta oss så återkommer vi så fort som möjligt med en kostnadsfri offert.
             </p>
             <Button variant="primary" size="lg" href="/offert">
               Begär offert

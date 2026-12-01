@@ -10,7 +10,7 @@ interface Props {
 const defaultHeading = 'Begär en kostnadsfri offert';
 const defaultCheckItems = [
   'Kostnadsfritt hembesök och offert',
-  'Snabb återkoppling inom 24 timmar',
+  'Snabb och personlig återkoppling',
   'ROT-avdrag hanteras av oss',
 ];
 
