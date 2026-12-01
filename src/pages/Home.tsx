@@ -192,22 +192,6 @@ export default function Home() {
             paddingTop: '0',
             paddingBottom: '0',
           }}>
-            {/* Top Location Line */}
-            <ScrollReveal animation="fade-down" delay={0} duration={0.6}>
-              <span style={{
-                fontFamily: "'Outfit', sans-serif",
-                letterSpacing: '0.24em',
-                textTransform: 'uppercase',
-                fontSize: 'clamp(0.7rem, 1.1vw, 0.8rem)',
-                fontWeight: 700,
-                color: 'rgba(255, 255, 255, 0.92)',
-                display: 'block',
-                marginBottom: '10px',
-              }}>
-                UMEÅ • VÄSTERBOTTEN • HOLMSUND • VÄNNÄS • SÄVAR
-              </span>
-            </ScrollReveal>
-
             {/* Huge Bold Headline (H1) with Elite Cover style reveal animation */}
             <h1 style={{
               fontFamily: "'Outfit', sans-serif",
