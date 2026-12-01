@@ -516,26 +516,6 @@ export default function Home() {
                       background: 'linear-gradient(180deg, transparent 40%, rgba(15, 23, 42, 0.6) 100%)',
                       pointerEvents: 'none',
                     }} />
-                    {svc.badge && (
-                      <span style={{
-                        position: 'absolute',
-                        top: '14px',
-                        left: '14px',
-                        background: 'rgba(15, 23, 42, 0.72)',
-                        backdropFilter: 'blur(8px)',
-                        WebkitBackdropFilter: 'blur(8px)',
-                        color: '#ffffff',
-                        fontSize: '0.72rem',
-                        fontWeight: 700,
-                        letterSpacing: '0.04em',
-                        textTransform: 'uppercase',
-                        padding: '5px 11px',
-                        borderRadius: '999px',
-                        border: '1px solid rgba(255, 255, 255, 0.18)',
-                      }}>
-                        {svc.badge}
-                      </span>
-                    )}
                   </div>
 
                   {/* Content Container */}
@@ -546,18 +526,8 @@ export default function Home() {
                     flex: 1,
                   }}>
                     {/* Architectural Service Icon */}
-                    <div style={{
-                      marginBottom: '16px',
-                      width: '50px',
-                      height: '50px',
-                      borderRadius: '12px',
-                      background: 'rgba(220, 38, 38, 0.08)',
-                      border: '1px solid rgba(220, 38, 38, 0.16)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                    }}>
-                      <ServiceIcon type={svc.slug} color="#dc2626" size={28} />
+                    <div style={{ marginBottom: '16px' }}>
+                      <ServiceIcon type={svc.slug} color="#c28447" size={38} />
                     </div>
 
                     <h3 style={{

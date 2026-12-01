@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { X, ChevronLeft, ChevronRight, LayoutGrid, Play } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
 import Button from './Button';
 import images from '../data/images';
@@ -145,13 +145,12 @@ const filterGroups: FilterGroup[] = [
 
 export default function ProjectsGallery() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-  const [viewMode, setViewMode] = useState<'marquee' | 'grid'>('marquee');
   const [activeFilter, setActiveFilter] = useState<FilterGroup>('Alla');
 
   const visibleProjects =
-    viewMode === 'grid' && activeFilter !== 'Alla'
-      ? projects.filter((p) => p.filterGroup === activeFilter)
-      : projects;
+    activeFilter === 'Alla'
+      ? projects
+      : projects.filter((p) => p.filterGroup === activeFilter);
 
   const total = visibleProjects.length;
 
@@ -174,11 +173,6 @@ export default function ProjectsGallery() {
     };
   }, [lightboxIndex, total]);
 
-  const toggleViewMode = () => {
-    setLightboxIndex(null);
-    setViewMode((prev) => (prev === 'marquee' ? 'grid' : 'marquee'));
-  };
-
   return (
     <section
       id="projekt"
@@ -187,7 +181,6 @@ export default function ProjectsGallery() {
         padding: 'clamp(64px, 8vw, 100px) 0',
         position: 'relative',
         borderTop: '1px solid #e8e8e8',
-        overflow: 'hidden',
       }}
     >
       <div
@@ -204,7 +197,7 @@ export default function ProjectsGallery() {
           alignItems: 'flex-end',
           flexWrap: 'wrap',
           gap: '24px',
-          marginBottom: 'clamp(28px, 4vw, 40px)',
+          marginBottom: '28px',
         }}>
           <div>
             <ScrollReveal animation="fade-right">
@@ -234,190 +227,92 @@ export default function ProjectsGallery() {
             </ScrollReveal>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '14px', maxWidth: '420px' }}>
+          <div style={{ maxWidth: '420px' }}>
             <ScrollReveal animation="fade-left" delay={100}>
               <p
                 style={{
                   color: 'var(--color-gray-600)',
                   fontSize: '0.96rem',
                   lineHeight: 1.6,
-                  margin: '0 0 12px 0',
+                  margin: 0,
                 }}
               >
-                {viewMode === 'marquee'
-                  ? 'Se exempel på våra genomförda byggprojekt. Hovra för att pausa och klicka på en bild för att förstora.'
-                  : 'Filtrera mellan projektkategorier och klicka på valfri bild för att öppna i helskärm.'}
+                Se exempel på våra genomförda byggprojekt i Umeå och Västerbotten. Filtrera på kategori och klicka på en bild för att förstora.
               </p>
+            </ScrollReveal>
+          </div>
+        </div>
+
+        {/* Filter Pills */}
+        <div style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          gap: '8px',
+          marginBottom: '32px',
+        }}>
+          {filterGroups.map((group) => {
+            const isSelected = activeFilter === group;
+            return (
               <button
+                key={group}
                 type="button"
-                onClick={toggleViewMode}
+                onClick={() => {
+                  setActiveFilter(group);
+                  setLightboxIndex(null);
+                }}
                 style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  padding: '9px 16px',
+                  padding: '8px 16px',
                   borderRadius: '999px',
-                  background: viewMode === 'grid' ? 'var(--color-text-dark)' : '#f8fafc',
-                  color: viewMode === 'grid' ? '#ffffff' : 'var(--color-text-dark)',
-                  border: '1px solid #cbd5e1',
+                  border: isSelected ? '1px solid var(--color-primary)' : '1px solid #e2e8f0',
+                  background: isSelected ? 'var(--color-primary)' : '#f8fafc',
+                  color: isSelected ? '#ffffff' : '#334155',
                   fontSize: '0.86rem',
-                  fontWeight: 700,
+                  fontWeight: 600,
                   fontFamily: 'var(--font-family)',
                   cursor: 'pointer',
                   transition: 'all 0.2s ease',
                 }}
               >
-                {viewMode === 'marquee' ? (
-                  <>
-                    <LayoutGrid size={15} />
-                    Visa alla {projects.length} projekt
-                  </>
-                ) : (
-                  <>
-                    <Play size={15} />
-                    Tillbaka till bildspel
-                  </>
-                )}
+                {group}
               </button>
-            </ScrollReveal>
-          </div>
+            );
+          })}
         </div>
 
-        {/* Filter Pills (shown in Grid mode) */}
-        {viewMode === 'grid' && (
-          <div style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: '8px',
-            marginBottom: '28px',
-          }}>
-            {filterGroups.map((group) => {
-              const isSelected = activeFilter === group;
-              return (
-                <button
-                  key={group}
-                  type="button"
-                  onClick={() => {
-                    setActiveFilter(group);
-                    setLightboxIndex(null);
-                  }}
-                  style={{
-                    padding: '8px 16px',
-                    borderRadius: '999px',
-                    border: isSelected ? '1px solid var(--color-primary)' : '1px solid #e2e8f0',
-                    background: isSelected ? 'var(--color-primary)' : '#f8fafc',
-                    color: isSelected ? '#ffffff' : '#334155',
-                    fontSize: '0.85rem',
-                    fontWeight: 600,
-                    fontFamily: 'var(--font-family)',
-                    cursor: 'pointer',
-                    transition: 'all 0.2s ease',
-                  }}
-                >
-                  {group}
-                </button>
-              );
-            })}
-          </div>
-        )}
-      </div>
-
-      {viewMode === 'marquee' ? (
-        /* Infinite Slow Auto-Scrolling Marquee Track */
-        <div className="marquee-wrapper">
-          <div className="marquee-content">
-            {/* First set of projects */}
-            {projects.map((project, idx) => (
-              <div
-                key={`orig-${project.id}`}
-                className="marquee-card"
-                onClick={() => setLightboxIndex(idx)}
-              >
-                <div className="marquee-img-box">
-                  <img
-                    src={project.image}
-                    alt={project.alt}
-                    loading="lazy"
-                    className="marquee-img"
-                    style={project.objectPosition ? { objectPosition: project.objectPosition } : undefined}
-                  />
-                  <span className="project-cat-badge">{project.category}</span>
-                </div>
-                <div className="marquee-card-body">
-                  <h3 className="marquee-card-title">{project.title}</h3>
-                  <p className="marquee-card-desc">{project.description}</p>
-                </div>
+        {/* Static Responsive Project Grid */}
+        <div className="projects-static-grid">
+          {visibleProjects.map((project, idx) => (
+            <div
+              key={project.id}
+              className="project-static-card"
+              onClick={() => setLightboxIndex(idx)}
+            >
+              <div className="project-img-box">
+                <img
+                  src={project.image}
+                  alt={project.alt}
+                  loading="lazy"
+                  className="project-img"
+                  style={project.objectPosition ? { objectPosition: project.objectPosition } : undefined}
+                />
+                <span className="project-cat-badge">{project.category}</span>
               </div>
-            ))}
-
-            {/* Duplicate set for seamless continuous loop */}
-            {projects.map((project, idx) => (
-              <div
-                key={`dup-${project.id}`}
-                className="marquee-card"
-                onClick={() => setLightboxIndex(idx)}
-              >
-                <div className="marquee-img-box">
-                  <img
-                    src={project.image}
-                    alt={project.alt}
-                    loading="lazy"
-                    className="marquee-img"
-                    style={project.objectPosition ? { objectPosition: project.objectPosition } : undefined}
-                  />
-                  <span className="project-cat-badge">{project.category}</span>
-                </div>
-                <div className="marquee-card-body">
-                  <h3 className="marquee-card-title">{project.title}</h3>
-                  <p className="marquee-card-desc">{project.description}</p>
-                </div>
+              <div className="project-card-body">
+                <h3 className="project-card-title">{project.title}</h3>
+                <p className="project-card-desc">{project.description}</p>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
-      ) : (
-        /* Responsive Grid View of All Projects */
-        <div
-          style={{
-            maxWidth: 'var(--container-max)',
-            margin: '0 auto',
-            padding: '0 clamp(20px, 5vw, 40px)',
-          }}
-        >
-          <div className="projects-grid-view">
-            {visibleProjects.map((project, idx) => (
-              <div
-                key={project.id}
-                className="marquee-card grid-card-full"
-                onClick={() => setLightboxIndex(idx)}
-              >
-                <div className="marquee-img-box">
-                  <img
-                    src={project.image}
-                    alt={project.alt}
-                    loading="lazy"
-                    className="marquee-img"
-                    style={project.objectPosition ? { objectPosition: project.objectPosition } : undefined}
-                  />
-                  <span className="project-cat-badge">{project.category}</span>
-                </div>
-                <div className="marquee-card-body">
-                  <h3 className="marquee-card-title">{project.title}</h3>
-                  <p className="marquee-card-desc">{project.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
 
-      {/* Bottom CTA */}
-      <div style={{ textAlign: 'center', marginTop: '40px' }}>
-        <ScrollReveal animation="fade-up" delay={100}>
-          <Button variant="primary" href="/offert" size="md">
-            Begär offert för ditt projekt
-          </Button>
-        </ScrollReveal>
+        {/* Bottom CTA */}
+        <div style={{ textAlign: 'center', marginTop: '44px' }}>
+          <ScrollReveal animation="fade-up" delay={100}>
+            <Button variant="primary" href="/offert" size="md">
+              Begär offert för ditt projekt
+            </Button>
+          </ScrollReveal>
+        </div>
       </div>
 
       {/* Lightbox Modal via Portal */}
@@ -490,79 +385,32 @@ export default function ProjectsGallery() {
       )}
 
       <style>{`
-        .marquee-wrapper {
-          width: 100%;
-          overflow: hidden;
-          padding: 10px 0 20px;
-          position: relative;
-          mask-image: linear-gradient(
-            to right,
-            transparent 0%,
-            black 5%,
-            black 95%,
-            transparent 100%
-          );
-          -webkit-mask-image: linear-gradient(
-            to right,
-            transparent 0%,
-            black 5%,
-            black 95%,
-            transparent 100%
-          );
-        }
-
-        .marquee-content {
-          display: flex;
-          gap: 24px;
-          width: max-content;
-          animation: marqueeScroll 90s linear infinite;
-          will-change: transform;
-        }
-
-        .marquee-wrapper:hover .marquee-content {
-          animation-play-state: paused;
-        }
-
-        @keyframes marqueeScroll {
-          0% {
-            transform: translateX(0);
-          }
-          100% {
-            transform: translateX(calc(-50% - 12px));
-          }
-        }
-
-        .projects-grid-view {
+        .projects-static-grid {
           display: grid;
           grid-template-columns: repeat(3, 1fr);
           gap: 24px;
         }
 
-        .marquee-card {
-          width: clamp(300px, 32vw, 420px);
+        .project-static-card {
+          width: 100%;
           background: #ffffff;
           border-radius: 16px;
           overflow: hidden;
           border: 1px solid #e8e8e8;
           cursor: pointer;
-          flex-shrink: 0;
           display: flex;
           flex-direction: column;
           box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
           transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
         }
 
-        .grid-card-full {
-          width: 100% !important;
-        }
-
-        .marquee-card:hover {
+        .project-static-card:hover {
           transform: translateY(-4px);
           box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
           border-color: #d1d5db;
         }
 
-        .marquee-img-box {
+        .project-img-box {
           position: relative;
           width: 100%;
           aspect-ratio: 16 / 11;
@@ -588,7 +436,7 @@ export default function ProjectsGallery() {
           pointer-events: none;
         }
 
-        .marquee-img {
+        .project-img {
           width: 100%;
           height: 100%;
           object-fit: cover;
@@ -596,18 +444,18 @@ export default function ProjectsGallery() {
           transition: transform 0.5s ease;
         }
 
-        .marquee-card:hover .marquee-img {
+        .project-static-card:hover .project-img {
           transform: scale(1.03);
         }
 
-        .marquee-card-body {
+        .project-card-body {
           padding: 18px 20px 22px;
           display: flex;
           flex-direction: column;
           flex-grow: 1;
         }
 
-        .marquee-card-title {
+        .project-card-title {
           color: var(--color-text-dark);
           font-weight: 700;
           font-size: 1.12rem;
@@ -617,11 +465,11 @@ export default function ProjectsGallery() {
           transition: color 0.2s ease;
         }
 
-        .marquee-card:hover .marquee-card-title {
+        .project-static-card:hover .project-card-title {
           color: var(--color-primary);
         }
 
-        .marquee-card-desc {
+        .project-card-desc {
           color: var(--color-gray-600);
           font-size: 0.9rem;
           line-height: 1.55;
@@ -629,52 +477,14 @@ export default function ProjectsGallery() {
         }
 
         @media (max-width: 980px) {
-          .projects-grid-view {
+          .projects-static-grid {
             grid-template-columns: repeat(2, 1fr);
           }
         }
 
-        @media (max-width: 768px) {
-          .marquee-content {
-            animation: marqueeScrollMobile 58s linear infinite;
-            gap: 16px;
-          }
-          .marquee-card {
-            width: clamp(260px, 72vw, 320px);
-          }
-        }
-
         @media (max-width: 580px) {
-          .projects-grid-view {
+          .projects-static-grid {
             grid-template-columns: 1fr;
-          }
-        }
-
-        @media (max-width: 480px) {
-          .marquee-content {
-            animation: marqueeScrollSmall 52s linear infinite;
-            gap: 14px;
-          }
-          .marquee-card {
-            width: 78vw;
-          }
-        }
-
-        @keyframes marqueeScrollMobile {
-          0% {
-            transform: translateX(0);
-          }
-          100% {
-            transform: translateX(calc(-50% - 8px));
-          }
-        }
-
-        @keyframes marqueeScrollSmall {
-          0% {
-            transform: translateX(0);
-          }
-          100% {
-            transform: translateX(calc(-50% - 7px));
           }
         }
 
