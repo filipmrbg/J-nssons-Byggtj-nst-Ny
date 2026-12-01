@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { Phone, ChevronDown, ArrowRight, Plus, Minus } from 'lucide-react';
+import { Phone, Menu, X, ChevronDown } from 'lucide-react';
 import images from '../data/images';
 import services from '../data/services';
 import { useCallModal } from '../context/CallModalContext';
@@ -65,17 +65,13 @@ export default function Navbar() {
   }, [location.pathname]);
 
   useEffect(() => {
-    document.body.style.overflow = mobileOpen ? 'hidden' : '';
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && mobileOpen) {
         setMobileOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.body.style.overflow = '';
-      window.removeEventListener('keydown', onKeyDown);
-    };
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, [mobileOpen]);
 
   useEffect(() => {
@@ -98,7 +94,6 @@ export default function Navbar() {
   function handleLogoClick(e: React.MouseEvent) {
     setMobileOpen(false);
     setIsServicesOpen(false);
-    document.body.style.overflow = '';
     if (location.pathname === '/') {
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -112,7 +107,6 @@ export default function Navbar() {
     setMobileOpen(false);
     setMobileServicesOpen(false);
     setIsServicesOpen(false);
-    document.body.style.overflow = '';
 
     if (href.includes('#')) {
       const [path, hashId] = href.split('#');
@@ -137,6 +131,20 @@ export default function Navbar() {
 
   return (
     <>
+      {/* Subtle backdrop when mobile dropdown is open */}
+      {mobileOpen && (
+        <div
+          onClick={() => setMobileOpen(false)}
+          aria-hidden="true"
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 999,
+            background: 'rgba(0, 0, 0, 0.45)',
+          }}
+        />
+      )}
+
       <nav
         className={`navbar-el ${scrolled ? 'scrolled' : ''} ${mobileOpen ? 'menu-open' : ''}`}
         style={{
@@ -144,7 +152,7 @@ export default function Navbar() {
           top: 0,
           left: 0,
           right: 0,
-          zIndex: 2100,
+          zIndex: 1000,
           padding: scrolled
             ? '12px clamp(20px, 4vw, 40px)'
             : '24px clamp(20px, 4vw, 40px)',
@@ -152,15 +160,14 @@ export default function Navbar() {
           alignItems: 'center',
           justifyContent: 'space-between',
           background: mobileOpen
-            ? '#0d121f'
+            ? '#161b26'
             : scrolled
               ? 'rgba(26,31,46,0.97)'
               : 'rgba(26,31,46,0)',
           backdropFilter: scrolled && !mobileOpen ? 'blur(12px)' : 'none',
           WebkitBackdropFilter: scrolled && !mobileOpen ? 'blur(12px)' : 'none',
-          boxShadow: scrolled && !mobileOpen ? '0 2px 24px rgba(0,0,0,0.3)' : 'none',
-          borderBottom: mobileOpen ? '1px solid rgba(255,255,255,0.08)' : '1px solid transparent',
-          transition: 'background 0.35s ease, padding 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.3s ease',
+          boxShadow: scrolled || mobileOpen ? '0 2px 24px rgba(0,0,0,0.3)' : 'none',
+          transition: 'background 0.25s ease, padding 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease',
         }}
       >
         {/* Logo */}
@@ -172,16 +179,12 @@ export default function Navbar() {
             flexShrink: 0,
             display: 'flex',
             alignItems: 'center',
-            opacity: 1,
-            transform: 'scale(1)',
-            transformOrigin: 'left center',
-            transition: 'opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
           }}
         >
           <img
             src={images.logo.url}
             alt={images.logo.alt}
-            className={`nav-logo ${scrolled || mobileOpen ? 'scrolled' : ''}`}
+            className={`nav-logo ${scrolled ? 'scrolled' : ''}`}
           />
         </Link>
 
@@ -240,7 +243,7 @@ export default function Navbar() {
                     />
                   </button>
 
-                  {/* Clean Dropdown */}
+                  {/* Desktop Dropdown */}
                   <div
                     style={{
                       position: 'absolute',
@@ -393,7 +396,7 @@ export default function Navbar() {
             <span className="offert-short">Offert</span>
           </Link>
 
-          {/* Phone icon — shown on mobile only */}
+          {/* Mobile Phone Icon */}
           <div className="mobile-phone-btn" style={{ position: 'relative', display: 'none' }}>
             <a
               href="tel:+46765785167"
@@ -403,14 +406,12 @@ export default function Navbar() {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                width: '40px',
-                height: '40px',
+                width: '38px',
+                height: '38px',
                 borderRadius: '50%',
                 background: 'rgba(255, 255, 255, 0.08)',
                 border: '1px solid rgba(255, 255, 255, 0.14)',
                 color: '#ffffff',
-                cursor: 'pointer',
-                flexShrink: 0,
                 textDecoration: 'none',
               }}
             >
@@ -418,7 +419,7 @@ export default function Navbar() {
             </a>
           </div>
 
-          {/* Minimal Animated Architectural Menu Toggle — mobile only */}
+          {/* Standard Clean Hamburger Button — mobile only */}
           <button
             type="button"
             className="hamburger"
@@ -426,139 +427,92 @@ export default function Navbar() {
             aria-label={mobileOpen ? 'Stäng meny' : 'Öppna meny'}
             aria-expanded={mobileOpen}
             style={{
-              background: 'transparent',
+              background: 'none',
               border: 'none',
               cursor: 'pointer',
+              color: '#ffffff',
               display: 'none',
               alignItems: 'center',
               justifyContent: 'center',
-              width: '42px',
-              height: '42px',
-              padding: 0,
-              position: 'relative',
+              padding: '6px',
+              lineHeight: 0,
             }}
           >
-            <span className={`ham-bars ${mobileOpen ? 'is-open' : ''}`}>
-              <span className="ham-line ham-line-1" />
-              <span className="ham-line ham-line-2" />
-              <span className="ham-line ham-line-3" />
-            </span>
+            {mobileOpen ? <X size={26} /> : <Menu size={26} />}
           </button>
         </div>
-      </nav>
 
-      {/* Solid Dark Nordic Architectural Mobile Menu */}
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label="Huvudmeny"
-        aria-hidden={!mobileOpen}
-        style={{
-          position: 'fixed',
-          inset: 0,
-          zIndex: 2000,
-          background: '#0d121f',
-          display: 'flex',
-          flexDirection: 'column',
-          paddingTop: '88px',
-          opacity: mobileOpen ? 1 : 0,
-          transform: mobileOpen ? 'translateY(0)' : 'translateY(-12px)',
-          pointerEvents: mobileOpen ? 'auto' : 'none',
-          transition: 'opacity 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1)',
-          fontFamily: 'var(--font-family)',
-        }}
-      >
-        {/* Main Navigation List */}
-        <div style={{
-          flex: 1,
-          overflowY: 'auto',
-          padding: '20px 24px 24px',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-        }}>
-          <div style={{ maxWidth: '480px', width: '100%', margin: '0 auto' }}>
-            {navLinks.map((link, idx) => {
+        {/* Clean Top-Dropdown Mobile Menu (attached seamlessly below navbar) */}
+        <div
+          className="mobile-dropdown-panel"
+          style={{
+            position: 'absolute',
+            top: '100%',
+            left: 0,
+            right: 0,
+            background: '#161b26',
+            borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+            borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+            boxShadow: '0 20px 40px rgba(0, 0, 0, 0.45)',
+            maxHeight: mobileOpen ? 'calc(100vh - 76px)' : '0px',
+            opacity: mobileOpen ? 1 : 0,
+            overflowY: mobileOpen ? 'auto' : 'hidden',
+            pointerEvents: mobileOpen ? 'auto' : 'none',
+            transition: 'max-height 0.28s ease, opacity 0.2s ease',
+          }}
+        >
+          <div style={{ padding: '6px 20px 22px' }}>
+            {navLinks.map((link) => {
               const active = isActive(link.href, location.pathname, activeSection);
-              const num = `0${idx + 1}`;
 
               if (link.hasDropdown) {
                 return (
-                  <div
-                    key={link.href}
-                    style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.08)' }}
-                  >
-                    <div style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                    }}>
+                  <div key={link.href} style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.07)' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                       <button
                         type="button"
                         onClick={() => handleNavClick(link.href)}
                         style={{
                           flex: 1,
-                          display: 'flex',
-                          alignItems: 'baseline',
-                          gap: '16px',
+                          textAlign: 'left',
                           background: 'none',
                           border: 'none',
-                          padding: '18px 0',
-                          textAlign: 'left',
-                          cursor: 'pointer',
+                          padding: '14px 4px',
+                          color: active ? 'var(--color-primary)' : '#ffffff',
                           fontFamily: 'var(--font-family)',
+                          fontSize: '1.02rem',
+                          fontWeight: active ? 700 : 500,
+                          cursor: 'pointer',
                         }}
                       >
-                        <span style={{
-                          fontSize: '0.78rem',
-                          fontWeight: 700,
-                          letterSpacing: '0.08em',
-                          color: active ? 'var(--color-primary)' : 'rgba(255, 255, 255, 0.35)',
-                          minWidth: '22px',
-                        }}>
-                          {num}
-                        </span>
-                        <span style={{
-                          fontSize: 'clamp(1.5rem, 6vw, 1.9rem)',
-                          fontWeight: 800,
-                          letterSpacing: '-0.02em',
-                          color: active ? '#ffffff' : 'rgba(255, 255, 255, 0.92)',
-                          lineHeight: 1.15,
-                        }}>
-                          {link.label}
-                        </span>
+                        {link.label}
                       </button>
-
                       <button
                         type="button"
                         onClick={() => setMobileServicesOpen((prev) => !prev)}
                         aria-label={mobileServicesOpen ? 'Dölj tjänster' : 'Visa tjänster'}
-                        aria-expanded={mobileServicesOpen}
                         style={{
-                          width: '44px',
-                          height: '44px',
+                          background: 'none',
+                          border: 'none',
+                          padding: '10px 8px',
+                          color: 'rgba(255, 255, 255, 0.7)',
+                          cursor: 'pointer',
                           display: 'flex',
                           alignItems: 'center',
-                          justifyContent: 'center',
-                          background: 'rgba(255, 255, 255, 0.05)',
-                          border: '1px solid rgba(255, 255, 255, 0.1)',
-                          borderRadius: '8px',
-                          color: mobileServicesOpen ? 'var(--color-primary)' : 'rgba(255, 255, 255, 0.7)',
-                          cursor: 'pointer',
                         }}
                       >
-                        {mobileServicesOpen ? <Minus size={18} /> : <Plus size={18} />}
+                        <ChevronDown
+                          size={18}
+                          style={{
+                            transform: mobileServicesOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                            transition: 'transform 0.2s ease',
+                          }}
+                        />
                       </button>
                     </div>
 
                     {mobileServicesOpen && (
-                      <div style={{
-                        paddingLeft: '38px',
-                        paddingBottom: '16px',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        gap: '4px',
-                      }}>
+                      <div style={{ paddingBottom: '10px', paddingLeft: '14px', display: 'flex', flexDirection: 'column', gap: '2px' }}>
                         {services.map((svc) => (
                           <button
                             key={svc.slug}
@@ -567,20 +521,16 @@ export default function Navbar() {
                             style={{
                               background: 'none',
                               border: 'none',
-                              padding: '9px 0',
+                              padding: '9px 4px',
                               textAlign: 'left',
-                              color: 'rgba(255, 255, 255, 0.72)',
+                              color: 'rgba(255, 255, 255, 0.75)',
                               fontFamily: 'var(--font-family)',
-                              fontSize: '1rem',
-                              fontWeight: 500,
+                              fontSize: '0.94rem',
+                              fontWeight: 400,
                               cursor: 'pointer',
-                              display: 'flex',
-                              alignItems: 'center',
-                              gap: '10px',
                             }}
                           >
-                            <span style={{ width: '6px', height: '2px', background: 'var(--color-primary)', flexShrink: 0 }} />
-                            <span>{svc.title}</span>
+                            {svc.title}
                           </button>
                         ))}
                       </div>
@@ -596,89 +546,45 @@ export default function Navbar() {
                   onClick={() => handleNavClick(link.href)}
                   style={{
                     width: '100%',
-                    display: 'flex',
-                    alignItems: 'baseline',
-                    gap: '16px',
+                    textAlign: 'left',
                     background: 'none',
                     border: 'none',
-                    borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-                    padding: '18px 0',
-                    textAlign: 'left',
-                    cursor: 'pointer',
+                    borderBottom: '1px solid rgba(255, 255, 255, 0.07)',
+                    padding: '14px 4px',
+                    color: active ? 'var(--color-primary)' : '#ffffff',
                     fontFamily: 'var(--font-family)',
+                    fontSize: '1.02rem',
+                    fontWeight: active ? 700 : 500,
+                    cursor: 'pointer',
+                    display: 'block',
                   }}
                 >
-                  <span style={{
-                    fontSize: '0.78rem',
-                    fontWeight: 700,
-                    letterSpacing: '0.08em',
-                    color: active ? 'var(--color-primary)' : 'rgba(255, 255, 255, 0.35)',
-                    minWidth: '22px',
-                  }}>
-                    {num}
-                  </span>
-                  <span style={{
-                    fontSize: 'clamp(1.5rem, 6vw, 1.9rem)',
-                    fontWeight: 800,
-                    letterSpacing: '-0.02em',
-                    color: active ? '#ffffff' : 'rgba(255, 255, 255, 0.92)',
-                    lineHeight: 1.15,
-                  }}>
-                    {link.label}
-                  </span>
-                  {active && (
-                    <span style={{
-                      width: '7px',
-                      height: '7px',
-                      borderRadius: '50%',
-                      background: 'var(--color-primary)',
-                      marginLeft: 'auto',
-                      alignSelf: 'center',
-                    }} />
-                  )}
+                  {link.label}
                 </button>
               );
             })}
-          </div>
-        </div>
 
-        {/* Clean Bottom Action Strip */}
-        <div style={{
-          borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-          padding: '20px 24px calc(24px + env(safe-area-inset-bottom, 0px))',
-          background: '#0a0f1a',
-        }}>
-          <div style={{ maxWidth: '480px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            <Link
-              to="/offert"
-              onClick={() => setMobileOpen(false)}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '10px',
-                width: '100%',
-                padding: '15px 20px',
-                background: 'var(--color-primary)',
-                color: '#ffffff',
-                borderRadius: '10px',
-                textDecoration: 'none',
-                fontSize: '1rem',
-                fontWeight: 700,
-              }}
-            >
-              <span>Begär kostnadsfri offert</span>
-              <ArrowRight size={18} />
-            </Link>
+            <div style={{ marginTop: '18px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <Link
+                to="/offert"
+                onClick={() => setMobileOpen(false)}
+                style={{
+                  display: 'block',
+                  width: '100%',
+                  textAlign: 'center',
+                  background: 'var(--color-primary)',
+                  color: '#ffffff',
+                  fontFamily: 'var(--font-family)',
+                  fontWeight: 700,
+                  fontSize: '0.96rem',
+                  padding: '13px 20px',
+                  borderRadius: 'var(--border-radius-pill)',
+                  textDecoration: 'none',
+                }}
+              >
+                Begär offert
+              </Link>
 
-            <div style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              flexWrap: 'wrap',
-              gap: '8px',
-              fontSize: '0.88rem',
-            }}>
               <a
                 href="tel:+46765785167"
                 onClick={(e) => {
@@ -686,24 +592,24 @@ export default function Navbar() {
                   handleCallClick(e);
                 }}
                 style={{
-                  display: 'inline-flex',
+                  display: 'flex',
                   alignItems: 'center',
+                  justifyContent: 'center',
                   gap: '7px',
-                  color: '#ffffff',
-                  fontWeight: 700,
+                  color: 'rgba(255, 255, 255, 0.85)',
+                  fontSize: '0.92rem',
+                  fontWeight: 500,
                   textDecoration: 'none',
+                  padding: '4px 0',
                 }}
               >
                 <Phone size={15} color="var(--color-primary)" />
                 <span>076-578 51 67</span>
               </a>
-              <span style={{ color: 'rgba(255, 255, 255, 0.5)', fontWeight: 500 }}>
-                Umeå • Västerbotten
-              </span>
             </div>
           </div>
         </div>
-      </div>
+      </nav>
 
       <style>{`
         .nav-dropdown-wrapper::after {
@@ -734,45 +640,6 @@ export default function Navbar() {
           border-radius: 0;
           box-shadow: none;
         }
-        .ham-bars {
-          width: 24px;
-          height: 16px;
-          position: relative;
-          display: block;
-        }
-        .ham-line {
-          position: absolute;
-          left: 0;
-          height: 2px;
-          background: #ffffff;
-          border-radius: 2px;
-          transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, width 0.25s ease, top 0.28s ease;
-        }
-        .ham-line-1 {
-          top: 0;
-          width: 24px;
-        }
-        .ham-line-2 {
-          top: 7px;
-          width: 18px;
-          left: 6px;
-        }
-        .ham-line-3 {
-          top: 14px;
-          width: 24px;
-        }
-        .ham-bars.is-open .ham-line-1 {
-          top: 7px;
-          transform: rotate(45deg);
-        }
-        .ham-bars.is-open .ham-line-2 {
-          opacity: 0;
-          transform: translateX(8px);
-        }
-        .ham-bars.is-open .ham-line-3 {
-          top: 7px;
-          transform: rotate(-45deg);
-        }
         @media (max-width: 1024px) {
           .phone-link { display: none !important; }
         }
@@ -794,6 +661,7 @@ export default function Navbar() {
           }
         }
         @media (min-width: 769px) {
+          .mobile-dropdown-panel { display: none !important; }
           .offert-short { display: none; }
           .offert-full { display: inline; }
         }
