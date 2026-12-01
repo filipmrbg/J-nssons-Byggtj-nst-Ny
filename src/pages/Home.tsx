@@ -96,7 +96,7 @@ export default function Home() {
       setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
     }, 4500);
     return () => clearInterval(timer);
-  }, [heroSlides.length, currentSlide]);
+  }, [heroSlides.length]);
 
   useEffect(() => {
     let ticking = false;
@@ -126,7 +126,7 @@ export default function Home() {
         alignItems: 'center',
         overflow: 'hidden',
         paddingTop: 'clamp(142px, 16vh, 172px)',
-        paddingBottom: 'clamp(82px, 10vh, 104px)',
+        paddingBottom: 'clamp(56px, 8vh, 84px)',
         boxSizing: 'border-box',
       }}>
         {/* Hero Slideshow Background with Parallax */}
@@ -313,49 +313,6 @@ export default function Home() {
               </div>
             </ScrollReveal>
           </div>
-        </div>
-
-        {/* Hero Slideshow Indicators */}
-        <div
-          aria-label="Välj bakgrundsbild"
-          style={{
-            position: 'absolute',
-            bottom: '20px',
-            left: '50%',
-            transform: 'translateX(-50%)',
-            zIndex: 3,
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px',
-            background: 'rgba(15, 23, 42, 0.45)',
-            backdropFilter: 'blur(8px)',
-            WebkitBackdropFilter: 'blur(8px)',
-            padding: '8px 14px',
-            borderRadius: '999px',
-            border: '1px solid rgba(255, 255, 255, 0.14)',
-          }}
-        >
-          {heroSlides.map((slide, idx) => {
-            const active = idx === currentSlide;
-            return (
-              <button
-                key={slide.url}
-                type="button"
-                aria-label={`Visa bild ${idx + 1} av ${heroSlides.length}`}
-                onClick={() => setCurrentSlide(idx)}
-                style={{
-                  width: active ? '26px' : '8px',
-                  height: '8px',
-                  borderRadius: '999px',
-                  border: 'none',
-                  padding: 0,
-                  cursor: 'pointer',
-                  background: active ? 'var(--color-primary)' : 'rgba(255, 255, 255, 0.45)',
-                  transition: 'all 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
-                }}
-              />
-            );
-          })}
         </div>
       </section>
 
