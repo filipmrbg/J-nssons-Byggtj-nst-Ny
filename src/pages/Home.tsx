@@ -125,8 +125,8 @@ export default function Home() {
         display: 'flex',
         alignItems: 'center',
         overflow: 'hidden',
-        paddingTop: '96px',
-        paddingBottom: '78px',
+        paddingTop: 'clamp(142px, 16vh, 172px)',
+        paddingBottom: 'clamp(82px, 10vh, 104px)',
         boxSizing: 'border-box',
       }}>
         {/* Hero Slideshow Background with Parallax */}
@@ -189,8 +189,8 @@ export default function Home() {
             textAlign: 'left',
             maxWidth: '720px',
             margin: '0',
-            paddingTop: '18px',
-            paddingBottom: '20px',
+            paddingTop: '0',
+            paddingBottom: '0',
           }}>
             {/* Top Location Line */}
             <ScrollReveal animation="fade-down" delay={0} duration={0.6}>
@@ -198,11 +198,11 @@ export default function Home() {
                 fontFamily: "'Outfit', sans-serif",
                 letterSpacing: '0.24em',
                 textTransform: 'uppercase',
-                fontSize: 'clamp(0.7rem, 1.2vw, 0.82rem)',
+                fontSize: 'clamp(0.7rem, 1.1vw, 0.8rem)',
                 fontWeight: 700,
                 color: 'rgba(255, 255, 255, 0.92)',
                 display: 'block',
-                marginBottom: '14px',
+                marginBottom: '10px',
               }}>
                 UMEÅ • VÄSTERBOTTEN • HOLMSUND • VÄNNÄS • SÄVAR
               </span>
@@ -212,12 +212,12 @@ export default function Home() {
             <h1 style={{
               fontFamily: "'Outfit', sans-serif",
               color: '#ffffff',
-              fontSize: 'clamp(2.8rem, 6.5vw, 5.2rem)',
+              fontSize: 'clamp(2.5rem, 5.4vw, 4.6rem)',
               fontWeight: 900,
               lineHeight: 1.02,
               textTransform: 'uppercase',
               letterSpacing: '-0.01em',
-              margin: '0 0 24px 0',
+              margin: '0 0 18px 0',
               textShadow: '0 4px 18px rgba(0, 0, 0, 0.75)',
             }}>
               <span className="hero-reveal-line">
@@ -228,11 +228,11 @@ export default function Home() {
               </span>
               <span style={{
                 display: 'block',
-                fontSize: 'clamp(1rem, 2vw, 1.35rem)',
+                fontSize: 'clamp(0.95rem, 1.65vw, 1.2rem)',
                 fontWeight: 700,
                 letterSpacing: '0.12em',
                 color: 'rgba(255, 255, 255, 0.9)',
-                marginTop: '12px',
+                marginTop: '10px',
                 lineHeight: 1.3,
               }}>
                 BYGGFIRMA &amp; SNICKARE I UMEÅ
@@ -244,10 +244,10 @@ export default function Home() {
               <p style={{
                 fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif",
                 color: 'rgba(255, 255, 255, 0.88)',
-                fontSize: 'clamp(1rem, 1.8vw, 1.18rem)',
-                lineHeight: 1.65,
-                maxWidth: '600px',
-                margin: '0 0 36px 0',
+                fontSize: 'clamp(0.95rem, 1.4vw, 1.08rem)',
+                lineHeight: 1.58,
+                maxWidth: '580px',
+                margin: '0 0 26px 0',
                 textShadow: '0 2px 12px rgba(0, 0, 0, 0.85)',
                 fontWeight: 400,
                 borderLeft: '2px solid var(--color-primary)',
@@ -289,9 +289,9 @@ export default function Home() {
                 display: 'flex',
                 flexWrap: 'wrap',
                 alignItems: 'center',
-                gap: '10px 22px',
-                marginTop: '34px',
-                paddingTop: '22px',
+                gap: '8px 18px',
+                marginTop: '24px',
+                paddingTop: '16px',
                 borderTop: '1px solid rgba(255, 255, 255, 0.16)',
               }}>
                 <a
@@ -336,7 +336,7 @@ export default function Home() {
           aria-label="Välj bakgrundsbild"
           style={{
             position: 'absolute',
-            bottom: '28px',
+            bottom: '20px',
             left: '50%',
             transform: 'translateX(-50%)',
             zIndex: 3,
