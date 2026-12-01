@@ -1,7 +1,6 @@
 import { useEffect, useState, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { Phone, Menu, X, ChevronDown } from 'lucide-react';
-import { usePageTitle } from '../hooks/usePageTitle';
+import { Phone, Menu, X, ChevronDown, ChevronRight, MapPin, Clock, Mail, Instagram, Facebook } from 'lucide-react';
 import images from '../data/images';
 import services from '../data/services';
 import { useCallModal } from '../context/CallModalContext';
@@ -27,6 +26,7 @@ export default function Navbar() {
   const { handleCallClick } = useCallModal();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
   const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -42,7 +42,6 @@ export default function Navbar() {
         return;
       }
 
-      // Check each hash-linked section
       const sections = navLinks
         .filter(l => l.href.startsWith('/#'))
         .map(l => l.href.slice(2));
@@ -67,12 +66,21 @@ export default function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && mobileOpen) {
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [mobileOpen]);
 
-  // Close mobile menu & dropdown on route change
   useEffect(() => {
     setMobileOpen(false);
+    setMobileServicesOpen(false);
     setIsServicesOpen(false);
   }, [location.pathname]);
 
@@ -102,6 +110,7 @@ export default function Navbar() {
 
   function handleNavClick(href: string) {
     setMobileOpen(false);
+    setMobileServicesOpen(false);
     setIsServicesOpen(false);
     document.body.style.overflow = '';
 
@@ -319,10 +328,10 @@ export default function Navbar() {
         </div>
 
         {/* Right side */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexShrink: 0 }}>
-          <div className="phone-link-wrapper" style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: '12px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
+          <div className="phone-link-wrapper" style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: '12px', marginRight: '6px' }}>
             <a
-              href="tel:0765785167"
+              href="tel:+46765785167"
               onClick={handleCallClick}
               className="phone-link"
               style={{
@@ -382,173 +391,396 @@ export default function Navbar() {
           {/* Phone icon — shown on mobile only */}
           <div className="mobile-phone-btn" style={{ position: 'relative', display: 'none' }}>
             <a
-              href="tel:0765785167"
+              href="tel:+46765785167"
               onClick={handleCallClick}
-              aria-label="Ring oss"
+              aria-label="Ring 076-578 51 67"
               style={{
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 width: '40px',
                 height: '40px',
-                borderRadius: '50%',
-                background: 'rgba(255, 255, 255, 0.08)',
-                border: '1px solid rgba(255, 255, 255, 0.12)',
-                color: 'var(--color-white)',
+                borderRadius: '10px',
+                background: 'rgba(15, 23, 42, 0.55)',
+                border: '1px solid rgba(255, 255, 255, 0.2)',
+                color: '#ffffff',
                 cursor: 'pointer',
                 flexShrink: 0,
-                transition: 'background 0.2s ease, color 0.2s ease',
+                textDecoration: 'none',
               }}
             >
               <Phone size={18} />
             </a>
           </div>
 
-          {/* Hamburger — shown on mobile only */}
+          {/* Grounded Hamburger Trigger — shown on mobile only */}
           <button
+            type="button"
             className="hamburger"
             onClick={() => setMobileOpen(true)}
             aria-label="Öppna meny"
+            aria-expanded={mobileOpen}
             style={{
-              background: 'none',
-              border: 'none',
+              background: 'rgba(15, 23, 42, 0.65)',
+              border: '1px solid rgba(255, 255, 255, 0.22)',
+              borderRadius: '10px',
               cursor: 'pointer',
-              color: 'var(--color-white)',
+              color: '#ffffff',
               display: 'none',
-              padding: '4px',
-              lineHeight: 0,
+              alignItems: 'center',
+              gap: '7px',
+              height: '40px',
+              padding: '0 13px',
+              fontFamily: 'var(--font-family)',
+              fontSize: '0.86rem',
+              fontWeight: 600,
+              letterSpacing: '0.01em',
             }}
           >
-            <Menu size={26} />
+            <Menu size={19} strokeWidth={2.2} />
+            <span>Meny</span>
           </button>
         </div>
       </nav>
 
-      {/* Mobile fullscreen overlay */}
+      {/* Mobile Drawer Backdrop */}
       <div
+        onClick={() => setMobileOpen(false)}
+        aria-hidden={!mobileOpen}
         style={{
           position: 'fixed',
           inset: 0,
+          zIndex: 1990,
+          background: 'rgba(15, 23, 42, 0.62)',
+          opacity: mobileOpen ? 1 : 0,
+          pointerEvents: mobileOpen ? 'auto' : 'none',
+          transition: 'opacity 0.28s ease',
+        }}
+      />
+
+      {/* Mobile Architectural Right Drawer */}
+      <aside
+        role="dialog"
+        aria-modal="true"
+        aria-label="Huvudmeny"
+        style={{
+          position: 'fixed',
+          top: 0,
+          right: 0,
+          bottom: 0,
+          width: 'min(88vw, 370px)',
           zIndex: 2000,
-          background: 'rgba(20,24,33,0.98)',
-          backdropFilter: 'blur(16px)',
-          WebkitBackdropFilter: 'blur(16px)',
+          background: '#ffffff',
+          borderTop: '4px solid var(--color-primary)',
+          boxShadow: '-12px 0 40px rgba(15, 23, 42, 0.28)',
           display: 'flex',
           flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: '20px',
-          opacity: mobileOpen ? 1 : 0,
-          pointerEvents: mobileOpen ? 'all' : 'none',
-          transition: 'opacity 0.3s ease',
-          overflowY: 'auto',
-          padding: '40px 20px',
+          transform: mobileOpen ? 'translateX(0)' : 'translateX(100%)',
+          transition: 'transform 0.32s cubic-bezier(0.22, 1, 0.36, 1)',
+          pointerEvents: mobileOpen ? 'auto' : 'none',
+          fontFamily: 'var(--font-family)',
         }}
       >
-        <button
-          onClick={() => setMobileOpen(false)}
-          aria-label="Stäng meny"
-          style={{
-            position: 'absolute',
-            top: '24px',
-            right: '24px',
-            background: 'rgba(255,255,255,0.08)',
-            border: 'none',
-            cursor: 'pointer',
-            color: 'var(--color-white)',
-            padding: '10px',
-            borderRadius: '50%',
-            lineHeight: 0,
-            transition: 'background 0.2s ease',
-          }}
-          onMouseEnter={e => ((e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.15)')}
-          onMouseLeave={e => ((e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.08)')}
-        >
-          <X size={24} />
-        </button>
-
-        {navLinks.map((link, idx) => {
-          const active = isActive(link.href, location.pathname, activeSection);
-          const delay = idx * 60;
-          return (
-            <button
-              key={link.href}
-              onClick={() => handleNavClick(link.href)}
-              style={{
-                background: 'none',
-                border: 'none',
-                cursor: 'pointer',
-                color: active ? 'var(--color-primary)' : 'var(--color-white)',
-                fontFamily: 'var(--font-family)',
-                fontSize: '1.3rem',
-                fontWeight: active ? 700 : 500,
-                padding: '8px 32px',
-                borderRadius: 'var(--border-radius-pill)',
-                letterSpacing: '-0.01em',
-                opacity: mobileOpen ? 1 : 0,
-                transform: mobileOpen ? 'translateX(0)' : 'translateX(20px)',
-                transition: 'opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease',
-                transitionDelay: mobileOpen ? `${delay}ms, ${delay}ms, 0ms` : '0ms',
-              }}
-              onMouseEnter={e => { if (!active) (e.currentTarget as HTMLElement).style.color = 'var(--color-primary)'; }}
-              onMouseLeave={e => { if (!active) (e.currentTarget as HTMLElement).style.color = 'var(--color-white)'; }}
-            >
-              {link.label}
-            </button>
-          );
-        })}
-
-        <Link
-          to="/offert"
-          onClick={() => setMobileOpen(false)}
-          style={{
-            marginTop: '12px',
-            background: 'var(--color-primary)',
-            color: '#ffffff',
-            fontFamily: 'var(--font-family)',
-            fontWeight: 700,
-            borderRadius: 'var(--border-radius-pill)',
-            padding: '14px 48px',
-            textDecoration: 'none',
-            fontSize: '1rem',
-            opacity: mobileOpen ? 1 : 0,
-            transform: mobileOpen ? 'translateX(0)' : 'translateX(20px)',
-            transition: 'opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease, box-shadow 0.3s ease',
-            transitionDelay: mobileOpen ? `${navLinks.length * 60 + 100}ms, ${navLinks.length * 60 + 100}ms, 0ms, 0ms` : '0ms',
-          }}
-        >
-          Begär offert
-        </Link>
-
-        {/* Mobile Contact Information */}
+        {/* Drawer Header: Brand Logo + Close Button */}
         <div style={{
-          marginTop: '12px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          padding: '16px 20px',
+          borderBottom: '1px solid #e2e8f0',
+          flexShrink: 0,
+        }}>
+          <Link
+            to="/"
+            onClick={handleLogoClick}
+            style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none' }}
+          >
+            <img
+              src={images.logoDark?.url || '/logo-dark.png'}
+              alt={images.logo.alt}
+              style={{ height: '48px', width: 'auto', objectFit: 'contain', display: 'block' }}
+            />
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen(false)}
+            aria-label="Stäng meny"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: '38px',
+              height: '38px',
+              borderRadius: '10px',
+              background: '#f1f5f9',
+              border: '1px solid #e2e8f0',
+              color: '#0f172a',
+              cursor: 'pointer',
+              padding: 0,
+            }}
+          >
+            <X size={20} strokeWidth={2.2} />
+          </button>
+        </div>
+
+        {/* Scrollable Navigation Links */}
+        <div style={{
+          flex: 1,
+          overflowY: 'auto',
+          padding: '8px 0',
+        }}>
+          {navLinks.map((link) => {
+            const active = isActive(link.href, location.pathname, activeSection);
+
+            if (link.hasDropdown) {
+              return (
+                <div key={link.href} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                  <div style={{ display: 'flex', alignItems: 'stretch' }}>
+                    <button
+                      type="button"
+                      onClick={() => handleNavClick(link.href)}
+                      style={{
+                        flex: 1,
+                        textAlign: 'left',
+                        background: active ? '#fef2f2' : 'transparent',
+                        border: 'none',
+                        borderLeft: active ? '3px solid var(--color-primary)' : '3px solid transparent',
+                        padding: '16px 20px',
+                        color: active ? 'var(--color-primary)' : '#0f172a',
+                        fontFamily: 'var(--font-family)',
+                        fontSize: '1.05rem',
+                        fontWeight: active ? 700 : 600,
+                        cursor: 'pointer',
+                      }}
+                    >
+                      {link.label}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setMobileServicesOpen((prev) => !prev)}
+                      aria-label={mobileServicesOpen ? 'Dölj tjänster' : 'Visa tjänster'}
+                      aria-expanded={mobileServicesOpen}
+                      style={{
+                        width: '54px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        background: active ? '#fef2f2' : 'transparent',
+                        border: 'none',
+                        borderLeft: '1px solid #f1f5f9',
+                        color: '#475569',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      <ChevronDown
+                        size={18}
+                        style={{
+                          transform: mobileServicesOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                          transition: 'transform 0.22s ease',
+                        }}
+                      />
+                    </button>
+                  </div>
+
+                  {/* Expanded Sub-Services */}
+                  {mobileServicesOpen && (
+                    <div style={{
+                      background: '#f8fafc',
+                      borderTop: '1px solid #f1f5f9',
+                      padding: '6px 0',
+                    }}>
+                      {services.map((svc) => (
+                        <button
+                          key={svc.slug}
+                          type="button"
+                          onClick={() => handleNavClick(svc.href)}
+                          style={{
+                            width: '100%',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            padding: '11px 20px 11px 32px',
+                            background: 'none',
+                            border: 'none',
+                            color: '#334155',
+                            fontFamily: 'var(--font-family)',
+                            fontSize: '0.94rem',
+                            fontWeight: 500,
+                            textAlign: 'left',
+                            cursor: 'pointer',
+                          }}
+                        >
+                          <span>{svc.title}</span>
+                          <ChevronRight size={15} color="#94a3b8" />
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            }
+
+            return (
+              <button
+                key={link.href}
+                type="button"
+                onClick={() => handleNavClick(link.href)}
+                style={{
+                  width: '100%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  textAlign: 'left',
+                  background: active ? '#fef2f2' : 'transparent',
+                  border: 'none',
+                  borderBottom: '1px solid #f1f5f9',
+                  borderLeft: active ? '3px solid var(--color-primary)' : '3px solid transparent',
+                  padding: '16px 20px',
+                  color: active ? 'var(--color-primary)' : '#0f172a',
+                  fontFamily: 'var(--font-family)',
+                  fontSize: '1.05rem',
+                  fontWeight: active ? 700 : 600,
+                  cursor: 'pointer',
+                }}
+              >
+                <span>{link.label}</span>
+                <ChevronRight size={17} color={active ? 'var(--color-primary)' : '#cbd5e1'} />
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Grounded Footer Block: CTA + Direct Contact Info */}
+        <div style={{
+          background: '#f8fafc',
+          borderTop: '1px solid #e2e8f0',
+          padding: '18px 20px calc(18px + env(safe-area-inset-bottom, 0px))',
           display: 'flex',
           flexDirection: 'column',
-          alignItems: 'center',
-          gap: '8px',
-          opacity: mobileOpen ? 1 : 0,
-          transform: mobileOpen ? 'translateY(0)' : 'translateY(10px)',
-          transition: 'opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
-          transitionDelay: mobileOpen ? `${navLinks.length * 60 + 150}ms` : '0ms',
+          gap: '10px',
+          flexShrink: 0,
         }}>
-          <span style={{ color: 'rgba(255, 255, 255, 0.4)', fontSize: '0.75rem', fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase' }}>
-            Ring oss direkt:
-          </span>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'center' }}>
-            <a
-              href="tel:0765785167"
-              onClick={(e) => {
-                setMobileOpen(false);
-                handleCallClick(e);
-              }}
-              style={{ color: 'var(--color-white)', fontWeight: 600, fontSize: '0.95rem', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
-            >
-              <Phone size={14} color="var(--color-primary)" /> 076-578 51 67
-            </a>
+          <Link
+            to="/offert"
+            onClick={() => setMobileOpen(false)}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: '100%',
+              padding: '13px 18px',
+              background: 'var(--color-primary)',
+              color: '#ffffff',
+              borderRadius: '10px',
+              textDecoration: 'none',
+              fontSize: '0.96rem',
+              fontWeight: 700,
+              boxShadow: '0 4px 12px rgba(220, 38, 38, 0.25)',
+            }}
+          >
+            Begär kostnadsfri offert
+          </Link>
+
+          <a
+            href="tel:+46765785167"
+            onClick={(e) => {
+              setMobileOpen(false);
+              handleCallClick(e);
+            }}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '8px',
+              width: '100%',
+              padding: '12px 18px',
+              background: '#ffffff',
+              color: '#0f172a',
+              border: '1px solid #cbd5e1',
+              borderRadius: '10px',
+              textDecoration: 'none',
+              fontSize: '0.94rem',
+              fontWeight: 700,
+            }}
+          >
+            <Phone size={16} color="var(--color-primary)" />
+            <span>Ring 076-578 51 67</span>
+          </a>
+
+          {/* Practical Business Details */}
+          <div style={{
+            marginTop: '6px',
+            paddingTop: '12px',
+            borderTop: '1px solid #e2e8f0',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'flex-end',
+            gap: '12px',
+          }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', fontSize: '0.8rem', color: '#475569' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <MapPin size={13} color="var(--color-primary)" style={{ flexShrink: 0 }} />
+                <span>Sjöråvägen 2D, 907 54 Umeå</span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <Clock size={13} color="var(--color-primary)" style={{ flexShrink: 0 }} />
+                <span>Mån-Fre 07:00-16:00</span>
+              </div>
+              <a
+                href="mailto:alexander@Jbyggtjanst.se"
+                style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#475569', textDecoration: 'none' }}
+              >
+                <Mail size={13} color="var(--color-primary)" style={{ flexShrink: 0 }} />
+                <span>alexander@Jbyggtjanst.se</span>
+              </a>
+            </div>
+
+            <div style={{ display: 'flex', gap: '8px', flexShrink: 0 }}>
+              <a
+                href="https://www.instagram.com/jbyggtjanst_ab/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                style={{
+                  width: '34px',
+                  height: '34px',
+                  borderRadius: '8px',
+                  background: '#ffffff',
+                  border: '1px solid #e2e8f0',
+                  color: '#334155',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  textDecoration: 'none',
+                }}
+              >
+                <Instagram size={15} />
+              </a>
+              <a
+                href="https://www.facebook.com/p/J%C3%B6nssons-Byggtj%C3%A4nst-AB-61576290460539/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                style={{
+                  width: '34px',
+                  height: '34px',
+                  borderRadius: '8px',
+                  background: '#ffffff',
+                  border: '1px solid #e2e8f0',
+                  color: '#334155',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  textDecoration: 'none',
+                }}
+              >
+                <Facebook size={15} />
+              </a>
+            </div>
           </div>
         </div>
-      </div>
+      </aside>
 
       <style>{`
         .nav-dropdown-wrapper::after {
@@ -584,17 +816,17 @@ export default function Navbar() {
         }
         @media (max-width: 768px) {
           .nav-pill { display: none !important; }
-          .hamburger { display: flex !important; }
+          .hamburger { display: inline-flex !important; }
           .offert-btn { display: none !important; }
-          nav.navbar-el { padding: 14px 20px !important; }
-          nav.navbar-el.scrolled { padding: 10px 20px !important; }
+          nav.navbar-el { padding: 14px 16px !important; }
+          nav.navbar-el.scrolled { padding: 10px 16px !important; }
           .mobile-phone-btn { display: flex !important; align-items: center; }
           .nav-logo {
-            height: 62px;
+            height: 60px;
             padding: 0;
           }
           .nav-logo.scrolled {
-            height: 50px;
+            height: 48px;
             padding: 0;
           }
         }
@@ -606,4 +838,3 @@ export default function Navbar() {
     </>
   );
 }
-
