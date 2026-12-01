@@ -461,13 +461,13 @@ export default function Navbar() {
             transition: 'max-height 0.28s ease, opacity 0.2s ease',
           }}
         >
-          <div style={{ padding: '6px 20px 22px' }}>
+          <div style={{ padding: '8px 20px 22px' }}>
             {navLinks.map((link) => {
               const active = isActive(link.href, location.pathname, activeSection);
 
               if (link.hasDropdown) {
                 return (
-                  <div key={link.href} style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.07)' }}>
+                  <div key={link.href} style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.08)' }}>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                       <button
                         type="button"
@@ -477,11 +477,12 @@ export default function Navbar() {
                           textAlign: 'left',
                           background: 'none',
                           border: 'none',
-                          padding: '14px 4px',
+                          padding: '15px 4px',
                           color: active ? 'var(--color-primary)' : '#ffffff',
                           fontFamily: 'var(--font-family)',
-                          fontSize: '1.02rem',
-                          fontWeight: active ? 700 : 500,
+                          fontSize: '1.14rem',
+                          fontWeight: active ? 800 : 700,
+                          letterSpacing: '-0.01em',
                           cursor: 'pointer',
                         }}
                       >
@@ -495,14 +496,15 @@ export default function Navbar() {
                           background: 'none',
                           border: 'none',
                           padding: '10px 8px',
-                          color: 'rgba(255, 255, 255, 0.7)',
+                          color: 'rgba(255, 255, 255, 0.8)',
                           cursor: 'pointer',
                           display: 'flex',
                           alignItems: 'center',
                         }}
                       >
                         <ChevronDown
-                          size={18}
+                          size={20}
+                          strokeWidth={2.4}
                           style={{
                             transform: mobileServicesOpen ? 'rotate(180deg)' : 'rotate(0deg)',
                             transition: 'transform 0.2s ease',
@@ -512,7 +514,15 @@ export default function Navbar() {
                     </div>
 
                     {mobileServicesOpen && (
-                      <div style={{ paddingBottom: '10px', paddingLeft: '14px', display: 'flex', flexDirection: 'column', gap: '2px' }}>
+                      <div style={{
+                        marginBottom: '12px',
+                        marginLeft: '6px',
+                        paddingLeft: '14px',
+                        borderLeft: '2px solid rgba(220, 38, 38, 0.65)',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '2px',
+                      }}>
                         {services.map((svc) => (
                           <button
                             key={svc.slug}
@@ -523,10 +533,10 @@ export default function Navbar() {
                               border: 'none',
                               padding: '9px 4px',
                               textAlign: 'left',
-                              color: 'rgba(255, 255, 255, 0.75)',
+                              color: 'rgba(255, 255, 255, 0.84)',
                               fontFamily: 'var(--font-family)',
-                              fontSize: '0.94rem',
-                              fontWeight: 400,
+                              fontSize: '0.96rem',
+                              fontWeight: 600,
                               cursor: 'pointer',
                             }}
                           >
@@ -549,12 +559,13 @@ export default function Navbar() {
                     textAlign: 'left',
                     background: 'none',
                     border: 'none',
-                    borderBottom: '1px solid rgba(255, 255, 255, 0.07)',
-                    padding: '14px 4px',
+                    borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+                    padding: '15px 4px',
                     color: active ? 'var(--color-primary)' : '#ffffff',
                     fontFamily: 'var(--font-family)',
-                    fontSize: '1.02rem',
-                    fontWeight: active ? 700 : 500,
+                    fontSize: '1.14rem',
+                    fontWeight: active ? 800 : 700,
+                    letterSpacing: '-0.01em',
                     cursor: 'pointer',
                     display: 'block',
                   }}
@@ -564,27 +575,12 @@ export default function Navbar() {
               );
             })}
 
-            <div style={{ marginTop: '18px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              <Link
-                to="/offert"
-                onClick={() => setMobileOpen(false)}
-                style={{
-                  display: 'block',
-                  width: '100%',
-                  textAlign: 'center',
-                  background: 'var(--color-primary)',
-                  color: '#ffffff',
-                  fontFamily: 'var(--font-family)',
-                  fontWeight: 700,
-                  fontSize: '0.96rem',
-                  padding: '13px 20px',
-                  borderRadius: 'var(--border-radius-pill)',
-                  textDecoration: 'none',
-                }}
-              >
-                Begär offert
-              </Link>
-
+            <div style={{
+              marginTop: '20px',
+              display: 'grid',
+              gridTemplateColumns: '1fr 1fr',
+              gap: '10px',
+            }}>
               <a
                 href="tel:+46765785167"
                 onClick={(e) => {
@@ -595,17 +591,42 @@ export default function Navbar() {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  gap: '7px',
-                  color: 'rgba(255, 255, 255, 0.85)',
-                  fontSize: '0.92rem',
-                  fontWeight: 500,
+                  gap: '8px',
+                  background: 'rgba(255, 255, 255, 0.08)',
+                  border: '1px solid rgba(255, 255, 255, 0.2)',
+                  color: '#ffffff',
+                  fontFamily: 'var(--font-family)',
+                  fontWeight: 700,
+                  fontSize: '0.95rem',
+                  padding: '14px 12px',
+                  borderRadius: '10px',
                   textDecoration: 'none',
-                  padding: '4px 0',
                 }}
               >
-                <Phone size={15} color="var(--color-primary)" />
-                <span>076-578 51 67</span>
+                <Phone size={16} color="var(--color-primary)" />
+                <span>Ring oss</span>
               </a>
+
+              <Link
+                to="/offert"
+                onClick={() => setMobileOpen(false)}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  background: 'var(--color-primary)',
+                  color: '#ffffff',
+                  fontFamily: 'var(--font-family)',
+                  fontWeight: 700,
+                  fontSize: '0.95rem',
+                  padding: '14px 12px',
+                  borderRadius: '10px',
+                  textDecoration: 'none',
+                  boxShadow: '0 4px 14px rgba(220, 38, 38, 0.35)',
+                }}
+              >
+                Begär offert
+              </Link>
             </div>
           </div>
         </div>
