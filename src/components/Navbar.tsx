@@ -131,19 +131,20 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Subtle backdrop when mobile dropdown is open */}
-      {mobileOpen && (
-        <div
-          onClick={() => setMobileOpen(false)}
-          aria-hidden="true"
-          style={{
-            position: 'fixed',
-            inset: 0,
-            zIndex: 999,
-            background: 'rgba(0, 0, 0, 0.45)',
-          }}
-        />
-      )}
+      {/* Smooth fading backdrop when mobile dropdown is open */}
+      <div
+        onClick={() => setMobileOpen(false)}
+        aria-hidden={!mobileOpen}
+        style={{
+          position: 'fixed',
+          inset: 0,
+          zIndex: 999,
+          background: 'rgba(0, 0, 0, 0.5)',
+          opacity: mobileOpen ? 1 : 0,
+          pointerEvents: mobileOpen ? 'auto' : 'none',
+          transition: 'opacity 0.24s ease',
+        }}
+      />
 
       <nav
         className={`navbar-el ${scrolled ? 'scrolled' : ''} ${mobileOpen ? 'menu-open' : ''}`}
@@ -442,9 +443,10 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* Clean Top-Dropdown Mobile Menu (attached seamlessly below navbar) */}
+        {/* Clean Top-Dropdown Mobile Menu (GPU-accelerated smooth reveal) */}
         <div
           className="mobile-dropdown-panel"
+          aria-hidden={!mobileOpen}
           style={{
             position: 'absolute',
             top: '100%',
@@ -453,12 +455,15 @@ export default function Navbar() {
             background: '#161b26',
             borderTop: '1px solid rgba(255, 255, 255, 0.08)',
             borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
-            boxShadow: '0 20px 40px rgba(0, 0, 0, 0.45)',
-            maxHeight: mobileOpen ? 'calc(100vh - 76px)' : '0px',
+            boxShadow: '0 20px 44px rgba(0, 0, 0, 0.48)',
+            maxHeight: 'calc(100vh - 72px)',
+            overflowY: 'auto',
             opacity: mobileOpen ? 1 : 0,
-            overflowY: mobileOpen ? 'auto' : 'hidden',
+            transform: mobileOpen ? 'translate3d(0, 0, 0)' : 'translate3d(0, -10px, 0)',
+            visibility: mobileOpen ? 'visible' : 'hidden',
             pointerEvents: mobileOpen ? 'auto' : 'none',
-            transition: 'max-height 0.28s ease, opacity 0.2s ease',
+            willChange: 'transform, opacity',
+            transition: 'transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, visibility 0.24s ease',
           }}
         >
           <div style={{ padding: '8px 20px 22px' }}>
@@ -513,38 +518,44 @@ export default function Navbar() {
                       </button>
                     </div>
 
-                    {mobileServicesOpen && (
-                      <div style={{
-                        marginBottom: '12px',
-                        marginLeft: '6px',
-                        paddingLeft: '14px',
-                        borderLeft: '2px solid rgba(220, 38, 38, 0.65)',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        gap: '2px',
-                      }}>
-                        {services.map((svc) => (
-                          <button
-                            key={svc.slug}
-                            type="button"
-                            onClick={() => handleNavClick(svc.href)}
-                            style={{
-                              background: 'none',
-                              border: 'none',
-                              padding: '9px 4px',
-                              textAlign: 'left',
-                              color: 'rgba(255, 255, 255, 0.84)',
-                              fontFamily: 'var(--font-family)',
-                              fontSize: '0.96rem',
-                              fontWeight: 600,
-                              cursor: 'pointer',
-                            }}
-                          >
-                            {svc.title}
-                          </button>
-                        ))}
+                    <div style={{
+                      display: 'grid',
+                      gridTemplateRows: mobileServicesOpen ? '1fr' : '0fr',
+                      transition: 'grid-template-rows 0.24s cubic-bezier(0.22, 1, 0.36, 1)',
+                    }}>
+                      <div style={{ overflow: 'hidden' }}>
+                        <div style={{
+                          marginBottom: '12px',
+                          marginLeft: '6px',
+                          paddingLeft: '14px',
+                          borderLeft: '2px solid rgba(220, 38, 38, 0.65)',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          gap: '2px',
+                        }}>
+                          {services.map((svc) => (
+                            <button
+                              key={svc.slug}
+                              type="button"
+                              onClick={() => handleNavClick(svc.href)}
+                              style={{
+                                background: 'none',
+                                border: 'none',
+                                padding: '9px 4px',
+                                textAlign: 'left',
+                                color: 'rgba(255, 255, 255, 0.84)',
+                                fontFamily: 'var(--font-family)',
+                                fontSize: '0.96rem',
+                                fontWeight: 600,
+                                cursor: 'pointer',
+                              }}
+                            >
+                              {svc.title}
+                            </button>
+                          ))}
+                        </div>
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               }
