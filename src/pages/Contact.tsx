@@ -59,8 +59,8 @@ function blurInput(e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) 
 export default function Contact() {
   const { handleCallClick } = useCallModal();
   usePageTitle(
-    'Kontakt | Byggfirma i Umeå | Kontakta Jönssons Byggtjänst AB på Sjöråvägen 2D i Umeå för nybyggnation, renovering, montage och betong i Västerbotten',
-    'Kontakta Alexander Jönsson på Jönssons Byggtjänst AB (Sjöråvägen 2D, 907 54 Umeå). Nyproduktion, renovering, montage och betong i Västerbotten. Ring 076-578 51 67.'
+    'Kontakt | Byggfirma i Umeå | Kontakta Jönssons Byggtjänst AB på Stenhuggaregatan 4B i Holmsund, Umeå för nybyggnation, renovering, montage och betong i Västerbotten',
+    'Kontakta Alexander Jönsson på Jönssons Byggtjänst AB (Stenhuggaregatan 4B, 913 35 Holmsund, Umeå). Nyproduktion, renovering, montage och betong i Västerbotten. Ring 076-578 51 67.'
   );
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -179,7 +179,7 @@ export default function Contact() {
                       Adress och Område
                     </p>
                     <p style={{ margin: 0, color: 'var(--color-gray-600)', fontSize: '0.95rem', lineHeight: 1.5 }}>
-                      Sjöråvägen 2D, 907 54 Umeå • Holmsund, Vännäs, Sävar och hela Västerbotten
+                      Stenhuggaregatan 4B, 913 35 Holmsund • Umeå, Vännäs, Sävar och hela Västerbotten
                     </p>
                   </div>
                 </div>

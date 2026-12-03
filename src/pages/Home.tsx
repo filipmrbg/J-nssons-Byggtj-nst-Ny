@@ -39,7 +39,7 @@ const homeFaqItems = [
   },
   {
     question: 'Vilka områden utgår ni ifrån och arbetar i?',
-    answer: 'Jönssons Byggtjänst AB har sin bas på Sjöråvägen 2D i Umeå och utför byggprojekt i hela Umeå kommun samt Holmsund, Obbola, Sävar, Vännäs, Hörnefors, Nordmaling och övriga Västerbotten, inklusive fjällstugor i bland annat Borgafjäll.',
+    answer: 'Jönssons Byggtjänst AB har sin bas på Stenhuggaregatan 4B i Holmsund (Umeå kommun) och utför byggprojekt i hela Umeå, Holmsund, Obbola, Sävar, Vännäs, Hörnefors, Nordmaling och övriga Västerbotten, inklusive fjällstugor i bland annat Borgafjäll.',
   },
   {
     question: 'Lämnar ni garanti på utfört byggarbete?',
@@ -74,7 +74,7 @@ const homeFaqItems = [
 export default function Home() {
   usePageTitle(
     'Byggfirma i Umeå | Söker du snickare, nybyggnation, renovering, tillbyggnad, uterum eller totalentreprenad nära dig? Jönssons Byggtjänst AB utför bygg och betong i Umeå och Västerbotten',
-    'Jönssons Byggtjänst AB (Sjöråvägen 2D, 907 54 Umeå) är din lokala byggfirma och snickare i Umeå och Västerbotten. Nybyggnation, renovering, montage och betong. Ring 076-578 51 67!'
+    'Jönssons Byggtjänst AB (Stenhuggaregatan 4B, 913 35 Holmsund, Umeå) är din lokala byggfirma och snickare i Umeå och Västerbotten. Nybyggnation, renovering, montage och betong. Ring 076-578 51 67!'
   );
 
   const { handleCallClick } = useCallModal();
@@ -586,7 +586,7 @@ export default function Home() {
                   lineHeight: 1.75,
                   margin: '0 0 32px 0',
                 }}>
-                  Bakom Jönssons Byggtjänst AB står Alexander Jönsson. Med bas på Sjöråvägen 2D i Umeå utför vi allt inom nyproduktion, renovering, montage och professionella betongarbeten i hela Västerbotten. Vi kombinerar gedigen yrkeskunskap med personligt engagemang och noggrann planering, så att du får ett väl genomfört projekt från start till mål.
+                  Bakom Jönssons Byggtjänst AB står Alexander Jönsson. Med bas på Stenhuggaregatan 4B i Holmsund, Umeå utför vi allt inom nyproduktion, renovering, montage och professionella betongarbeten i hela Västerbotten. Vi kombinerar gedigen yrkeskunskap med personligt engagemang och noggrann planering, så att du får ett väl genomfört projekt från start till mål.
                 </p>
               </ScrollReveal>
               <ScrollReveal animation="fade-right" duration={0.8} delay={200}>

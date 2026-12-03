@@ -159,7 +159,7 @@ export default function Footer() {
                 <div className="footer-contact-icon">
                   <MapPin size={16} strokeWidth={2} />
                 </div>
-                <span>Sjöråvägen 2D, 907 54 Umeå</span>
+                <span>Stenhuggaregatan 4B, 913 35 Holmsund</span>
               </div>
             </div>
           </div>
@@ -181,7 +181,7 @@ export default function Footer() {
           }}
         >
           <div style={{ display: 'flex', gap: '12px', alignItems: 'center', color: 'var(--color-gray-600)', fontSize: '0.875rem', flexWrap: 'wrap' }}>
-            <span>© 2026 Jönssons Byggtjänst AB • Org.nr: 559529-6608 • Sjöråvägen 2D, 907 54 Umeå</span>
+            <span>© 2026 Jönssons Byggtjänst AB • Org.nr: 559529-6608 • Stenhuggaregatan 4B, 913 35 Holmsund</span>
           </div>
         </div>
       </div>

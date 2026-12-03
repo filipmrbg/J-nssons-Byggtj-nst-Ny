@@ -34,7 +34,7 @@ const teamMembers = [
 export default function About() {
   usePageTitle(
     'Om Jönssons Byggtjänst AB | Lokal byggfirma och snickare i Umeå och Västerbotten för nybyggnation, renovering, montage och betong',
-    'Läs om Jönssons Byggtjänst AB på Sjöråvägen 2D i Umeå. Alexander Jönsson och teamet utför nyproduktion, renovering, montage och betongarbeten i Västerbotten.'
+    'Läs om Jönssons Byggtjänst AB på Stenhuggaregatan 4B i Holmsund, Umeå. Alexander Jönsson och teamet utför nyproduktion, renovering, montage och betongarbeten i Västerbotten.'
   );
   return (
     <main style={{ fontFamily: 'var(--font-family)' }}>

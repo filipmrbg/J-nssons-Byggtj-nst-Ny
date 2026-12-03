@@ -25,8 +25,8 @@ const serviceAreas = [
 ];
 
 export default function LocalMapSection({
-  heading = 'Vår utgångspunkt i Umeå och områden vi betjänar',
-  subheading = 'Jönssons Byggtjänst AB utgår från Sjöråvägen 2D i Umeå och utför nybyggnation, renovering, tillbyggnad, montage och betongarbeten i hela Västerbotten.',
+  heading = 'Vår utgångspunkt i Holmsund & Umeå och områden vi betjänar',
+  subheading = 'Jönssons Byggtjänst AB utgår från Stenhuggaregatan 4B i Holmsund (Umeå) och utför nybyggnation, renovering, tillbyggnad, montage och betongarbeten i hela Västerbotten.',
   background = '#ffffff',
 }: LocalMapSectionProps) {
   const { handleCallClick } = useCallModal();
@@ -116,9 +116,9 @@ export default function LocalMapSection({
                   <div>
                     <div style={{ fontWeight: 700, fontSize: '0.85rem', color: '#0F172A' }}>Adress</div>
                     <div style={{ fontSize: '0.95rem', color: '#334155', lineHeight: 1.5 }}>
-                      Sjöråvägen 2D
+                      Stenhuggaregatan 4B
                       <br />
-                      907 54 Umeå
+                      913 35 Holmsund
                     </div>
                   </div>
                 </div>
@@ -212,8 +212,8 @@ export default function LocalMapSection({
             }}
           >
             <iframe
-              title="Karta över Jönssons Byggtjänst AB på Sjöråvägen 2D i Umeå"
-              src="https://maps.google.com/maps?q=Sj%C3%B6r%C3%A5v%C3%A4gen%202D%2C%20907%2054%20Ume%C3%A5&t=&z=13&ie=UTF8&iwloc=&output=embed"
+              title="Karta över Jönssons Byggtjänst AB på Stenhuggaregatan 4B i Holmsund, Umeå"
+              src="https://maps.google.com/maps?q=Stenhuggaregatan%204B%2C%20913%2035%20Holmsund&t=&z=13&ie=UTF8&iwloc=&output=embed"
               width="100%"
               height="100%"
               style={{ border: 0, display: 'block', minHeight: '360px' }}
