@@ -83,6 +83,16 @@ const images: SiteImages = {
         objectPosition: 'center 30%',
       },
       {
+        url: '/gallery/gallery-13.jpg',
+        alt: 'Vinterbonat uterum och tillbyggnad med Jönssons Byggtjänst AB på plats i Umeå',
+        objectPosition: 'center 50%',
+      },
+      {
+        url: '/gallery/gallery-15.jpg',
+        alt: 'Invändigt nybyggt uterum med braskamin, spotlights och stora glaspartier - Jönssons Byggtjänst AB',
+        objectPosition: 'center 44%',
+      },
+      {
         url: '/gallery/gallery-8.jpg',
         alt: 'Nybyggt inglasat uterum och altan under tak - Jönssons Byggtjänst AB',
         objectPosition: 'center 42%',
@@ -186,6 +196,18 @@ const images: SiteImages = {
     {
       url: '/gallery/gallery-12.jpg',
       alt: 'Nyproduktion och stomresning i fjällmiljö - Jönssons Byggtjänst AB',
+    },
+    {
+      url: '/gallery/gallery-13.jpg',
+      alt: 'Vinterbonad tillbyggnad och uterum med fasadbelysning - Jönssons Byggtjänst AB',
+    },
+    {
+      url: '/gallery/gallery-14.jpg',
+      alt: 'Nybyggt vinterbonat uterum med stående träpanel och belysning - Jönssons Byggtjänst AB',
+    },
+    {
+      url: '/gallery/gallery-15.jpg',
+      alt: 'Nybyggt uterum invändigt med braskamin, ryggåstak och spotlights - Jönssons Byggtjänst AB',
     },
   ],
 
@@ -317,6 +339,30 @@ const images: SiteImages = {
       },
       title: 'Nyproduktion i fjällmiljö',
       category: 'Nybyggnation',
+    },
+    {
+      image: {
+        url: '/gallery/gallery-13.jpg',
+        alt: 'Vinterbonad tillbyggnad med fasadbelysning - Jönssons Byggtjänst AB',
+      },
+      title: 'Vinterbonad tillbyggnad',
+      category: 'Tillbyggnad',
+    },
+    {
+      image: {
+        url: '/gallery/gallery-14.jpg',
+        alt: 'Isolerat uterum med fasadbelysning - Jönssons Byggtjänst AB',
+      },
+      title: 'Isolerat uterum',
+      category: 'Uterum',
+    },
+    {
+      image: {
+        url: '/gallery/gallery-15.jpg',
+        alt: 'Uterum med braskamin och ryggåstak - Jönssons Byggtjänst AB',
+      },
+      title: 'Uterum med braskamin',
+      category: 'Tillbyggnad',
     },
   ],
 
