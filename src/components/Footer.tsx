@@ -6,9 +6,16 @@ import { useCallModal } from '../context/CallModalContext';
 const serviceLinks = [
   { label: 'Nybyggnation', href: '/tjanster#nybyggnation' },
   { label: 'Renovering', href: '/tjanster#renovering' },
-  { label: 'Tillbyggnad', href: '/tjanster#tillbyggnad' },
-  { label: 'Totalentreprenad', href: '/tjanster#totalentreprenad' },
+  { label: 'Montage & Tillbyggnad', href: '/tjanster#tillbyggnad' },
+  { label: 'Betong & Totalentreprenad', href: '/tjanster#totalentreprenad' },
+];
+
+const navigationLinks = [
+  { label: 'Hem', href: '/' },
   { label: 'Våra projekt', href: '/projekt' },
+  { label: 'Om oss', href: '/om-oss' },
+  { label: 'Kontakt', href: '/kontakt' },
+  { label: 'Begär offert', href: '/offert' },
 ];
 
 const socialIcons = [
@@ -36,33 +43,30 @@ export default function Footer() {
       <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: '80px clamp(20px, 5vw, 40px) 0' }}>
         <div className="footer-grid" style={{
           display: 'grid',
-          gridTemplateColumns: '1fr 1fr 1fr',
+          gridTemplateColumns: '1.4fr 1fr 0.85fr 1.15fr',
           gap: '40px',
         }}>
+          {/* Column 1: Brand */}
           <div>
-            <div style={{ marginBottom: '24px' }}>
+            <div style={{ marginBottom: '20px' }}>
               <Link to="/" onClick={handleLogoClick} style={{ textDecoration: 'none', display: 'inline-block', cursor: 'pointer' }}>
-                <div style={{
-                  display: 'inline-block',
-                }}>
-                  <img
-                    src={images.logoDark?.url || '/logo-dark.png'}
-                    alt={images.logoDark?.alt || images.logo.alt}
-                    style={{
-                      height: '75px',
-                      width: 'auto',
-                      display: 'block',
-                      objectFit: 'contain',
-                      borderRadius: '8px',
-                    }}
-                  />
-                </div>
+                <img
+                  src={images.logoDark?.url || '/logo-dark.png'}
+                  alt={images.logoDark?.alt || images.logo.alt}
+                  style={{
+                    height: '72px',
+                    width: 'auto',
+                    display: 'block',
+                    objectFit: 'contain',
+                    borderRadius: '8px',
+                  }}
+                />
               </Link>
             </div>
             <p style={{ color: 'var(--color-gray-600)', fontSize: '0.9rem', lineHeight: 1.7, margin: '0 0 20px 0' }}>
               Jönssons Byggtjänst AB drivs av Alexander Jönsson. Vi utför nyproduktion, renovering, montage och betongarbeten i Umeå och Västerbotten med högsta kvalitet och yrkesstolthet.
             </p>
-            <div style={{ display: 'flex', gap: '12px' }}>
+            <div className="footer-socials" style={{ display: 'flex', gap: '12px' }}>
               {socialIcons.map(({ Icon, label, href }) => (
                 <a
                   key={label}
@@ -97,9 +101,9 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Column 2: Navigera */}
+          {/* Column 2: Tjänster */}
           <div>
-            <h3 style={{ fontWeight: 700, color: 'var(--color-text-dark)', fontSize: '1rem', margin: '0 0 20px 0' }}>
+            <h3 style={{ fontWeight: 700, color: 'var(--color-text-dark)', fontSize: '1rem', margin: '0 0 18px 0' }}>
               Tjänster
             </h3>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
@@ -111,7 +115,7 @@ export default function Footer() {
                       color: 'var(--color-gray-600)',
                       textDecoration: 'none',
                       lineHeight: '2.2',
-                      fontSize: '0.95rem',
+                      fontSize: '0.94rem',
                       display: 'inline-block',
                       transition: 'color 0.2s ease',
                     }}
@@ -125,13 +129,40 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Contact */}
+          {/* Column 3: Navigera */}
           <div>
-            <h3 style={{ fontWeight: 700, color: 'var(--color-text-dark)', fontSize: '1rem', margin: '0 0 20px 0' }}>
+            <h3 style={{ fontWeight: 700, color: 'var(--color-text-dark)', fontSize: '1rem', margin: '0 0 18px 0' }}>
+              Navigera
+            </h3>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+              {navigationLinks.map(link => (
+                <li key={link.href}>
+                  <Link
+                    to={link.href}
+                    style={{
+                      color: 'var(--color-gray-600)',
+                      textDecoration: 'none',
+                      lineHeight: '2.2',
+                      fontSize: '0.94rem',
+                      display: 'inline-block',
+                      transition: 'color 0.2s ease',
+                    }}
+                    onMouseEnter={e => (e.currentTarget.style.color = 'var(--color-primary)')}
+                    onMouseLeave={e => (e.currentTarget.style.color = 'var(--color-gray-600)')}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 4: Contact */}
+          <div>
+            <h3 style={{ fontWeight: 700, color: 'var(--color-text-dark)', fontSize: '1rem', margin: '0 0 18px 0' }}>
               Kontaktuppgifter
             </h3>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '0.95rem' }}>
-
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '0.94rem' }}>
               <a
                 href="mailto:alexander@Jbyggtjanst.se"
                 className="footer-contact-item"
@@ -153,9 +184,7 @@ export default function Footer() {
                 <span>076-578 51 67</span>
               </a>
 
-              <div
-                className="footer-contact-static"
-              >
+              <div className="footer-contact-static">
                 <div className="footer-contact-icon">
                   <MapPin size={16} strokeWidth={2} />
                 </div>
@@ -171,8 +200,8 @@ export default function Footer() {
           style={{
             borderTop: '1px solid #e5e7eb',
             paddingTop: '20px',
-            marginTop: '40px',
-            paddingBottom: '20px',
+            marginTop: '44px',
+            paddingBottom: '24px',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
@@ -205,7 +234,7 @@ export default function Footer() {
           color: var(--color-primary);
           display: flex;
           align-items: center;
-          justifyContent: center;
+          justify-content: center;
           flex-shrink: 0;
         }
         .footer-contact-static {
@@ -215,9 +244,12 @@ export default function Footer() {
           color: var(--color-gray-600);
           padding: 2px 0;
         }
-        @media (max-width: 768px) {
+        @media (max-width: 980px) {
+          .footer-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 36px !important; }
+        }
+        @media (max-width: 640px) {
           .footer-grid { grid-template-columns: 1fr !important; text-align: center; }
-          .footer-grid > div:first-child > div { justify-content: center; }
+          .footer-socials { justify-content: center; }
           .footer-bottom { flex-direction: column; align-items: center !important; text-align: center; }
           .footer-contact-static, .footer-contact-item {
             justify-content: center;
@@ -230,4 +262,3 @@ export default function Footer() {
     </footer>
   );
 }
-
