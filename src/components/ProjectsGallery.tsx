@@ -1,158 +1,36 @@
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { X, ChevronLeft, ChevronRight, ArrowRight, MapPin } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
 import Button from './Button';
-import images from '../data/images';
+import { projects, filterGroups, FilterGroup } from '../data/projects';
 
-type FilterGroup = 'Alla' | 'Nybyggnation' | 'Tillbyggnad & Uterum' | 'Bastu & Snickeri' | 'Tak & Badrum';
-
-interface ProjectItem {
-  id: string;
-  image: string;
-  alt: string;
-  title: string;
-  description: string;
-  category: string;
-  filterGroup: Exclude<FilterGroup, 'Alla'>;
-  objectPosition?: string;
+interface ProjectsGalleryProps {
+  standalone?: boolean;
 }
 
-const projects: ProjectItem[] = [
-  {
-    id: '7',
-    image: images.gallery[6]?.url || '/gallery/gallery-7.jpg',
-    alt: 'Nyproduktion av fritidshus - Jönssons Byggtjänst AB',
-    title: 'Nyproduktion av fritidshus',
-    description: 'Nybyggd trävilla med stora gavelpartier och stående träpanel',
-    category: 'Nybyggnation',
-    filterGroup: 'Nybyggnation',
-    objectPosition: 'center 25%',
-  },
-  {
-    id: '8',
-    image: images.gallery[7]?.url || '/gallery/gallery-8.jpg',
-    alt: 'Uterum och altan under tak - Jönssons Byggtjänst AB',
-    title: 'Uterum & altan under tak',
-    description: 'Nybyggt inglasat uterum och skyddad uteplats i klassisk stil',
-    category: 'Uterum',
-    filterGroup: 'Tillbyggnad & Uterum',
-    objectPosition: 'center 42%',
-  },
-  {
-    id: '10',
-    image: images.gallery[9]?.url || '/gallery/gallery-10.jpg',
-    alt: 'Bastu och relax - Jönssons Byggtjänst AB',
-    title: 'Bastu & relax',
-    description: 'Platsbyggd bastu med glasdörr, vedeldat aggregat och furupanel',
-    category: 'Bastu',
-    filterGroup: 'Bastu & Snickeri',
-    objectPosition: 'center 55%',
-  },
-  {
-    id: '11',
-    image: images.gallery[10]?.url || '/gallery/gallery-11.jpg',
-    alt: 'Stomresning och montage - Jönssons Byggtjänst AB',
-    title: 'Stomresning & montage',
-    description: 'Effektivt montage av stomme och takkonstruktion med kran',
-    category: 'Montage',
-    filterGroup: 'Nybyggnation',
-    objectPosition: 'center 42%',
-  },
-  {
-    id: '9',
-    image: images.gallery[8]?.url || '/gallery/gallery-9.jpg',
-    alt: 'Tillbyggnad med skjutpartier - Jönssons Byggtjänst AB',
-    title: 'Tillbyggnad & uterum',
-    description: 'Tillbyggnad med spröjsade fönster, skjutpartier och trätrall',
-    category: 'Tillbyggnad',
-    filterGroup: 'Tillbyggnad & Uterum',
-    objectPosition: 'center 58%',
-  },
-  {
-    id: '12',
-    image: images.gallery[11]?.url || '/gallery/gallery-12.jpg',
-    alt: 'Nyproduktion i fjällmiljö - Jönssons Byggtjänst AB',
-    title: 'Nyproduktion i fjällmiljö',
-    description: 'Komplett stomresning och nybyggnation på plats',
-    category: 'Nybyggnation',
-    filterGroup: 'Nybyggnation',
-    objectPosition: 'center 46%',
-  },
-  {
-    id: '1',
-    image: images.gallery[0]?.url || '/gallery/gallery-1.jpg',
-    alt: 'Garage i Obbola - Jönssons Byggtjänst AB',
-    title: 'Garage i Obbola',
-    description: 'Nybyggnation av garage i Obbola',
-    category: 'Nybyggnation',
-    filterGroup: 'Nybyggnation',
-  },
-  {
-    id: '2',
-    image: images.gallery[1]?.url || '/gallery/gallery-2.jpg',
-    alt: 'Takbyte - Jönssons Byggtjänst AB',
-    title: 'Takbyte',
-    description: 'Renovering av tak och takbyte',
-    category: 'Tak',
-    filterGroup: 'Tak & Badrum',
-  },
-  {
-    id: '3',
-    image: images.gallery[2]?.url || '/gallery/gallery-3.jpg',
-    alt: 'Bastubygge - Jönssons Byggtjänst AB',
-    title: 'Bastubygge',
-    description: 'Vi har varit och byggt en bastu åt kund',
-    category: 'Bastu',
-    filterGroup: 'Bastu & Snickeri',
-  },
-  {
-    id: '4',
-    image: images.gallery[3]?.url || '/gallery/gallery-4.jpg',
-    alt: 'Renovering av badrum - Jönssons Byggtjänst AB',
-    title: 'Renovering av badrum',
-    description: 'Badrum och helrenovering av våtrum',
-    category: 'Badrum',
-    filterGroup: 'Tak & Badrum',
-  },
-  {
-    id: '5',
-    image: images.gallery[4]?.url || '/gallery/gallery-5.jpg',
-    alt: 'Farstukvist och Entré - Jönssons Byggtjänst AB',
-    title: 'Farstukvist och Entré',
-    description: 'Nybyggd farstukvist med snickarglädje och trätrappa',
-    category: 'Snickeri',
-    filterGroup: 'Bastu & Snickeri',
-  },
-  {
-    id: '6',
-    image: images.gallery[5]?.url || '/gallery/gallery-6.jpg',
-    alt: 'Utbyggnad i Borgafjäll - Jönssons Byggtjänst AB',
-    title: 'Utbyggnad',
-    description: 'Utbyggnad av fritidshus i Borgafjäll',
-    category: 'Tillbyggnad',
-    filterGroup: 'Tillbyggnad & Uterum',
-  },
-];
-
-const filterGroups: FilterGroup[] = [
-  'Alla',
-  'Nybyggnation',
-  'Tillbyggnad & Uterum',
-  'Bastu & Snickeri',
-  'Tak & Badrum',
-];
-
-export default function ProjectsGallery() {
+export default function ProjectsGallery({ standalone = false }: ProjectsGalleryProps) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [activeFilter, setActiveFilter] = useState<FilterGroup>('Alla');
 
-  const visibleProjects =
+  const filteredProjects =
     activeFilter === 'Alla'
       ? projects
       : projects.filter((p) => p.filterGroup === activeFilter);
 
+  // On the homepage show 6 cards for "Alla" so the page stays crisp, with a direct CTA to /projekt for all 12.
+  const visibleProjects =
+    !standalone && activeFilter === 'Alla'
+      ? filteredProjects.slice(0, 6)
+      : filteredProjects;
+
   const total = visibleProjects.length;
+
+  const getCount = (group: FilterGroup) =>
+    group === 'Alla'
+      ? projects.length
+      : projects.filter((p) => p.filterGroup === group).length;
 
   useEffect(() => {
     if (lightboxIndex === null) return;
@@ -178,9 +56,9 @@ export default function ProjectsGallery() {
       id="projekt"
       style={{
         background: '#ffffff',
-        padding: 'clamp(64px, 8vw, 100px) 0',
+        padding: standalone ? 'clamp(48px, 6vw, 76px) 0 clamp(68px, 8vw, 100px)' : 'clamp(64px, 8vw, 100px) 0',
         position: 'relative',
-        borderTop: '1px solid #e8e8e8',
+        borderTop: standalone ? 'none' : '1px solid #e8e8e8',
       }}
     >
       <div
@@ -190,63 +68,80 @@ export default function ProjectsGallery() {
           padding: '0 clamp(20px, 5vw, 40px)',
         }}
       >
-        {/* Split Header */}
-        <div style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'flex-end',
-          flexWrap: 'wrap',
-          gap: '24px',
-          marginBottom: '28px',
-        }}>
-          <div>
-            <ScrollReveal animation="fade-right">
-              <span style={{
-                color: 'var(--color-primary)',
-                fontWeight: 700,
-                fontSize: '0.82rem',
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase',
-                display: 'block',
-                marginBottom: '8px',
-              }}>
-                Referenser
-              </span>
-              <h2
-                style={{
-                  color: 'var(--color-text-dark)',
-                  fontWeight: 800,
-                  fontSize: 'clamp(1.9rem, 3.4vw, 2.6rem)',
-                  letterSpacing: '-0.025em',
-                  margin: 0,
-                  lineHeight: 1.2,
-                }}
-              >
-                Ett urval av våra projekt
-              </h2>
-            </ScrollReveal>
-          </div>
+        {/* Split Header (Homepage only — standalone /projekt has its own Hero H1) */}
+        {!standalone && (
+          <div style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'flex-end',
+            flexWrap: 'wrap',
+            gap: '24px',
+            marginBottom: '28px',
+          }}>
+            <div>
+              <ScrollReveal animation="fade-right">
+                <span style={{
+                  color: 'var(--color-primary)',
+                  fontWeight: 700,
+                  fontSize: '0.82rem',
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                  display: 'block',
+                  marginBottom: '8px',
+                }}>
+                  Referenser
+                </span>
+                <h2
+                  style={{
+                    color: 'var(--color-text-dark)',
+                    fontWeight: 800,
+                    fontSize: 'clamp(1.9rem, 3.4vw, 2.6rem)',
+                    letterSpacing: '-0.025em',
+                    margin: 0,
+                    lineHeight: 1.2,
+                  }}
+                >
+                  Ett urval av våra projekt
+                </h2>
+              </ScrollReveal>
+            </div>
 
-          <div style={{ maxWidth: '420px' }}>
-            <ScrollReveal animation="fade-left" delay={100}>
-              <p
-                style={{
-                  color: 'var(--color-gray-600)',
-                  fontSize: '0.96rem',
-                  lineHeight: 1.6,
-                  margin: 0,
-                }}
-              >
-                Se exempel på våra genomförda byggprojekt i Umeå och Västerbotten. Filtrera på kategori och klicka på en bild för att förstora.
-              </p>
-            </ScrollReveal>
+            <div style={{ maxWidth: '420px' }}>
+              <ScrollReveal animation="fade-left" delay={100}>
+                <p
+                  style={{
+                    color: 'var(--color-gray-600)',
+                    fontSize: '0.96rem',
+                    lineHeight: 1.6,
+                    margin: '0 0 12px 0',
+                  }}
+                >
+                  Se exempel på våra genomförda byggprojekt i Umeå och Västerbotten. Filtrera på kategori eller klicka på en bild för att förstora.
+                </p>
+                <Link
+                  to="/projekt"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    color: 'var(--color-primary)',
+                    fontWeight: 700,
+                    fontSize: '0.92rem',
+                    textDecoration: 'none',
+                  }}
+                >
+                  Se alla {projects.length} projekt <ArrowRight size={16} />
+                </Link>
+              </ScrollReveal>
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Filter Pills */}
         <div style={{
           display: 'flex',
           flexWrap: 'wrap',
+          justifyContent: standalone ? 'center' : 'flex-start',
           gap: '8px',
           marginBottom: '32px',
         }}>
@@ -261,7 +156,7 @@ export default function ProjectsGallery() {
                   setLightboxIndex(null);
                 }}
                 style={{
-                  padding: '8px 16px',
+                  padding: '9px 16px',
                   borderRadius: '999px',
                   border: isSelected ? '1px solid var(--color-primary)' : '1px solid #e2e8f0',
                   background: isSelected ? 'var(--color-primary)' : '#f8fafc',
@@ -273,7 +168,7 @@ export default function ProjectsGallery() {
                   transition: 'all 0.2s ease',
                 }}
               >
-                {group}
+                {group} ({getCount(group)})
               </button>
             );
           })}
@@ -291,7 +186,7 @@ export default function ProjectsGallery() {
                 <img
                   src={project.image}
                   alt={project.alt}
-                  loading="lazy"
+                  loading={standalone && idx < 3 ? 'eager' : 'lazy'}
                   className="project-img"
                   style={project.objectPosition ? { objectPosition: project.objectPosition } : undefined}
                 />
@@ -300,14 +195,44 @@ export default function ProjectsGallery() {
               <div className="project-card-body">
                 <h3 className="project-card-title">{project.title}</h3>
                 <p className="project-card-desc">{project.description}</p>
+                {standalone && (
+                  <div style={{
+                    marginTop: '12px',
+                    paddingTop: '10px',
+                    borderTop: '1px solid #f1f5f9',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '5px',
+                    fontSize: '0.8rem',
+                    fontWeight: 600,
+                    color: '#64748b',
+                  }}>
+                    <MapPin size={13} color="var(--color-primary)" />
+                    <span>{project.location}</span>
+                  </div>
+                )}
               </div>
             </div>
           ))}
         </div>
 
         {/* Bottom CTA */}
-        <div style={{ textAlign: 'center', marginTop: '44px' }}>
-          <ScrollReveal animation="fade-up" delay={100}>
+        <div style={{
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          gap: '14px',
+          flexWrap: 'wrap',
+          marginTop: '44px',
+        }}>
+          {!standalone && (
+            <ScrollReveal animation="fade-up" delay={80}>
+              <Button variant="dark" href="/projekt" size="md">
+                Se alla {projects.length} projekt <ArrowRight size={16} />
+              </Button>
+            </ScrollReveal>
+          )}
+          <ScrollReveal animation="fade-up" delay={140}>
             <Button variant="primary" href="/offert" size="md">
               Begär offert för ditt projekt
             </Button>
@@ -370,7 +295,7 @@ export default function ProjectsGallery() {
                 color: '#fca5a5',
                 marginBottom: '4px',
               }}>
-                {visibleProjects[lightboxIndex].category} • {lightboxIndex + 1} / {total}
+                {visibleProjects[lightboxIndex].category} • {visibleProjects[lightboxIndex].location} • {lightboxIndex + 1} / {total}
               </span>
               <h4 style={{ margin: '0 0 4px 0', fontSize: '1.2rem', fontWeight: 800, color: '#ffffff' }}>
                 {visibleProjects[lightboxIndex].title}
@@ -474,6 +399,7 @@ export default function ProjectsGallery() {
           font-size: 0.9rem;
           line-height: 1.55;
           margin: 0;
+          flex: 1;
         }
 
         @media (max-width: 980px) {

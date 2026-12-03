@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { useEffect, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import { CallModalProvider } from './context/CallModalContext';
@@ -10,6 +10,7 @@ const About = lazy(() => import('./pages/About'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Quote = lazy(() => import('./pages/Quote'));
 const ServicesOverview = lazy(() => import('./pages/ServicesOverview'));
+const Projects = lazy(() => import('./pages/Projects'));
 const Animations = lazy(() => import('./pages/Animations'));
 
 function ScrollToTop() {
@@ -78,7 +79,7 @@ export default function App() {
         }>
           <Routes>
             <Route path="/" element={<PageWrapper><Home /></PageWrapper>} />
-            <Route path="/projekt" element={<Navigate to="/#projekt" replace />} />
+            <Route path="/projekt" element={<PageWrapper><Projects /></PageWrapper>} />
             <Route path="/tjanster" element={<PageWrapper><ServicesOverview /></PageWrapper>} />
             <Route path="/om-oss" element={<PageWrapper><About /></PageWrapper>} />
             <Route path="/kontakt" element={<PageWrapper><Contact /></PageWrapper>} />

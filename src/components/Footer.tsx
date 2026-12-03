@@ -8,6 +8,7 @@ const serviceLinks = [
   { label: 'Renovering', href: '/tjanster#renovering' },
   { label: 'Tillbyggnad', href: '/tjanster#tillbyggnad' },
   { label: 'Totalentreprenad', href: '/tjanster#totalentreprenad' },
+  { label: 'Våra projekt', href: '/projekt' },
 ];
 
 const socialIcons = [
