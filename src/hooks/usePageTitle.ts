@@ -41,7 +41,7 @@ export function usePageTitle(title: string, description?: string) {
       ? window.location.origin
       : 'https://jbyggtjanst.se';
     const absoluteUrl = `${origin}${pathname === '/' ? '/' : pathname}`;
-    const ogImageUrl = 'https://jbyggtjanst.se/gallery/gallery-7.jpg';
+    const ogImageUrl = 'https://j-nssons-byggtj-nst-ny.vercel.app/og-image.jpg';
 
     let canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) {
