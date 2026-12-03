@@ -535,29 +535,22 @@ export default function Home() {
               <div style={{
                 position: 'relative',
                 width: '100%',
-                maxWidth: '440px',
+                maxWidth: '460px',
                 margin: '0 auto',
-                borderRadius: '24px',
+                borderRadius: '18px',
                 overflow: 'hidden',
-                boxShadow: '0 12px 36px rgba(15, 23, 42, 0.08)',
-                border: '1px solid #e2e8f0',
-                background: '#f8fafc',
-                height: '380px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: '16px',
+                boxShadow: '0 18px 42px rgba(15, 23, 42, 0.14)',
+                aspectRatio: '4 / 3.8',
               }}>
                 <img
                   src={images.about.hero.url}
-                  alt="Jönssons Byggtjänst AB"
+                  alt="Jönssons Byggtjänst AB arbetsbil och byggprojekt i Umeå"
                   style={{
                     width: '100%',
                     height: '100%',
                     objectFit: 'cover',
-                    borderRadius: '16px',
+                    objectPosition: 'center 55%',
                     display: 'block',
-                    boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
                   }}
                 />
               </div>
