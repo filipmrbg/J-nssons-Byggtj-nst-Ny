@@ -156,15 +156,18 @@ export default function ServicesOverview() {
               }}
             >
               <div style={container}>
-                <div style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-                  gap: '50px',
-                  alignItems: 'center',
-                }}>
+                <div
+                  className="service-row-grid"
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                    gap: '50px',
+                    alignItems: 'center',
+                  }}
+                >
 
                   {/* Image Column */}
-                  <div style={{ order: isEven ? 1 : 2 }}>
+                  <div className="service-img-col" style={{ order: isEven ? 1 : 2 }}>
                     <ScrollReveal animation={isEven ? 'fade-right' : 'fade-left'}>
                       <div style={{
                         position: 'relative',
@@ -194,7 +197,7 @@ export default function ServicesOverview() {
                   </div>
 
                   {/* Content Column */}
-                  <div style={{ order: isEven ? 2 : 1 }}>
+                  <div className="service-text-col" style={{ order: isEven ? 2 : 1 }}>
                     <ScrollReveal animation={isEven ? 'fade-left' : 'fade-right'}>
                       {svc.tag && (
                         <span style={{
@@ -289,6 +292,20 @@ export default function ServicesOverview() {
       {/* ── CTA BANNER ────────────────────────────────────────── */}
       <CTABanner />
 
+      <style>{`
+        @media (max-width: 820px) {
+          .service-row-grid {
+            grid-template-columns: 1fr !important;
+            gap: 28px !important;
+          }
+          .service-img-col {
+            order: 1 !important;
+          }
+          .service-text-col {
+            order: 2 !important;
+          }
+        }
+      `}</style>
     </main>
   );
 }
