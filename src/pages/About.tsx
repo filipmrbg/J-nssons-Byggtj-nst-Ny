@@ -109,7 +109,7 @@ export default function About() {
                   display: 'block',
                   marginBottom: '8px',
                 }}>
-                  Grundare &amp; ägare
+                  Jönssons Byggtjänst AB
                 </span>
                 <h2 style={{
                   color: 'var(--color-text-dark)',
@@ -119,7 +119,7 @@ export default function About() {
                   letterSpacing: '-0.025em',
                   margin: '0 0 20px 0',
                 }}>
-                  Alexander Jönsson
+                  Om oss
                 </h2>
 
                 <p style={{
@@ -128,7 +128,7 @@ export default function About() {
                   lineHeight: 1.75,
                   margin: '0 0 16px 0',
                 }}>
-                  Jag heter Alexander Jönsson och driver Jönssons Byggtjänst AB. Jag utgår från Holmsund utanför Umeå och hjälper både privatpersoner och företag i Västerbotten med nybyggnation, renovering, tillbyggnad, montage och betongarbeten.
+                  Jönssons Byggtjänst AB är en lokal byggfirma i Holmsund utanför Umeå som drivs av Alexander Jönsson. Vi hjälper både privatpersoner och företag runt om i Västerbotten med nybyggnation, renovering, tillbyggnad, montage och betongarbeten.
                 </p>
 
                 <p style={{
@@ -137,7 +137,7 @@ export default function About() {
                   lineHeight: 1.75,
                   margin: '0 0 28px 0',
                 }}>
-                  När du hör av dig pratar du direkt med mig från första samtalet tills jobbet är klart. Inga mellanhänder, raka besked och ordentligt gjort arbete.
+                  Eftersom vi är ett litet och sammansvetsat gäng har du alltid direktkontakt med oss från första samtalet tills jobbet är klart. Inga mellanhänder, raka besked och ordentligt gjort arbete.
                 </p>
 
                 {/* Straightforward Company Facts */}
