@@ -162,7 +162,7 @@ export default function Footer() {
             <h3 style={{ fontWeight: 700, color: 'var(--color-text-dark)', fontSize: '1rem', margin: '0 0 18px 0' }}>
               Kontaktuppgifter
             </h3>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '0.94rem' }}>
+            <div className="footer-contact-list" style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '0.94rem' }}>
               <a
                 href="mailto:alexander@Jbyggtjanst.se"
                 className="footer-contact-item"
@@ -247,12 +247,23 @@ export default function Footer() {
         @media (max-width: 980px) {
           .footer-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 36px !important; }
         }
+        @media (max-width: 768px) {
+          footer {
+            padding-bottom: 84px;
+          }
+        }
         @media (max-width: 640px) {
           .footer-grid { grid-template-columns: 1fr !important; text-align: center; }
           .footer-socials { justify-content: center; }
           .footer-bottom { flex-direction: column; align-items: center !important; text-align: center; }
+          .footer-contact-list {
+            display: inline-flex !important;
+            margin: 0 auto;
+            align-items: flex-start;
+            text-align: left;
+          }
           .footer-contact-static, .footer-contact-item {
-            justify-content: center;
+            justify-content: flex-start;
           }
           .footer-contact-item:hover {
             transform: none;
