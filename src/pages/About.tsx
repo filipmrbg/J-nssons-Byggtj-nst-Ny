@@ -137,7 +137,7 @@ export default function About() {
                   lineHeight: 1.75,
                   margin: '0 0 28px 0',
                 }}>
-                  Eftersom vi är ett litet och sammansvetsat gäng har du alltid direktkontakt med oss från första samtalet tills jobbet är klart. Inga mellanhänder, raka besked och ordentligt gjort arbete.
+                  Som ett litet och sammansvetsat gäng har du alltid direktkontakt med Alexander från första samtalet tills jobbet är klart. Inga mellanhänder, raka besked och ordentligt gjort arbete.
                 </p>
 
                 {/* Straightforward Company Facts */}
@@ -179,6 +179,7 @@ export default function About() {
                       >
                         076-578 51 67
                       </a>
+                      <div style={{ fontSize: '0.82rem', color: '#475569' }}>Alexander Jönsson</div>
                     </div>
                   </div>
 
