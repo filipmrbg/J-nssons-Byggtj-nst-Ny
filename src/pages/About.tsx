@@ -1,6 +1,5 @@
 import { Phone, Mail, MapPin, Building2 } from 'lucide-react';
 import ScrollReveal from '../components/ScrollReveal';
-import Button from '../components/Button';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useCallModal } from '../context/CallModalContext';
 import images from '../data/images';
@@ -150,7 +149,6 @@ export default function About() {
                   display: 'grid',
                   gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
                   gap: '14px 20px',
-                  marginBottom: '28px',
                 }}>
                   <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
                     <Building2 size={17} color="var(--color-primary)" style={{ marginTop: '2px', flexShrink: 0 }} />
@@ -196,15 +194,6 @@ export default function About() {
                       </a>
                     </div>
                   </div>
-                </div>
-
-                <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-                  <Button variant="primary" size="md" href="/kontakt">
-                    Kontakta mig
-                  </Button>
-                  <Button variant="dark" size="md" href="/offert">
-                    Begär offert
-                  </Button>
                 </div>
               </div>
             </ScrollReveal>
