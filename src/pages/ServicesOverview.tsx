@@ -141,7 +141,7 @@ export default function ServicesOverview() {
       </div>
 
       {/* ── DETAILED SERVICE SECTIONS (ALTERNATING LAYOUT) ──────────── */}
-      <div style={{ padding: '60px 0 100px 0' }}>
+      <div>
         {services.map((svc: ServiceItem, index: number) => {
           const isEven = index % 2 === 0;
 
@@ -150,9 +150,9 @@ export default function ServicesOverview() {
               key={svc.slug}
               id={svc.slug}
               style={{
-                padding: '80px 0',
+                padding: 'clamp(44px, 6vw, 72px) 0',
                 background: isEven ? '#ffffff' : '#f8fafc',
-                borderBottom: '1px solid #e2e8f0',
+                borderBottom: index < services.length - 1 ? '1px solid #e2e8f0' : 'none',
               }}
             >
               <div style={container}>
