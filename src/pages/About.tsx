@@ -1,7 +1,6 @@
 import { Phone, Mail, MapPin, Building2 } from 'lucide-react';
 import ScrollReveal from '../components/ScrollReveal';
 import Button from '../components/Button';
-import CTABanner from '../components/CTABanner';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useCallModal } from '../context/CallModalContext';
 import images from '../data/images';
@@ -213,9 +212,6 @@ export default function About() {
           </div>
         </div>
       </section>
-
-      {/* ── CTA BANNER ────────────────────────────────────────── */}
-      <CTABanner />
 
       <style>{`
         @media (max-width: 820px) {
