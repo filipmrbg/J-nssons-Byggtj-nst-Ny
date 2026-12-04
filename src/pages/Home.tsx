@@ -86,8 +86,7 @@ export default function Home() {
     { url: '/gallery/gallery-8.jpg', alt: 'Uterum och altan under tak - Jönssons Byggtjänst AB', objectPosition: 'center 42%' },
     { url: '/gallery/gallery-2.jpg', alt: 'Takbyte - Jönssons Byggtjänst AB', objectPosition: 'center 55%' },
     { url: '/gallery/gallery-1.jpg', alt: 'Garage i Obbola - Jönssons Byggtjänst AB', objectPosition: 'center 45%' },
-    { url: '/gallery/gallery-10.jpg', alt: 'Platsbyggd bastu - Jönssons Byggtjänst AB', objectPosition: 'center 55%' },
-    { url: '/gallery/gallery-11.jpg', alt: 'Stomresning och montage - Jönssons Byggtjänst AB', objectPosition: 'center 42%' },
+    { url: '/gallery/gallery-6.jpg', alt: 'Utbyggnad i Borgafjäll - Jönssons Byggtjänst AB', objectPosition: 'center 48%' },
     { url: '/gallery/gallery-5.jpg', alt: 'Farstukvist och entré - Jönssons Byggtjänst AB', objectPosition: 'center 45%' },
   ];
 

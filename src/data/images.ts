@@ -83,23 +83,13 @@ const images: SiteImages = {
         objectPosition: 'center 30%',
       },
       {
-        url: '/gallery/gallery-13.jpg',
-        alt: 'Vinterbonat uterum och tillbyggnad med Jönssons Byggtjänst AB på plats i Umeå',
-        objectPosition: 'center 50%',
-      },
-      {
-        url: '/gallery/gallery-15.jpg',
-        alt: 'Invändigt nybyggt uterum med braskamin, spotlights och stora glaspartier - Jönssons Byggtjänst AB',
-        objectPosition: 'center 44%',
-      },
-      {
         url: '/gallery/gallery-8.jpg',
         alt: 'Nybyggt inglasat uterum och altan under tak - Jönssons Byggtjänst AB',
         objectPosition: 'center 42%',
       },
       {
         url: '/gallery/gallery-2.jpg',
-        alt: 'Takbyte och plåttak i Västerbotten - Jönssons Byggtjänst AB',
+        alt: 'Takbyte och bandtäckt plåttak i Västerbotten - Jönssons Byggtjänst AB',
         objectPosition: 'center 55%',
       },
       {
@@ -108,14 +98,9 @@ const images: SiteImages = {
         objectPosition: 'center 45%',
       },
       {
-        url: '/gallery/gallery-10.jpg',
-        alt: 'Platsbyggd bastu med glasdörr och vedeldat aggregat - Jönssons Byggtjänst AB',
-        objectPosition: 'center 55%',
-      },
-      {
-        url: '/gallery/gallery-11.jpg',
-        alt: 'Stomresning och montage med kran - Jönssons Byggtjänst AB',
-        objectPosition: 'center 42%',
+        url: '/gallery/gallery-6.jpg',
+        alt: 'Utbyggnad av fritidshus med fjällutsikt i Borgafjäll - Jönssons Byggtjänst AB',
+        objectPosition: 'center 48%',
       },
       {
         url: '/gallery/gallery-5.jpg',
